@@ -1361,3 +1361,41 @@ Errors/Fixes:
 ### Next Steps
 - Verify final documentation commits/pushes and standard Obsidian mirror hashes before emitting the saved response.
 - The newer Reddit deployment and any separately authenticated hostname gateway/DNS setup remain with their owning active work.
+
+## 2026-11-28 14:24
+
+### User Request
+Add a Submissions page to the private Hub for website project briefs and quote requests. Explicitly approved committing and pushing this feature.
+
+### Codex Response
+Implementation belongs to the separate HUB repository. Scoped source 4a43422 is pushed; full pinned suite, focused privacy/setup tests and 26 synthetic browser checks pass. Normal Hub deployment and authenticated administrator exporter activation remain in progress. Website forms, private intake storage and FormSubmit delivery are preserved.
+
+### Actions
+- Added the Hub feature in its isolated submissions checkout, with existing owner-only access and a private, read-only, minute-refreshed copy of the source inbox.
+- Updated records for both owning projects. Detailed files, commands, evidence and setup live in HUB/logs/conversation-log.md and HUB/docs/submissions.md on the review branch.
+
+### Next Steps
+- Complete Hub deployment and the prepared sudo setup, then verify actual snapshot/data access.
+
+
+## 2026-11-28 14:25 - final concurrent gateway fix
+
+### User Request
+Complete the authorized remaining Hub/source and project-record publication, excluding test output.
+
+### Codex Response
+Both initial record commits were pushed and independently confirmed: Hub 0ad8b537727f41a763f033ace6d8dfc3d0d0f0fc and website bd1caab79e4a26a61db61797ffe7d49e80cefd9d. During final audit the owning gateway chat completed a Cloudflare permissions/preflight fix. Included that completed source and its current records in a final follow-up publication rather than leaving the reviewed fix local. The saved earlier final was not emitted and is superseded.
+
+### Actions
+- Reviewed five changed host-tool/test/guide files. Preflight now checks read access before Docker/production mutation, reports bounded API codes without token values, permits private retry/cancel and re-reads provider state under the deployment lock. Staging reads actual local test/evidence counts. No live installer was executed by this publication.
+- Independently ran all 11 gateway tests; all passed. Scoped whitespace and syntax/credential/staged-path checks pass. The owning chat also recorded 27 real disposable Nginx checks; their raw output remains excluded.
+- Current Marketing/Reddit source was already pushed by the owning chat and preserved. The latest automatic workflow covers the final combined source; earlier 7fef828 release remains the independently verified healthy deployment checkpoint. Latest CI completion is not claimed in this response.
+- Final source/record commits use normal non-force pushes. Documentation-only website records use [skip ci]. Standard records and recaps are mirrored with hash verification.
+
+### Next Steps
+- The latest Hub workflow remains in progress; separately authenticated host gateway activation remains with its owning task.
+
+
+### Final concurrent source merge verification, 2026-11-28T14:27:04-07:00
+
+A normal push encountered the newer, already-published private submissions inbox commit 4a43422 from the owning chat. Merged it without replacing any incoming application/workflow files; preserved both independent changelog entries. All 17 submissions storage/HTTP/export/administrator-rollback tests passed on the combined source. The latest workflow remains in progress, as stated in the unchanged prepared final response. No generated output, private data or credential values were added.

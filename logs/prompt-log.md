@@ -2589,3 +2589,23 @@ Options shown: Commit and push the Hub Submissions page; Keep the changes local.
 ```
 
 Status: owner explicitly authorized the scoped Hub commit/push; final current-main checks and deployment verification continue.
+
+
+### Final publication checkpoint for hub-and-records-publication-mx0wgzil
+Timestamp: 2026-11-28T14:25:02-07:00
+
+The final response draft saved at 14:22 was not emitted. It is superseded by the response below after including the completed concurrent Cloudflare preflight fix.
+
+### Assistant commentary
+
+```json
+"A final gateway fix finished in the other chat while I was verifying the pushes. It checks Cloudflare permissions before making host changes, and its tests pass. I’m including that fix and its records too so the remaining completed work is on GitHub."
+```
+
+### Assistant final, finalized for delivery
+
+```json
+"Committed and pushed the remaining Hub changes and project records to both `main` branches.\n\n- **[Hub](https://github.com/mrmcgrain/nullcorp-hub/commits/main/):** monitoring, gateway and deployment tools, Compose settings, current Marketing/Reddit source and project records, including the final Cloudflare permission-check fix.\n- **[NullCorp website](https://github.com/mrmcgrain/nullcorp/commits/main/):** project logs, current state and daily/weekly records.\n\nThe gateway fix passed **11 tests**. The earlier reviewed Hub release passed **201 app tests**, with two existing skips, and all **17 deployment tests**, then deployed with healthy containers. The [latest Hub workflow](https://github.com/mrmcgrain/nullcorp-hub/actions/workflows/vps-release.yml) is still in progress.\n\nTest output, browser artifacts, private databases, credentials and lock files were excluded. The existing untracked [assets/index.html](/mnt/dev/23/nullcorp/assets/index.html) redirect also remains local.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Kept private Hub databases and backup artifacts outside Git]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Recording complete. Verify both final pushes and mirror hashes before emitting this exact response.

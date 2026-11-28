@@ -20,7 +20,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-23 through 2026-11-29 in progress
 
-Last updated: 2026-11-28T14:22:16-07:00. In progress. Partial recorded coverage; no hours inferred.
+Last updated: 2026-11-28T14:24:50-07:00. In progress; coverage is limited to available recorded project work.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -107,3 +107,9 @@ Last updated: 2026-11-28T14:22:16-07:00. In progress. Partial recorded coverage;
 - 2026-11-28T13:58:10-07:00. Verified website/intake main and GitHub main match at 7316bc5, including hosting docs and latest FormSubmit publication. Remaining parent tracked work is routine records; local browser/output artifacts and assets/index.html remain untracked. Separate Hub has uncommitted app/deployment work and is one commit behind its remote. No commit, push or runtime change made for this status check. [Exact result](logs/prompt-log.md).
 
 - 2026-11-28T14:22:16-07:00. Published the remaining reviewed Hub monitoring, gateway and deployment source through 7fef828, preserving newer Marketing/Reddit commits. Both publication runs passed; CI confirms 201 app checks passed/two existing skips and 17 receiver checks. Independent public health/access and exact-revision status show all three healthy containers with preserved data/credentials. Final project records in both repositories are included in this authorized publication; generated output/private runtime files are excluded. The newer Reddit deployment remains separate. [Exact transcript](logs/prompt-log.md).
+
+- 2026-11-28T14:24:50-07:00. Built the private Hub Submissions page and pushed scoped source 4a43422 with explicit owner approval. Full pinned suite and private export/setup tests pass, plus 26 synthetic browser checks. Deployment and owner-authenticated VPS refresh setup are in progress; production data availability is not yet claimed. [Exact transcript](logs/prompt-log.md).
+
+- 2026-11-28T14:25:02-07:00. Final publication follow-up includes the completed Cloudflare gateway preflight fix and concurrent project records. All 11 gateway tests pass. Initial record pushes 0ad8b53/bd1caab were independently verified; the latest source workflow is still in progress, while earlier reviewed release 7fef828 passed and is healthy. Test output and private runtime files stay outside Git. [Exact checkpoint](logs/prompt-log.md).
+
+- 2026-11-28T14:27:04-07:00. Preserved the concurrently published private Submissions inbox in the final source merge; all 17 submissions/storage/privacy/setup tests pass on the combined checkout. Existing gateway preflight and project-record changes are retained. Latest CI remains in progress; raw test output stays local.

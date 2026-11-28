@@ -1,5 +1,10 @@
 # Project state
 
+## Final publication checkpoint
+
+2026-11-28T14:25:02-07:00: initial record pushes Hub 0ad8b53 and website bd1caab are verified. The final follow-up also includes the completed concurrent Cloudflare gateway preflight fix; all 11 gateway tests passed. Latest source CI/deployment is still in progress and is not represented as completed. Earlier reviewed source 7fef828 passed both jobs, public health/access and all three container checks. This publication keeps generated test output, private runtime data/credentials, locks and the pre-existing untracked website assets/index.html outside Git.
+
+
 ## Objective
 NullCorp is a technology solutions company built around the owner's principle: humanity should never adapt to technology; technology should adapt to humanity. The website presents AI automation, voice agents, software and websites, hosting, security, integrations, and custom solutions. It welcomes businesses, startups, nonprofits, and anyone with a problem to solve.
 
@@ -60,6 +65,8 @@ Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullc
 - Current app-host routing is recorded in docs/project-hosting.md. Main Ava and the moved projects are independently verified; unrelated Hub/OSINT/Respond operational work stays in its owning records.
 
 ## Current work
+The owner requested a Submissions page in the separate private Hub. Source 4a43422 is pushed; image deployment and the machine-pinned sudo exporter setup are in progress. Owner-only list/detail/search/filter/pagination and 26 synthetic browser checks pass. Current source inbox and FormSubmit remain unchanged; actual Hub inbox data acceptance is pending. See HUB/logs/project-state.md.
+
 FormSubmit is active and production-verified. Source b140939f0f1e1b72d06724badca8749a0daa4d50 is pushed and deployed; receiver run 46186659949 and Pages run 46186660235 succeeded. The administrator switch preserved all four existing requests and removed intake-worker Slack/SMTP credential bindings. The new brief NC-CE32445B3DEAAC7B and quote NC-DED023AFEE8F7E1C both returned 201, and their actual emails were independently matched in Inbox. Worker Result=success/exit 0, condition passes and minute timer active. All 36 local/CI tests and production Gunicorn smoke pass. No implementation or activation work remains for this request. Final verification records were pushed in 7316bc55bf8df45362d030a8a9c4f19516f2b20c.
 
 The professional company website, all 15 public content pages, Projects entries and current app-host mappings are already published. Main Ava/Frontdesk remains on receptionist; independent apps and demos are on projects.nullcorp.dev as documented in docs/project-hosting.md. The public Google consultation schedule is configured. Voice-provider, human microphone, indexing and Search Console acceptance remain separate from this completed intake-notification work.
