@@ -1214,3 +1214,70 @@ Errors/Fixes:
 ### Next Steps
 - Perform the explicitly approved scoped commit/push, monitor receiver CI/deployment and verify its active revision.
 - Run the staged administrator switch after the reviewed receiver is active, then match both production form receipts to email notifications. The existing notification route remains operational until the switch.
+
+## 2026-11-28 13:33
+
+### User Request
+Explicit approval to commit and push the scoped FormSubmit integration.
+
+### Codex Response
+Committed and pushed b140939f0f1e1b72d06724badca8749a0daa4d50. Receiver run 46186659949 and Pages run 46186660235 both succeeded. Independently verified public HTTPS readiness at that exact revision and the staged activation helper reporting reviewed_receiver_deployed=true with changes_made=false.
+
+### Actions
+- Reviewed fourteen scoped staged files, scanned for credentials/one-time activation URLs, and matched the staged receiver bytes to the tested bundle hash.
+- Fetched origin main and verified no divergence before committing. Used a command-scoped GitHub credential helper for push; no global credential configuration change.
+- Monitored the receiver run to successful completion, including CI checks, inbox-preserving activation, HTTPS/CORS and process/timer verification.
+- Requested the one-time administrator command through the app. Fresh sudo -n check requires authentication. The existing root-owned worker configuration cannot be changed by the available ordinary SSH account.
+
+### Next Steps
+- Observe the administrator activation result, then verify the worker environment/result and actual production brief/quote email delivery. No production FormSubmit delivery claim yet.
+
+## 2026-11-28 13:37
+
+### User Request
+Finish the authorized FormSubmit publication and provide the remaining administrator activation step.
+
+### Codex Response
+Source is deployed and recipient delivery was verified from the private VPS validation inbox. The staged worker switch is ready, with the reviewed receiver confirmed active. The administrator result has not arrived, and the activation report remains absent. Provided the exact one-time sudo command. Production email acceptance remains pending that external authentication step.
+
+### Actions
+- Finalized the exact response, publication notes, changelog and current state. No additional application code or live notification settings were changed after the successful deployment.
+- Prepared a scoped verification-record commit with CI skipped, preserving unrelated untracked local artifacts. No one-time email activation URL or credential is present in the records.
+
+### Next Steps
+- Observe the administrator activation, verify the worker settings/result/timer and match fresh production quote/project-brief references to their FormSubmit emails.
+
+## 2026-11-28 13:43
+
+### User Request
+Reported that the prepared administrator switch completed successfully.
+
+### Codex Response
+Independently verified active FormSubmit configuration and completed both production email acceptance checks. The previous pending-administrator final draft was not emitted and is superseded by these successful results.
+
+### Actions
+- Read the root-created activation report and verified backend formsubmit, recipient hello@nullcorp.dev, source b140939 and preservation of all four pre-existing requests. Configuration/data backup: /srv/apps/nullcorp-intake/setup-backups/formsubmit-20261128T203755Z.
+- Verified receiver active, notification worker Result=success/exit 0, passing condition and active minute timer. Worker environment files include only receiver.env and notifications.env, without Slack/SMTP credential files.
+- Submitted two clearly marked synthetic requests through the actual production intake API, each with a new request ID and the proper website origin. Both returned 201 with allowed CORS and distinct stored references.
+- Project brief NC-CE32445B3DEAAC7B matched Gmail message 1a223e325c6589c0 at 20:40:10 UTC. Quote NC-DED023AFEE8F7E1C matched Gmail message 1a223e31de89c1b6 at 20:40:13 UTC. Both are in Inbox, not Spam. Independently checked references, form kinds, recipient and verification marker fs-live-1fa7846d in the message content.
+- Both emails arrived within a minute of the production submission batch. No label changes were needed for these production tests. Records are marked TEST ONLY and contain no customer data.
+- Updated the rollout guide, receiver README, changelog, state and local nonsecret evidence. No additional source/runtime changes were needed after successful activation.
+
+### Next Steps
+- None for the requested integration. Preserve submissions/backups under the current policy and monitor routine service operation.
+
+## 2026-11-28 13:45
+
+### User Request
+Complete the authorized FormSubmit setup and publication.
+
+### Codex Response
+All requested work is complete: private-first intake and actual FormSubmit email delivery for both production request types pass. Final response reflects verified live behavior, superseding the prepared but un-emitted administrator-pending draft.
+
+### Actions
+- Finalized the exact successful response and compacted current project state to the live configuration, retaining historical evidence in the conversation log and Last known working state.
+- Prepared the scoped final verification-record commit/push with CI skipped because only documentation changed after the tested runtime deployment.
+- Reviewed records for secrets and one-time confirmation URLs before mirroring and publication.
+
+### Next Steps
+- None for this request.

@@ -53,7 +53,7 @@ python /mnt/dev/23/nullcorp/server/intake.py show NC-REFERENCE
 python /mnt/dev/23/nullcorp/server/intake.py notify-pending
 ```
 
-The owner selected FormSubmit notifications to `hello@nullcorp.dev` after private VPS storage. [FormSubmit setup and verification](../docs/intake-formsubmit-notifications.md) records recipient activation, the real VPS-to-mailbox test, and the guarded worker switch. Production continues using its existing Slack configuration until the new source is published and that switch is run. The earlier [Slack setup and verification](../docs/intake-slack-notifications.md) remains available as a rollback record.
+The owner selected FormSubmit notifications to `hello@nullcorp.dev` after private VPS storage. [FormSubmit setup and verification](../docs/intake-formsubmit-notifications.md) records recipient activation, the real VPS-to-mailbox test, and the guarded worker switch. Production now uses FormSubmit. The source deployment and administrator switch succeeded, and both live form types were independently matched to their email receipts. The earlier [Slack setup and verification](../docs/intake-slack-notifications.md) remains available as a rollback record.
 
 With FormSubmit selected, `notify-pending` sends only committed inbox rows to `https://formsubmit.co/ajax/<configured-owner-email>`. It includes the form kind, stored reference, contact details and full request, with the visitor email as Reply-To. Recipient and provider options come from server settings. No SMTP account, mail password, visitor autoresponse or public frontend FormSubmit endpoint is introduced.
 

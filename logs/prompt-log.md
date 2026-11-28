@@ -2255,3 +2255,86 @@ I’ll commit and push the FormSubmit changes now, then check the deployment. Af
 ````
 
 Status: user approved scoped commit/push; deployment verification and final VPS administrator switch remain pending.
+
+### Assistant commentary
+````text
+Commit `b140939` is pushed to `main`. The website deployment passed, and I’m checking the receiver deployment before handing over the final VPS activation command.
+````
+
+### Assistant commentary
+````text
+The receiver deployment passed, and the live VPS is running `b140939`. The staged switch also confirms that the correct source is deployed.
+
+One administrator command remains to enable email notifications. The VPS requires your sudo password for that step; I’ll verify production delivery after it runs.
+````
+
+### Assistant administrator-step request, displayed in the app
+````text
+Run this once in your VPS terminal as mmcgrain, then tell me the result:
+
+```bash
+sudo python3 /home/mmcgrain/nullcorp-intake-formsubmit-setup/20261128T201518Z-7cad9292/activation/enable_formsubmit.py --apply
+```
+
+It switches the intake notification worker to FormSubmit after backing up its settings and private inbox. The VPS requires your sudo authentication, which the available SSH session cannot supply. Did it complete successfully?
+````
+
+Options shown:
+- Completed successfully
+- It reported an error
+
+Status: source pushed and deployed; administrator worker activation requested, outcome not yet observed.
+
+### Assistant final, finalized for delivery
+````text
+Committed and deployed the FormSubmit integration in [`b140939`](https://github.com/mrmcgrain/nullcorp/commit/b140939f0f1e1b72d06724badca8749a0daa4d50). All 36 tests, the production-server smoke test and the [receiver deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46186659949) passed.
+
+FormSubmit is activated for **hello@nullcorp.dev**. I verified a real test email against a request saved in a private VPS validation inbox first. Gmail initially put the test copies in Spam; they are now in Inbox.
+
+**One administrator step remains to switch production notifications from Slack to FormSubmit.** Run this in your VPS terminal:
+
+```bash
+sudo python3 /home/mmcgrain/nullcorp-intake-formsubmit-setup/20261128T201518Z-7cad9292/activation/enable_formsubmit.py --apply
+```
+
+The VPS requires your sudo authentication for this settings change. The command backs up the inbox and preserves existing submissions. After it runs, I’ll verify both production form types and their matching email receipts.
+````
+
+Turn formsubmit-7cad9292d612403fb00bbc6ac754562c recording finalized at 2026-11-28T13:37:46-07:00. Commit/push and source deployment succeeded. Administrator switch confirmation remains pending; production email acceptance is not claimed. Initial incomplete marker is superseded for transcript recording, not for the remaining administrator action.
+
+### User administrator-step response
+````text
+Completed successfully
+````
+
+### Assistant commentary
+````text
+I’ll verify the worker configuration now, then submit clearly marked test requests for both form types and match their VPS receipts to the emails.
+````
+
+Recording correction at 2026-11-28T13:38:17-07:00: the earlier pending-administrator final was prepared but not emitted. It is superseded by the user’s successful activation report; verification continues in this same task.
+
+### Assistant commentary
+````text
+Both production tests passed. The project brief and quote returned saved-request references, and their matching FormSubmit emails reached hello@nullcorp.dev’s Inbox. The worker finished successfully and its timer is active. I’m saving and pushing the final verification notes.
+````
+
+### Assistant final, finalized for delivery after production verification
+````text
+Both forms now **save each submission in the private VPS inbox first**, then send a FormSubmit notification to **hello@nullcorp.dev**.
+
+Production verification passed:
+
+| Form | Saved-request reference | Email |
+|---|---|---|
+| Project brief | `NC-CE32445B3DEAAC7B` | Received in Inbox |
+| Quote request | `NC-DED023AFEE8F7E1C` | Received in Inbox |
+
+I matched both emails to their references, form types and test content. Both arrived within a minute. The test requests are marked **TEST ONLY**.
+
+The delivery worker completed successfully, its retry timer is active, and existing submissions were preserved. Email failures remain queued for retry.
+
+The integration is deployed in [`b140939`](https://github.com/mrmcgrain/nullcorp/commit/b140939f0f1e1b72d06724badca8749a0daa4d50). All 36 tests and the production-server smoke test passed.
+````
+
+Turn formsubmit-7cad9292d612403fb00bbc6ac754562c completed at 2026-11-28T13:45:47-07:00. This successful final supersedes the un-emitted pending-administrator draft. Source deployment, administrator activation, private inbox preservation and both production email acceptance checks are verified. Exact response prepared for delivery after record publication and mirror verification.

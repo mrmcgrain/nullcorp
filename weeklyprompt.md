@@ -20,7 +20,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-23 through 2026-11-29 in progress
 
-Last updated: 2026-11-28T13:28:51-07:00. In progress; coverage is limited to available recorded project work.
+Last updated: 2026-11-28T13:45:47-07:00. In progress; coverage is limited to available recorded project work.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -95,3 +95,9 @@ Last updated: 2026-11-28T13:28:51-07:00. In progress; coverage is limited to ava
 - 2026-11-28 13:09 -0700. Committed and pushed exactly the three remaining hosting documentation files as c9881fc. Credential/whitespace/link checks passed and GitHub main matched the full commit SHA. The files are now clean; [skip ci] avoided a redundant documentation-only deployment. Routine new project records remain local. [Exact publication](logs/prompt-log.md).
 
 - 2026-11-28T13:28:51-07:00. Built and tested FormSubmit notifications after private VPS storage. Activated hello@nullcorp.dev and matched a real synthetic private-VPS receipt to its email; moved the two test copies from Spam to Inbox. All 36 tests and production Gunicorn smoke pass. Prepared and verified the guarded VPS worker switch. The owner explicitly approved the scoped commit/push; rollout and administrator activation are in progress. Production inbox and settings were preserved during validation.
+
+- 2026-11-28T13:33:29-07:00. Pushed FormSubmit source in b140939. Receiver and Pages deployments succeeded, live readiness matches the commit, and the staged worker check confirms the reviewed code is deployed. The administrator switch was requested; production email acceptance remains pending.
+
+- 2026-11-28T13:37:46-07:00. Confirmed the deployed FormSubmit source and ready administrator switch. Provided the final sudo command; the available SSH account requires administrator authentication. No production email success is claimed until that command and fresh receipt-to-mail verification complete.
+
+- 2026-11-28T13:43:46-07:00. Completed FormSubmit production activation. Verified preservation of the four existing private requests, worker success and active timer. New production project-brief and quote tests both returned 201 and their actual emails reached hello@nullcorp.dev’s Inbox within a minute, with matching references and test content. No production implementation work remains.
