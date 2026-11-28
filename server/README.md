@@ -65,7 +65,7 @@ The public forms continue posting to the VPS. A FormSubmit outage affects notifi
 
 With optional SMTP selected, the worker sends only to the configured owner address and uses the visitor email as Reply-To. It marks receipt only after SMTP accepts the message; the same crash/retry limitation applies. Local previews and automated tests never send real messages.
 
-Review the inbox locally over SSH or another authenticated owner connection. Do not add an unauthenticated web route that exposes submissions. A web inbox can be added to the existing private Hub as a separate integration if requested.
+Review requests in the [private Hub Submissions page](https://hub.nullcorp.dev/todo/submissions/) using the existing Hub owner login. It lists project briefs and quote requests with search, type filters and complete request details. Hub reads a private copy refreshed every minute; this receiver's database remains authoritative and FormSubmit notifications continue independently. A timestamp and stale/unavailable warning prevent a failed refresh from appearing to be an empty inbox. Terminal access below remains available for administration; no unauthenticated request-reading route is exposed.
 
 On the VPS, an administrator can inspect references without copying the inbox into the source tree:
 

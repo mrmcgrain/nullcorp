@@ -1417,3 +1417,98 @@ Read the setup report and service state independently. Setup completed at 2026-1
 
 ### Next Steps
 - Complete the image pipeline and independently verify its exact revision/healthy containers and all public inbox owner boundaries.
+
+## 2026-11-28 14:34
+
+### User Request
+Complete private Hub browser access to saved website requests.
+
+### Codex Response
+Separate Hub source 4a43422 is deployed/verified through run 46191361460. Six saved requests are connected through a private minute-refreshed copy and existing owner authentication. Five independent live privacy checks passed. Original intake source b140939 and FormSubmit remain healthy.
+
+### Actions
+- Verified exact image/three healthy containers, preserved data/credentials and successful refresh/notification timers. Details and nonsecret evidence are owned by HUB.
+- Updated server/README.md with browser access and retained terminal administration. Added the owner-access documentation changelog entry. Website help/record changes are local; no public frontend or receiver source change.
+- Finalized exact responses/current state/recaps for both projects. Approved Git publication is scoped to Hub.
+
+### Next Steps
+- None for this feature. Website documentation may travel in its next authorized commit.
+
+
+## 2026-11-28 14:38 - latest Hub workflow and live verification
+
+### User Request
+Follow the latest Hub workflow through completion and verify live deployment health.
+
+### Codex Response
+Latest main push run 46191650885 completed successfully at 2026-11-28T21:34:33Z, 14:34:33 Phoenix. Both check/deploy jobs and every required step passed. It deployed 3eabedf801d2b62a83ef8dbf4acfa3312f7f88a7. CI ran 233 application tests: 231 passed/two existing skips, plus all 17 receiver tests. Exact-commit image, disposable persistence and automatic rollback checks passed.
+
+### Actions
+Commands:
+- Read current project records and workflow; used GitHub run list/view and immutable job logs to verify final status and actual test counts. Rechecked that no newer main workflow exists.
+- Used pinned-host restricted SSH status for the expected full SHA. Web, MCP and worker are healthy at image sha256:56733974ac1a57d62def175052f91da9ba4f59e9db81f29cf2c13a082042f3ed, UID988:GID984. Existing data and credentials preserved. Per-release backup: /var/backups/nullcorp-hub/deployments/1795901650796160805-3eabedf801d2.
+- Independently reran public_health.py, check_access_public.py and check_submissions_public.py: public Hub/OAuth metadata and all ten owner-boundary probes passed. No authenticated customer content was read and no submission or outgoing notification was created.
+- Direct-origin HTTPS using pinned DNS resolution returned 200 with certificate verification result 0.
+- Ordinary SSH read-only systemctl checks confirm Compose enabled/active, both monitor/submissions timers enabled/active, and their latest workers Result=success/exit 0. One-shot workers inactive between runs are expected. Host filesystem usage was 23.4 percent with about 78.8 GB available.
+- Fetched origin and compared deployed SHA through origin/main; every later committed change is Markdown documentation. Application source matches the latest published application.
+Files changed:
+- Standard project transcript/history/state and daily/weekly recaps in both repositories.
+- Nonsecret evidence output/live-deployment-hub-live-verification-mx0xi1jk.json in Hub, outside Git.
+Decisions:
+- Preserve production databases/config/credentials. This check uses status and denied-access probes only; it does not redeploy, restart services or execute separate staged host installers.
+- No new implementation changelog entry for routine verification records. Existing concurrent edits are preserved.
+Errors/Fixes:
+- None required.
+
+### Next Steps
+- None for the requested workflow/live-health verification.
+
+## 2026-11-28 14:42
+
+### User Request
+Whether all latest NullCorp and Hub work is committed and pushed.
+
+### Codex Response
+Feature/application code is published, but newer documentation and project records remain local. Fetched GitHub main directly: website 747d4f2636af4af895504a2e03362db5727feeb4, Hub 9a4d1325fd2d9fd69a72e6bdef35cb5f651b266c. All tracked non-Markdown application/configuration files match origin/main.
+
+### Actions
+- Compared primary working files byte-for-byte with remote blobs, distinguishing already-published files in a behind checkout from actual unpublished edits. Website primary HEAD matches remote; Hub primary HEAD is one commit behind, with its Submissions README/guide already present remotely.
+- Before this audit's logging, website had seven unpublished documentation/record files, including server/README.md and changelog; Hub had eight, including docs/access-control.md, changelog and transcript index. No pending application code in either primary checkout.
+- Reviewed all Hub review worktrees: no tracked source edits or untracked application/ops files. Preserved local artifacts and the old assets/index.html redirect placeholder; private Hub remains its separate repository.
+- Updated exact transcript, state and recaps only. No source/runtime change, commit, push or test run. Audit evidence is output/publication-audit-before-records.json in the website repository.
+
+### Next Steps
+- Remaining documentation/record changes can be published on a subsequent explicit request covering both repositories.
+
+
+## 2026-11-28 14:46 - final deployment verification record publication
+
+### User Request
+Commit and push final deployment verification records in both repositories, excluding test output.
+
+### Codex Response
+Reviewed the final Hub deployment, private inbox, gateway acceptance and current project records, plus the website inbox-access guidance and verification records. The completed workflow/live-health evidence is documented with the verified 3eabedf runtime and successful run 46191650885. Corrected current-versus-original release wording in the guides while retaining the original feature acceptance results.
+
+### Actions
+Commands:
+- Inspected status, scoped diffs/history and project state in both repositories; fetched both origin branches.
+- Reviewed every changed tracked path as Markdown documentation and ran scoped whitespace and credential checks.
+- Prepared documentation-only [skip ci] commits and normal non-force pushes; preserve incoming Hub documentation commit 9a4d132 in the final history. Both remote main references must match before emitting the saved completion response.
+Files changed:
+- Hub: final verification guides, README/changelog/transcript index and current project records/recaps.
+- Website: server inbox-access README, related changelog and project records/recaps.
+Decisions:
+- Exclude output/, .playwright-cli/, record locks, private databases/config/credentials and the pre-existing untracked assets/index.html redirect. The nested Hub remains its own repository.
+- Preserve parallel-chat documentation and update only verified release wording. No application, workflow, dependency or live configuration change. No redundant deployment or application retest for these documentation-only records.
+Errors/Fixes:
+- None in the reviewed documentation checks.
+
+### Next Steps
+- None for the requested publication after the required final GitHub reference checks; the saved final response is delivered only after those pass.
+
+
+### Concurrent documentation reconciliation, 2026-11-28T14:48:45-07:00
+
+Preserved incoming Hub commit 9a4d132 and both current runtime proof and historical private-inbox acceptance. Seven Markdown conflicts were resolved without application changes. Final GitHub references are checked before the saved completion response is emitted.
+
+Resolved-index check: explicitly staged all resolved Markdown conflicts, including files matching HEAD, before reviewing stage-0 blobs. The initial review stopped on an unresolved-index entry; no commit or push occurred during that failed check.

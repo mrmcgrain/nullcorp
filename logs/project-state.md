@@ -1,8 +1,8 @@
 # Project state
 
-## Final publication checkpoint
+## Final verification records publication
 
-2026-11-28T14:25:02-07:00: initial record pushes Hub 0ad8b53 and website bd1caab are verified. The final follow-up also includes the completed concurrent Cloudflare gateway preflight fix; all 11 gateway tests passed. Latest source CI/deployment is still in progress and is not represented as completed. Earlier reviewed source 7fef828 passed both jobs, public health/access and all three container checks. This publication keeps generated test output, private runtime data/credentials, locks and the pre-existing untracked website assets/index.html outside Git.
+2026-11-28T14:45:16-07:00: the authorized final publication includes deployment, private inbox and gateway acceptance notes plus current project records. Commits contain Markdown documentation only and use [skip ci]. The verified Hub application remains 3eabedf with successful run 46191650885; this publication does not change runtime code or configuration. Test output, browser artifacts, private databases/credentials, locks and the pre-existing untracked website assets/index.html remain outside the commits. Current runtime proof is recorded below; exact publication commits are available in Git history.
 
 
 ## Objective
@@ -34,7 +34,7 @@ Public website: static HTML/CSS/JavaScript -> GitHub Pages -> Cloudflare -> null
 - CHANGELOG.md, logs/prompt-log.md, logs/conversation-log.md, dailyprompt.md, weeklyprompt.md and allPrompts.md: project records.
 
 ## Services and environment
-- Private inbox owner access: authenticated VPS terminal as mmcgrain, then sudo -u nullcorp-intake with NULLCORP_INTAKE_DB=/var/lib/nullcorp-intake/requests.sqlite3 and /srv/apps/nullcorp-intake/venv/bin/python /srv/apps/nullcorp-intake/current/server/intake.py list or show NC-REFERENCE. No browser inbox dashboard exists. Live CLI paths and service user verified 2026-11-28T13:56:53-07:00; viewing data requires the owner’s sudo authentication.
+- Private inbox owner access: https://hub.nullcorp.dev/todo/submissions/ using the existing Hub owner login, username nullcorp. Six saved requests connected, a private copy refreshes every minute and the UI shows its age/failure state. Authenticated VPS list/show commands remain available. Original storage and FormSubmit are independent.
 - Authenticated GitHub commands in this session require GH_CONFIG_DIR=/home/null/.config/gh. XDG_CONFIG_HOME points to a separate migrated desktop configuration with no gh login. The successful push used a command-scoped gh credential helper; no global configuration or credential values were changed or recorded.
 - CI/CD: .github/workflows/pages.yml continues publishing the static public allowlist to GitHub Pages. The new .github/workflows/intake-vps.yml separately tests and deploys the receiver on relevant main pushes or manual dispatch. Production is enabled with INTAKE_DEPLOY_ENABLED=true. The administrator completed the one-time VPS setup, and receiver run 46178746281 successfully deployed revision 306ad5235511b26d59bd5e2b2dbe6399aa1108c4. Dedicated deployment/host-key secrets are stored in GitHub, and the intake-production environment admits only main. Current receiver run 46186659949 deployed b140939f0f1e1b72d06724badca8749a0daa4d50. The guarded administrator switch enabled FormSubmit and both production form types passed actual email acceptance. See docs/intake-cicd.md and docs/intake-formsubmit-notifications.md for active deployment/delivery; docs/intake-slack-notifications.md preserves the earlier delivery and rollback record. HUB remains a separate repository and workflow.
 Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullcorp. GitHub mrmcgrain/nullcorp, main. Linux with Python and Node available. Temporary loopback previews serve the allowlisted _site artifact at http://127.0.0.1:4179/ and the functional intake preview at http://127.0.0.1:4180/. The browser is left on /project-brief/ on port 4180. These development servers may stop when their sessions end. The primary connected Google Calendar uses America/Phoenix. A public NullCorp consultation schedule is configured and loads successfully. No calendar appointment was created in this publication task.
@@ -65,7 +65,7 @@ Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullc
 - Current app-host routing is recorded in docs/project-hosting.md. Main Ava and the moved projects are independently verified; unrelated Hub/OSINT/Respond operational work stays in its owning records.
 
 ## Current work
-The owner requested a Submissions page in the separate private Hub. Source 4a43422 is pushed; image deployment and the machine-pinned sudo exporter setup are in progress. Owner-only list/detail/search/filter/pagination and 26 synthetic browser checks pass. Current source inbox and FormSubmit remain unchanged; actual Hub inbox data acceptance is pending. See HUB/logs/project-state.md.
+The private Hub Submissions page is live at https://hub.nullcorp.dev/todo/submissions/ under existing owner sign-in. Source 4a43422/run 46191361460 and host setup are complete: six saved requests in a readable minute-refreshed private copy, five live public privacy checks, healthy containers and preserved inbox/notifications. Full details/search/type filters/pages and 26 synthetic browser checks pass. See HUB/logs/project-state.md and server/README.md. Website owner-help/record changes are local documentation; no public frontend or receiver change was needed.
 
 FormSubmit is active and production-verified. Source b140939f0f1e1b72d06724badca8749a0daa4d50 is pushed and deployed; receiver run 46186659949 and Pages run 46186660235 succeeded. The administrator switch preserved all four existing requests and removed intake-worker Slack/SMTP credential bindings. The new brief NC-CE32445B3DEAAC7B and quote NC-DED023AFEE8F7E1C both returned 201, and their actual emails were independently matched in Inbox. Worker Result=success/exit 0, condition passes and minute timer active. All 36 local/CI tests and production Gunicorn smoke pass. No implementation or activation work remains for this request. Final verification records were pushed in 7316bc55bf8df45362d030a8a9c4f19516f2b20c.
 
@@ -81,6 +81,8 @@ The professional company website, all 15 public content pages, Projects entries 
 - Keep private Hub and unrelated VPS service work in their owning projects.
 
 ## Last known working state
+
+2026-11-28T14:34:15-07:00: private Hub Submissions deployed/connected with six requests, successful refresh, five live owner boundaries and preserved FormSubmit. Hub source 4a43422/run 46191361460.
 
 2026-11-28T13:43:46-07:00: FormSubmit worker active and both live request types verified through actual emails to hello@nullcorp.dev. References NC-CE32445B3DEAAC7B and NC-DED023AFEE8F7E1C reached Inbox at 20:40:10 and 20:40:13 UTC. Existing inbox preserved, worker success/exit 0, timer active, source b140939.
 
@@ -127,4 +129,4 @@ Local files are authoritative. Persistent logging began 2026-10-12; earlier comp
 
 ## Publication status
 
-Verified 2026-11-28T14:22:16-07:00: website/intake source and hosting/FormSubmit documentation include pushed commit 7316bc5. Reviewed Hub monitoring/gateway/deployment source is pushed through 7fef828, and newer Reddit source/records through 5b95891 are retained. The reviewed Hub release passed both GitHub jobs and independent live health/access/container checks. This authorized turn includes the remaining project records in both repositories with test output/private runtime files excluded. The newer Reddit release has its own in-progress run 46190977485. The pre-existing untracked assets/index.html redirect remains local.
+Verified 2026-11-28T14:38:21-07:00: latest Hub main workflow 46191650885 completed successfully and live Hub is healthy at 3eabedf801d2b62a83ef8dbf4acfa3312f7f88a7. All three containers, public/origin HTTPS, Access/Submissions owner boundaries and monitor/inbox-refresh timers pass. CI ran 233 app tests: 231 passed/two existing skips, plus 17 receiver tests; persistence and rollback checks passed. Existing data and credentials were preserved. Later committed Hub changes are documentation only. Website/intake source remains published; current Hub runtime details belong to HUB/logs/project-state.md. This verification changed project records only, with generated evidence outside Git.

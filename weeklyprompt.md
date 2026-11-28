@@ -20,7 +20,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-23 through 2026-11-29 in progress
 
-Last updated: 2026-11-28T14:24:50-07:00. In progress; coverage is limited to available recorded project work.
+Last updated: 2026-11-28T14:46:38-07:00. In progress. Partial recorded coverage; no hours inferred.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -113,3 +113,11 @@ Last updated: 2026-11-28T14:24:50-07:00. In progress; coverage is limited to ava
 - 2026-11-28T14:25:02-07:00. Final publication follow-up includes the completed Cloudflare gateway preflight fix and concurrent project records. All 11 gateway tests pass. Initial record pushes 0ad8b53/bd1caab were independently verified; the latest source workflow is still in progress, while earlier reviewed release 7fef828 passed and is healthy. Test output and private runtime files stay outside Git. [Exact checkpoint](logs/prompt-log.md).
 
 - 2026-11-28T14:27:04-07:00. Preserved the concurrently published private Submissions inbox in the final source merge; all 17 submissions/storage/privacy/setup tests pass on the combined checkout. Existing gateway preflight and project-record changes are retained. Latest CI remains in progress; raw test output stays local.
+
+- 2026-11-28T14:34:15-07:00. Completed private Hub Submissions deployment/connection. Six saved requests are readable through a private minute-refreshed copy. Run 46191361460, exact image/healthy containers, preservation, five independent live inbox guards and existing Access guards pass. FormSubmit remains active. Full pinned suite and 26 synthetic browser checks passed; preview stopped. [Exact response](logs/prompt-log.md).
+
+- 2026-11-28T14:38:21-07:00. Verified latest Hub run 46191650885 fully passed and live revision 3eabedf matches. CI: 231 app tests passed/two existing skips, 17 receiver tests passed, real persistence/rollback checks passed. Independent HTTPS, origin TLS, ten owner-boundary probes, all three healthy containers and successful monitoring/inbox-refresh timers pass. Existing data/credentials preserved; later Git commits are docs only. Verification required no source or runtime change. [Exact result](logs/prompt-log.md).
+
+- 2026-11-28T14:42:41-07:00. Audited both repositories against freshly fetched GitHub main. All tracked application code is published; remaining local changes are website inbox help, Hub gateway verification documentation, changelogs and project records. No commit/push or runtime mutation. [Exact status](logs/prompt-log.md).
+
+- 2026-11-28T14:46:38-07:00. Documented and reviewed the final deployment verification-record publication for both repositories, including completed inbox/gateway notes and website access help. Scoped files are Markdown only; test output and private runtime files are excluded. [Exact publication result](logs/prompt-log.md).

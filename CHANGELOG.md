@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-28: Documented browser access to saved website requests through the separate private Hub Submissions page. The Hub implementation is deployed in its own repository, with six preserved requests, a minute-refreshed private copy and existing owner authentication. Website intake storage and FormSubmit delivery remain independent.
+
 - 2026-11-28: Added FormSubmit notifications after private VPS intake storage, with a fixed owner recipient, activation-aware retries, durable acknowledgement records and preservation of previously delivered requests. Activated hello@nullcorp.dev and verified a matching synthetic email from a separate private VPS validation inbox. Added a tested, guarded worker-switch helper and deployment guide; source is committed and deployed in b140939, the administrator worker switch succeeded, and both live form types were independently matched to FormSubmit emails in Inbox.
 - 2026-11-28: Listed Item Value, LeadDash, Ava First 72 and Voice Agent Preview on the Projects page, with canonical Projects links, access labels, descriptions and matching discovery metadata.
 

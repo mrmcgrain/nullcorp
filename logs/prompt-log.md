@@ -2658,3 +2658,166 @@ Options shown: Completed successfully; It reported an error.
 ```
 
 Status: administrator setup independently verified complete; exact source image deployment still in progress.
+
+
+Completion for turn hub-submissions-ffb4cf8748df47e78c5791cf41a2c5d9 at 2026-11-28T14:34:15-07:00
+
+### Assistant commentary
+
+```json
+"The tests inside the built image and the disposable database-persistence checks passed. The pipeline is now testing rollback before it activates the production image. The private submissions copy is already connected and refreshing."
+```
+
+### Assistant commentary
+
+```json
+"The rollback checks passed, and the pipeline is now activating the production image. I’ll check the live page and confirm the private copy is still accessible after deployment."
+```
+
+### Assistant commentary
+
+```json
+"The release is live, and all five public inbox access checks passed. The deployed Hub containers are healthy, the private refresh job is running, and FormSubmit notifications remain active.\n\nI’m saving the final verification notes, then I’ll give you the direct link."
+```
+
+### Assistant final, prepared for delivery after verified production acceptance
+
+```json
+"The Submissions page is live in your private Hub: **[Open Submissions](https://hub.nullcorp.dev/todo/submissions/)**.\n\nUse your usual Hub login, username **nullcorp**. If sign-in takes you to the dashboard, click **Submissions**.\n\nYou can:\n\n- View project briefs and quote requests, newest first.\n- Search by name, email, project details or NC reference.\n- Filter by form type and open the complete submission.\n- Use **Reply by email** to open a reply in your email app.\n\nAll **six existing submissions** are connected. The private copy refreshes every minute and shows its last update time. Your original VPS inbox and FormSubmit notifications remain active.\n\nThe [deployment](https://github.com/mrmcgrain/nullcorp-hub/actions/runs/46191361460) and live privacy checks passed. Desktop and phone layouts passed 26 browser checks using synthetic data.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:1656-1657|note=[preserved existing owner login and session boundaries]\nrollout_summaries/2026-11-22T06-19-07-mTxj-hub_login_username_password_visibility.md:19-22|note=[recovered authentication and data preservation requirements]\n</citation_entries>\n<rollout_ids>\n01a201e8-8ec1-77f0-969f-9562102db45d\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Status: complete. Source deployment, private-copy connection and all five live public owner-boundary checks pass. Exact response finalized for delivery after documentation publication and mirror verification. The synthetic preview/session are stopped. No further user authentication or approval is required for this request.
+
+
+## Turn hub-live-verification-mx0xi1jk
+Timestamp: 2026-11-28T14:34:56-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: in progress; checking workflow and live deployment
+
+### User
+
+```json
+"go ahead and check the latest Hub workflow through completion and verify the live deployment is healthy"
+```
+
+### Assistant commentary
+
+```json
+"I’ll follow the latest Hub workflow through completion, then check the deployed revision, container health and live HTTPS access checks."
+```
+
+
+### Completion of turn hub-live-verification-mx0xi1jk
+Timestamp: 2026-11-28T14:38:21-07:00
+
+### Assistant commentary
+
+```json
+"The latest workflow completed successfully, including the image, persistence, rollback and deployment checks. I’m now checking the live VPS independently, including the protected Access and Submissions routes."
+```
+
+### Assistant commentary
+
+```json
+"The VPS is running the expected `3eabedf` revision, and all three Hub containers are healthy. HTTPS and the protected-route checks pass. The monitoring and inbox-refresh timers are active, with successful recent runs. I’m saving the verification result."
+```
+
+### Assistant final, finalized for delivery
+
+```json
+"The latest [Hub workflow](https://github.com/mrmcgrain/nullcorp-hub/actions/runs/46191650885) **completed successfully**, and the live deployment is healthy.\n\nIt deployed **`3eabedf`** at **2:34 pm Phoenix time**. CI passed **231 application tests** and **17 deployment tests**, with two existing tests skipped. Persistence and automatic rollback checks also passed.\n\nIndependent live checks confirmed:\n\n- Web, MCP and delivery-worker containers are healthy and running the expected revision.\n- Public HTTPS and OAuth metadata respond correctly, with valid TLS at the origin.\n- Access and Submissions routes enforce the owner-login boundary.\n- Monitoring and inbox-refresh timers are active, with successful recent runs.\n- Existing data and credentials were preserved.\n\nLater GitHub commits contain documentation only, so the deployed application matches the latest application source.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Preserved private Hub state boundaries during live verification]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Recording complete. Verification-only turn; application source and production configuration were not changed. Exact final is saved for delivery after record mirror verification.
+
+
+## 2026-11-28T14:40:34-07:00 | turn publication-audit-02d112491b3b452e89533dd1343078bb
+
+Project root: /mnt/dev/23/nullcorp
+Status: in progress, publication audit
+
+### User
+
+```json
+"is all the latest nullcorp and hub work committed and pushed now?"
+```
+
+### Assistant commentary
+
+```json
+"I’ll compare both repositories with GitHub and check for any remaining local changes."
+```
+
+### Assistant commentary
+
+```json
+"The application changes are pushed, including FormSubmit and the private Hub Submissions page. I found newer documentation and project-record updates that are still local, so the answer isn’t a complete yes yet."
+```
+
+### Assistant final, prepared for delivery
+
+```json
+"**Not completely.** The feature code is committed and pushed, including FormSubmit and Hub Submissions. Newer documentation and project records remain local.\n\n| Repository | Latest on GitHub | Still local |\n|---|---|---|\n| NullCorp | [`747d4f2`](https://github.com/mrmcgrain/nullcorp/commit/747d4f2636af4af895504a2e03362db5727feeb4) | Inbox-access help, changelog, logs and recaps |\n| Hub | [`9a4d132`](https://github.com/mrmcgrain/nullcorp-hub/commit/9a4d1325fd2d9fd69a72e6bdef35cb5f651b266c) | Access-control verification docs, changelog, transcript index, logs and recaps |\n\nI compared the file contents with GitHub: **all tracked application code matches the remote**. The remaining tracked differences are documentation and records.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:386-387|note=[separated local changes from GitHub publication status]\nrollout_summaries/2026-11-28T02-52-22-rONM-ava_realtime_to_gpt_live_migration.md:62-62|note=[used explicit local and GitHub status reporting]\n</citation_entries>\n<rollout_ids>\n01a22011-6bf2-7cd1-8894-2ef7fa865cbe\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Turn publication-audit-02d112491b3b452e89533dd1343078bb completed at 2026-11-28T14:42:41-07:00. Read-only publication audit; no new commit or push. The previous Submissions completion response is present in the canonical transcript and matches the visible delivered response.
+
+
+## Turn final-verification-records-mx0xsx9x
+Timestamp: 2026-11-28T14:43:24-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: in progress; documentation-only publication with test output excluded
+
+### User
+
+```json
+"go ahead and commit and push the final deployment verification records in both repos too, leave the test output out"
+```
+
+### Assistant commentary
+
+```json
+"I’ll commit and push the deployment verification records in both repos, keeping test output and runtime files out. I’ll check both GitHub branches afterward to confirm the pushes."
+```
+
+
+### Publication review for final-verification-records-mx0xsx9x
+Timestamp: 2026-11-28T14:45:16-07:00
+
+### Assistant commentary
+
+```json
+"The pending changes are documentation and project records. I’m including the completed inbox and gateway verification notes, and preserving the newer Hub documentation already on GitHub."
+```
+
+
+### Completion record for final-verification-records-mx0xsx9x
+Timestamp: 2026-11-28T14:46:38-07:00
+
+### Assistant final, finalized for delivery after publication checks
+
+```json
+"Committed and pushed the final verification records to `main` in both repositories:\n\n- [Hub](https://github.com/mrmcgrain/nullcorp-hub/commits/main/): deployment, inbox and gateway verification notes, plus project records.\n- [NullCorp website](https://github.com/mrmcgrain/nullcorp/commits/main/): deployment records and inbox-access documentation.\n\nBoth pushes were verified against GitHub. Test output, browser artifacts, lock files and private runtime data were excluded. The commits contain documentation only and use `[skip ci]`.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Kept private Hub databases and backup artifacts outside Git]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Recording complete. This exact response is withheld until both scoped commits/pushes and remote references are verified.
+
+
+### Final publication review
+Timestamp: 2026-11-28T14:48:45-07:00
+
+The earlier finalization entry was an un-emitted draft. The completion response below follows the final commentary and publication checks.
+
+### Assistant commentary
+
+```json
+"The Hub records overlap with the newer documentation commit. I’m resolving those differences, keeping the current deployment details and both sets of verification notes."
+```
+
+### Assistant final, finalized for delivery
+
+```json
+"Committed and pushed the final verification records to `main` in both repositories:\n\n- [Hub](https://github.com/mrmcgrain/nullcorp-hub/commits/main/): deployment, inbox and gateway verification notes, plus project records.\n- [NullCorp website](https://github.com/mrmcgrain/nullcorp/commits/main/): deployment records and inbox-access documentation.\n\nBoth pushes were verified against GitHub. Test output, browser artifacts, lock files and private runtime data were excluded. The commits contain documentation only and use `[skip ci]`.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Kept private Hub databases and backup artifacts outside Git]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
