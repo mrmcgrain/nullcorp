@@ -1,0 +1,48 @@
+{
+  "host": "projects.nullcorp.dev",
+  "routes": [
+    {
+      "name": "Black Pearl Massage",
+      "old_path": "/demos/black-pearl-massage",
+      "new_path": "/black-pearl-massage",
+      "status": 301
+    },
+    {
+      "name": "Item Value",
+      "old_path": "/item-value",
+      "new_path": "/item-value",
+      "status": 308
+    },
+    {
+      "name": "LeadDash",
+      "old_path": "/leads-dashboard",
+      "new_path": "/leads-dashboard",
+      "status": 308
+    },
+    {
+      "name": "Voice Agent preview",
+      "old_path": "/newapp",
+      "new_path": "/voice-agent",
+      "status": 308
+    },
+    {
+      "name": "Ava First 72",
+      "old_path": "/ava-first-72",
+      "new_path": "/ava-first-72",
+      "status": 308
+    }
+  ],
+  "primary_receptionist": "https://receptionist.nullcorp.dev/",
+  "private_project": "/ava-first-72/",
+  "legacy_callback": "https://receptionist.nullcorp.dev/newapp/api/billing/webhook",
+  "status": "applied-and-publicly-verified",
+  "backup": "/srv/apps/nullcorp-project-hosts/20261128T185605Z/applied-20261128T185846Z",
+  "service_origin_overrides": [
+    "/etc/nullcorp-projects/ava-first-72.env",
+    "/etc/nullcorp-projects/item-value-doc-app.env",
+    "/etc/nullcorp-projects/voice-agent.env"
+  ],
+  "main_ava_remains_on_receptionist": true,
+  "source_helper_sha256": "3f57b0a61fa175f43dff6b312f1d3fd73b7c8d66cbdddb6fb70e27441b14b890",
+  "keyboard_rescue_download": "https://projects.nullcorp.dev/downloads/KeyboardRescue-0.1.0-debug.apk"
+}

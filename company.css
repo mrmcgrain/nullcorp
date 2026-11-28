@@ -303,6 +303,7 @@ h1 em { color: var(--lime); }
 .projects-page-section .projects-empty { min-height: 210px; }
 .projects-next { display: flex; gap: 35px; flex-wrap: wrap; margin-top: 28px; }
 .project-card { padding: clamp(25px, 4vw, 50px); border: 1px solid #b7c2ac; background: #f8f9f2; }
+.project-card + .project-card { margin-top: 24px; }
 .project-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .project-card-heading .eyebrow { color: #52683e; }
 .project-badge { padding: 8px 11px; border: 1px solid #b7c2ac; color: #39502b; font: 10px/1.5 "SFMono-Regular", Consolas, monospace; }
