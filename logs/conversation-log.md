@@ -1281,3 +1281,83 @@ All requested work is complete: private-first intake and actual FormSubmit email
 
 ### Next Steps
 - None for this request.
+
+## 2026-11-28 13:56
+
+### User Request
+How to access the private VPS inbox and view saved submissions.
+
+### Codex Response
+Provided copy-and-paste administrator commands to list references and show a full request by NC reference. Explained that the inbox currently has terminal access and no browser dashboard; a private Hub Submissions page would be separate future work.
+
+### Actions
+Commands:
+- Inspected server/README.md owner-access documentation and server/intake.py list/show implementations.
+- Used the existing pinned-key SSH connection to verify /srv/apps/nullcorp-intake/current resolves to b140939, the Python runtime/source paths exist, and the receiver is active under nullcorp-intake.
+- Attempted sudo -n -u nullcorp-intake with the documented database path and list command. VPS requires a password, so no private submission data was read in this turn.
+Files changed:
+- Project prompt/history/state and daily/weekly records only. No application, infrastructure or inbox changes.
+Decisions:
+- Owner access remains authenticated terminal access; no public inbox-reading route or new dashboard was added.
+Errors/Fixes:
+- A documentation search named a nonexistent docs/intake-vps-deployment.md. Used the actual server/README.md and docs/intake-cicd.md paths instead.
+- Corrected stale Slack/current-deployment wording in project-state to reflect the already-verified FormSubmit activation and published verification records.
+
+### Next Steps
+- Owner can run the provided commands with their VPS sudo authentication.
+- Add an authenticated Hub Submissions page only if requested.
+
+
+## 2026-11-28 13:58
+
+### User Request
+Check whether all latest NullCorp work is committed and pushed.
+
+### Codex Response
+Verified parent website/intake main, origin/main and GitHub main all equal 7316bc55bf8df45362d030a8a9c4f19516f2b20c, including completed hosting documentation and newer FormSubmit source/final verification records. Only new project transcript changes were tracked locally at inspection. Untracked browser output, output/, and the small assets/index.html root-redirect stub remain outside Git. The nested HUB directory is a separate nullcorp-hub repository with uncommitted application/deployment work and local b1f3e34 behind GitHub 6ba6a84 by one commit.
+
+### Actions
+Commands:
+- Read-only git status, diff/stat, log, revision and recent commit-scope checks for the website repository.
+- Independent GitHub main-reference API checks for nullcorp and nullcorp-hub; local Hub status/revision/remote inspection.
+- Read untracked assets/index.html to classify it as a redirect stub; no private databases or credential values inspected.
+Files changed:
+- logs/prompt-log.md, logs/conversation-log.md, logs/project-state.md and daily/weekly recaps: this status result and exact response only.
+Decisions:
+- Kept separate Hub changes and private/local artifacts outside the website publication claim. This informational request does not authorize another commit/push.
+Errors/Fixes:
+- None affecting the status result.
+
+### Next Steps
+- Separate Hub application/deployment work remains uncommitted in its owning checkout. Routine new website project records and local artifacts remain local.
+
+
+## 2026-11-28 14:22
+
+### User Request
+Commit and push the remaining Hub changes and project records; leave test output out.
+
+### Codex Response
+Published the reviewed Hub source in 0954115bcee7fd690dc597965d7296f7a4d804bf, merged concurrent verified Marketing records in cca19810b616354c669001d3788f14791c4091b1, and included the subsequently completed trusted-host Compose setting/guide in 7fef828165f8b3c43487070a24e46dc3ea50569c. Both release runs 46190295210 and 46190438708 passed check and deploy. Independent public health/OAuth metadata and five access-owner-boundary probes pass. Restricted deployment status confirms revision 7fef828, all three containers healthy as UID988:GID984 and existing data/credentials preserved.
+
+### Actions
+Commands:
+- Fetched and reviewed both repositories, pending source/docs, deployment workflow and isolated-worktree baselines.
+- Snapshotted reviewed files privately, merged the newer GitHub source/records and retained concurrent local records. Canonical deploy/check.py passed with the required staged-app environment; CI confirmed 203 app checks: 201 passed/two existing routing-environment skips, plus all 17 receiver checks. Six new gateway-boundary checks also passed after the final helper update.
+- Checked source syntax, scoped whitespace and staged credential patterns. Audited every staged path to exclude generated output, runtime data, credentials and locks. Tests/verification scripts are source, not generated output.
+- Used non-force pushes. The first push was rejected after another chat advanced main; fetched/merged its documentation, resolved only the current-state conflict and preserved all incoming content.
+- Aligned the shared Hub main baseline without discarding ongoing file edits; private pre-alignment copies are under /home/null/.local/share/nullcorp-hub/publication-snapshots/hub-and-records-publication-mx0wgzil.
+- Preserved the newer Reddit source c82744f and records 5b95891 from the other chat. Shared Hub source matches that newer published baseline; its independent run 46190977485 remains in progress at this checkpoint.
+Files changed:
+- Hub: monitoring/DNS/backup-evidence collection, historical guarded Docker/access/operations recovery tools, gateway policy/cache/staging/verification helpers, Compose trusted-host configuration, related tests and release documentation.
+- Both repositories: exact transcript, concise history, current state, daily/weekly recaps; Hub also retains its gateway changelog/index updates. Final documentation-only record commits use [skip ci].
+Decisions:
+- Keep Hub as its own repository; do not add it as a nested Git link in the company-site repository. No application source or private data is added to the website records commit.
+- Generated output/, .playwright-cli/, record lock files, private database/config/credential files and the pre-existing assets/index.html redirect remain outside these commits. No separately staged host gateway/DNS administrator action was executed by this publication.
+Errors/Fixes:
+- Corrected the local test environment to run environment-dependent checks through the canonical release command; the initial unconfigured discovery omitted those checks.
+- Preserved both parallel chat record continuations and retained the published Marketing changelog entry during reconciliation.
+
+### Next Steps
+- Verify final documentation commits/pushes and standard Obsidian mirror hashes before emitting the saved response.
+- The newer Reddit deployment and any separately authenticated hostname gateway/DNS setup remain with their owning active work.

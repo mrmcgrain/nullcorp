@@ -21,7 +21,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-28 in progress
 
-Last updated: 2026-11-28T13:45:47-07:00. In progress; coverage is limited to available recorded project work.
+Last updated: 2026-11-28T14:22:16-07:00. In progress. Partial recorded coverage; no hours inferred.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -102,3 +102,9 @@ Last updated: 2026-11-28T13:45:47-07:00. In progress; coverage is limited to ava
 - 2026-11-28T13:37:46-07:00. Confirmed the deployed FormSubmit source and ready administrator switch. Provided the final sudo command; the available SSH account requires administrator authentication. No production email success is claimed until that command and fresh receipt-to-mail verification complete.
 
 - 2026-11-28T13:43:46-07:00. Completed FormSubmit production activation. Verified preservation of the four existing private requests, worker success and active timer. New production project-brief and quote tests both returned 201 and their actual emails reached hello@nullcorp.dev’s Inbox within a minute, with matching references and test content. No production implementation work remains.
+
+- 2026-11-28T13:56:53-07:00. Explained private VPS inbox access with the verified list/show commands and an existing test reference. Confirmed the live release paths and service account. Actual data listing requires interactive VPS sudo authentication; no browser inbox exists or was added. [Exact instructions](logs/prompt-log.md).
+
+- 2026-11-28T13:58:10-07:00. Verified website/intake main and GitHub main match at 7316bc5, including hosting docs and latest FormSubmit publication. Remaining parent tracked work is routine records; local browser/output artifacts and assets/index.html remain untracked. Separate Hub has uncommitted app/deployment work and is one commit behind its remote. No commit, push or runtime change made for this status check. [Exact result](logs/prompt-log.md).
+
+- 2026-11-28T14:22:16-07:00. Published the remaining reviewed Hub monitoring, gateway and deployment source through 7fef828, preserving newer Marketing/Reddit commits. Both publication runs passed; CI confirms 201 app checks passed/two existing skips and 17 receiver checks. Independent public health/access and exact-revision status show all three healthy containers with preserved data/credentials. Final project records in both repositories are included in this authorized publication; generated output/private runtime files are excluded. The newer Reddit deployment remains separate. [Exact transcript](logs/prompt-log.md).

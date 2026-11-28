@@ -2338,3 +2338,254 @@ The integration is deployed in [`b140939`](https://github.com/mrmcgrain/nullcorp
 ````
 
 Turn formsubmit-7cad9292d612403fb00bbc6ac754562c completed at 2026-11-28T13:45:47-07:00. This successful final supersedes the un-emitted pending-administrator draft. Source deployment, administrator activation, private inbox preservation and both production email acceptance checks are verified. Exact response prepared for delivery after record publication and mirror verification.
+
+
+## Turn nullcorp-publication-status-24b42bc3c2544430b6d8f6d64f00a4af
+
+Timestamp: 2026-11-28T13:55:05-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, verifying repository publication completeness
+
+### User
+
+```json
+"is all the latest nullcorp work committed and pushed now?"
+```
+
+### Assistant commentary
+
+```json
+"I’ll compare the NullCorp workspace with GitHub and check the remaining tracked and untracked files."
+```
+
+
+## 2026-11-28T13:55:21-07:00 | turn inbox-access-1d4000fa4a624f9681d8af22dfc41afc
+
+Project root: /mnt/dev/23/nullcorp
+Status: in progress
+
+### User
+````text
+how do i access the private inbox on the vps to view the submissions?
+````
+
+### Assistant commentary
+````text
+I’ll check the VPS inbox commands so I can give you the exact steps for viewing submissions.
+````
+
+### Assistant commentary
+
+````text
+The inbox has commands to list submissions and open a request by its NC reference. I confirmed the live paths. Viewing the data requires your VPS sudo password; there isn’t a web inbox dashboard yet.
+````
+
+### Assistant final, prepared for delivery
+
+````text
+Right now, you access the private inbox through your **VPS terminal**. There isn’t a web inbox dashboard yet.
+
+1. Open the same VPS terminal you used for setup, logged in as `mmcgrain`.
+
+2. **List submissions** by pasting:
+
+   ```bash
+   sudo -u nullcorp-intake \
+     env NULLCORP_INTAKE_DB=/var/lib/nullcorp-intake/requests.sqlite3 \
+     /srv/apps/nullcorp-intake/venv/bin/python \
+     /srv/apps/nullcorp-intake/current/server/intake.py list
+   ```
+
+   This shows each submission’s reference, form type and date.
+
+3. **View a submission’s full details** using its reference:
+
+   ```bash
+   sudo -u nullcorp-intake \
+     env NULLCORP_INTAKE_DB=/var/lib/nullcorp-intake/requests.sqlite3 \
+     /srv/apps/nullcorp-intake/venv/bin/python \
+     /srv/apps/nullcorp-intake/current/server/intake.py show NC-CE32445B3DEAAC7B
+   ```
+
+   That example opens our project-brief test. Replace `NC-CE32445B3DEAAC7B` with any reference from the list.
+
+If prompted, enter your VPS password. Nothing appears as you type; press Enter afterward.
+
+For easier everyday access, we can add a **Submissions** page inside your existing private Hub.
+````
+
+Turn inbox-access-1d4000fa4a624f9681d8af22dfc41afc finalized at 2026-11-28T13:56:53-07:00. Source and live CLI paths verified. The SSH session could not list data without interactive sudo authentication. Exact response prepared for delivery after mirror verification.
+
+
+### Continuation of turn nullcorp-publication-status-24b42bc3c2544430b6d8f6d64f00a4af
+
+Timestamp: 2026-11-28T13:58:10-07:00
+
+### Assistant commentary
+
+```json
+"The website repository matches GitHub, including the newer FormSubmit notification changes. The separate Hub checkout still has local application changes, so the answer differs between the two repositories."
+```
+
+### Assistant final, finalized for delivery
+
+```json
+"The **website and intake changes are committed and pushed**, including the hosting documents and latest FormSubmit notification work. Local `main` and GitHub both point to [`7316bc5`](https://github.com/mrmcgrain/nullcorp/commit/7316bc55bf8df45362d030a8a9c4f19516f2b20c).\n\nThe whole NullCorp folder still has local files:\n\n- **Separate Hub project:** [HUB](/mnt/dev/23/nullcorp/HUB) has uncommitted application and deployment changes, and its checkout is one commit behind GitHub.\n- **Website workspace:** fresh project logs/recaps, browser/test output, and an untracked [assets/index.html](/mnt/dev/23/nullcorp/assets/index.html) redirect file remain local.\n\nThere are no pending changes to the website or intake files already tracked by Git, apart from the project records updated during this check.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Hub private runtime artifacts kept separate from source publication]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Turn nullcorp-publication-status-24b42bc3c2544430b6d8f6d64f00a4af recording complete. Exact response finalized for delivery after mirror verification. Read-only publication check; no commit, push or runtime change performed.
+
+
+## 2026-11-28T14:05:59-07:00 | turn hub-submissions-ffb4cf8748df47e78c5791cf41a2c5d9
+
+Project root: /mnt/dev/23/nullcorp
+Status: in progress
+
+### User
+
+```json
+"yes lets add a submissions page to the private hub so i can view the project briefs and quote requests there"
+```
+
+### Assistant commentary
+
+```json
+"I’ll add a Submissions page to the private Hub, with a list of project briefs and quote requests and a detail view for each. I’ll check Hub’s sign-in and VPS setup first so access stays private."
+```
+
+
+## Turn hub-and-records-publication-mx0wgzil
+Timestamp: 2026-11-28T14:06:07-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: in progress; scoped commit and push with test output excluded
+
+### User
+
+```json
+"go ahead and commit and push the remaining Hub changes and project records too, leave the test output out"
+```
+
+### Assistant commentary
+
+```json
+"I’ll review and commit the remaining Hub changes, then commit the NullCorp project records. I’ll keep test output and private runtime files out of both commits and verify the pushes."
+```
+
+
+### Publication progress for turn hub-and-records-publication-mx0wgzil
+Timestamp: 2026-11-28T14:10:47-07:00
+
+### Assistant commentary
+
+```json
+"Another chat has just pushed the Hub social-login and TikTok changes. I’m reconciling that newer version with the remaining local monitoring and deployment work before committing it. The test scripts will be included; generated output will stay local."
+```
+
+### Assistant commentary
+
+```json
+"The remaining changes are reconciled in an isolated checkout, and the credential scan found no secrets. I’m running Hub’s release checks now, including the existing feature tests and deployment checks, before pushing."
+```
+
+
+### Publication progress for hub-and-records-publication-mx0wgzil
+Timestamp: 2026-11-28T14:14:54-07:00
+
+### Assistant commentary
+
+```json
+"Hub’s release checks passed. I’m committing the remaining monitoring, gateway and deployment tools with the project records now. The push will run the existing Docker deployment pipeline; generated output, lock files, databases and credentials are excluded."
+```
+
+### Assistant commentary
+
+```json
+"The Hub changes are pushed in `cca1981`, including the latest Marketing records. GitHub is building and testing that release now. I’m finishing the project records and preserving the newer gateway edits that arrived during the review."
+```
+
+
+### Completion of turn hub-and-records-publication-mx0wgzil
+Timestamp: 2026-11-28T14:22:16-07:00
+
+### Assistant commentary
+
+```json
+"The first Hub release passed its image, persistence and rollback checks and is deploying. The final Compose follow-up is queued behind it. Both projects’ records have been mirrored and hash-verified; I’m waiting for that final release check before publishing the completion records."
+```
+
+### Assistant commentary
+
+```json
+"The final Hub run has passed the image and persistence checks and is now rehearsing rollback. The source is pushed; the remaining step here is to publish the completion records once deployment finishes."
+```
+
+### Assistant commentary
+
+```json
+"The reviewed Hub release deployed successfully. Live health and access checks pass, and all three containers are healthy. I’m committing the final records in both repositories now. The newer Reddit work is already on GitHub and has its own deployment run in progress."
+```
+
+### Assistant final, finalized for delivery
+
+```json
+"Committed and pushed the remaining reviewed Hub changes and the project records in both repositories.\n\n- **Hub:** monitoring, gateway and deployment tools, Compose settings, documentation and project records. The newer Reddit work from the other chat is also preserved on `main`.\n- **NullCorp website:** conversation logs, current project state and daily/weekly records.\n\n[Hub CI and deployment passed](https://github.com/mrmcgrain/nullcorp-hub/actions/runs/46190438708): **201 app tests passed**, two existing checks were skipped, and all **17 deployment tests passed**. Live health and access checks passed, and all three Hub containers are healthy.\n\nTest output, browser artifacts, private databases, credentials and lock files stayed out. The existing untracked [assets/index.html](/mnt/dev/23/nullcorp/assets/index.html) redirect also remains local.\n\nThe newer Reddit release has a [separate deployment run](https://github.com/mrmcgrain/nullcorp-hub/actions/runs/46190977485) still in progress.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Kept private Hub databases and backup artifacts outside Git]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Exact response finalized. Final record commits and both GitHub main references must be verified before this response is emitted. Test output and private runtime files are excluded.
+
+
+Continuation for turn hub-submissions-ffb4cf8748df47e78c5791cf41a2c5d9 at 2026-11-28T14:22:29-07:00
+
+### Assistant commentary
+
+```json
+"Hub uses a Python app with an existing owner login and a dark, purple-accented interface. I’m using the UI design skill to match that style.\n\nI’ll add search, form-type filters and full submission details. Hub will read a private copy refreshed from the intake database, keeping the original inbox and notification worker separate. I also found active Hub work from other chats, so I’ll keep this change isolated."
+```
+
+### Assistant commentary
+
+```json
+"I’ll use `/todo/submissions/`, which already falls under Hub’s private routing. The page will show when its inbox copy was last refreshed and flag stale data.\n\nThe main changes will be a new `hub_submissions.py` module, a small hook in `app.py`, and an exporter with a tested VPS setup script. The main risk is a stopped exporter making the list look current, so I’ll test that failure state explicitly."
+```
+
+### Assistant commentary
+
+```json
+"The list and detail views are built. The first checks pass for search, filters, pagination, private access and handling submitted text safely.\n\nI’m now wiring the VPS refresh job. It will read the intake database without changing it and place a private copy in Hub’s existing storage. I’ll also disable request logging for this page so searches containing names or email addresses don’t enter the access log."
+```
+
+### Assistant commentary
+
+```json
+"The new inbox checks pass. The full Hub suite hit a mismatch in the workstation’s Python environment, so I’m rerunning it with the project’s pinned dependencies rather than changing them.\n\nI’m also checking the page in Playwright at desktop and phone widths, including search, filters and opening a request."
+```
+
+### Assistant commentary
+
+```json
+"The page passed 26 browser checks, including phone layouts, search, filters and detail views. The full Hub suite also passed with the pinned dependencies. Setup tests confirm that a failed installation restores its settings while preserving existing and newly arriving submissions.\n\nThe feature is ready to publish. The VPS refresh connection is staged and will need the same one-time sudo authentication you used earlier."
+```
+
+### Assistant publication request, displayed in the app
+
+```json
+"The private Hub Submissions page is built and tested, including search, filters, full request details and owner-only access. May I commit and push this scoped Hub change so the existing GitHub pipeline can deploy it? Your AGENTS.md section 11 requires an explicit request before committing or pushing; the earlier approval covered FormSubmit changes."
+```
+
+Options shown: Commit and push the Hub Submissions page; Keep the changes local.
+
+### User publication response
+
+```json
+"Commit and push the Hub Submissions page"
+```
+
+### Assistant commentary
+
+```json
+"I’ll commit and push the Submissions page, then check the deployment. After that, I’ll give you the prepared VPS command to enable the private inbox copy and verify that Hub can read it."
+```
+
+Status: owner explicitly authorized the scoped Hub commit/push; final current-main checks and deployment verification continue.
