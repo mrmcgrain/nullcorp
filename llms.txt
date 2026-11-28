@@ -16,7 +16,7 @@ Humanity should never adapt to technology. Technology should adapt to humanity. 
 ## Company
 
 - [All solutions](https://nullcorp.dev/solutions/): Overview of the service areas.
-- [Projects](https://nullcorp.dev/projects/): Selected work, including the Phoenix Heat Treating operations workspace and Black Pearl Massage website demos.
+- [Projects](https://nullcorp.dev/projects/): Websites and standalone apps, including Phoenix Heat Treating, Black Pearl Massage, Item Value, LeadDash, Ava First 72 and Voice Agent Preview.
 - [How we work](https://nullcorp.dev/approach/): Forward-deployed engineering, understanding the work, building, deployment, and measuring the result.
 - [Our thinking](https://nullcorp.dev/about/): The company philosophy and who we help.
 - [Contact](https://nullcorp.dev/contact/): Consultation, quote, and project-brief email options.
