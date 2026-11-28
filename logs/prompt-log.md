@@ -1092,3 +1092,104 @@ Tell me when you’re signed in, and I’ll finish the authorized push. The Phoe
 ````
 
 Turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b response recording finalized at 2026-11-28T11:17:10-07:00. Publication remains incomplete pending GitHub authentication. The final response is prepared for delivery, not evidence of a successful push.
+
+### User answer to access setup question
+````text
+k
+````
+
+### User answer to migration error question
+````text
+sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py
+[sudo] password for mmcgrain:
+Traceback (most recent call last):
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 180, in <module>
+    main()
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 146, in main
+    run(["certbot", "certonly", "--webroot", "-w", str(WEBROOT), "--cert-name", HOST,
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 74, in run
+    raise RuntimeError(f"{args[0]} failed: {(result.stderr or result.stdout)[-2500:]}")
+RuntimeError: certbot failed: Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Missing command line flag or config entry for this setting:
+Please choose an account
+Choices: ['ubuntu-24.localhost@2026-08-16T17:33:30Z (f0fb)', 'ubuntu-24.localhost@2026-11-28T15:58:09Z (2d86)']
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /var/log/letsencrypt/letsencrypt.log or re-run Certbot with -v for more details.
+````
+
+### Assistant commentary
+````text
+Certbot stopped because the restored VPS has two Let’s Encrypt accounts and needs one selected explicitly. I’ll update the script to reuse the account from the VPS’s working certificate renewal configuration, then stage the corrected version. The old Phoenix link is still working.
+````
+
+
+## Turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+
+Timestamp: 2026-11-28T11:25:06-07:00
+Project: /mnt/dev/23/nullcorp
+Session: 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+Chat ID: unavailable
+Status: incomplete, resuming authorized website push after user sign-in
+
+### User
+````text
+im signed in now, go ahead and push the website changes
+````
+
+### Assistant commentary
+````text
+I’ll check the GitHub sign-in, review any changes since the last commit, and push the website work. I’m using the project records and recap skills to save the result.
+````
+
+### User answer to readiness-helper question
+````text
+mmcgrain@srv1819908:~$ sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply-ready.py
+Checking the local origin ACME route...
+Checking the public ACME route...
+Requesting HTTPS with the existing VPS certificate account...
+HTTPS is verified. Enabling the old-link redirect...
+{
+  "status": "applied",
+  "public_url": "https://projects.nullcorp.dev/phoenix-heat-treating/",
+  "old_url": "https://receptionist.nullcorp.dev/demos/phoenix-heat-treating/",
+  "backup": "/srv/apps/phoenix-projects-migration/20261128T181349Z/applied-20261128T182656Z",
+  "demo_source": "/srv/apps/websitesdemo-ci/current/sites/phoenix-heat-treating",
+  "nginx_config": "/etc/nginx/sites-available/nullcorp-projects",
+  "verified_public_https_and_assets": true
+}
+````
+
+### Assistant commentary
+````text
+The migration reports success: the new HTTPS demo is serving and the old-link redirect is enabled. I’ll verify both from outside the VPS, then finish the Projects page publication. GitHub sign-in is the remaining access step for publishing the site.
+````
+
+### Assistant commentary, turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+````text
+Your sign-in is working. This session was looking in a different configuration folder; I found the profile signed in as `mrmcgrain` and will use it for the push.
+````
+
+### Assistant commentary, turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+````text
+The website commits are now pushed to `main`. GitHub Pages is deploying them; I’m checking the deployment and the public pages before wrapping up.
+````
+
+### Assistant commentary, turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+````text
+GitHub Pages reports a successful deployment, and all 15 public pages return HTTP 200. Some live HTML differs from the uploaded files, so I’m checking those differences before finishing verification. The separate Phoenix demo address still returns 404.
+````
+
+### Assistant commentary, turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35
+````text
+The live checks pass for all 15 pages and the public assets. The HTML differences come from Cloudflare’s email protection; the page content matches the commit after accounting for that. I’m saving the deployment result and pushing the final documentation update.
+````
+
+### Assistant final, turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35, finalized for delivery
+````text
+Pushed the website changes to `main` in [mrmcgrain/nullcorp](https://github.com/mrmcgrain/nullcorp).
+
+The [GitHub Pages deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46175840338) succeeded, and the updated site is live at [nullcorp.dev](https://nullcorp.dev/). I verified all 15 public pages and the website assets.
+
+The forms still need their live VPS endpoint connected, and the Phoenix demo’s new address is still returning 404 while its separate hosting migration is pending.
+````
+
+Turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35 recording finalized at 2026-11-28T11:29:15-07:00; initial incomplete marker superseded. Website push, Pages deployment and live verification are complete. Final response prepared for delivery.

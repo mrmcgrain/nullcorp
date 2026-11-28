@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-28: Published the latest company website, service and Projects pages, public booking configuration and intake frontend through GitHub Pages. Verified all 15 public content pages and public assets; private receiver activation and Phoenix VPS migration remain separate.
+
 - 2026-11-28: Added Phoenix Heat Treating to the local Projects page and homepage with an interactive-demo card, synthetic-data disclosure, workflow areas and the approved projects.nullcorp.dev destination. Updated listing metadata, structured data/CSP and responsive card styling. Prepared and verified the scoped VPS migration handoff; live activation and Pages publication await access.
 
 - 2026-11-28: Configured the public Google consultation booking page. Added production receiver, notification and backup service templates; receiver deployment and email delivery remain separate from static Pages hosting.

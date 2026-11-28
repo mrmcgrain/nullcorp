@@ -583,3 +583,36 @@ Decisions:
 ### Next Steps
 - User signs into GitHub with gh auth login and gh auth setup-git, then retry the already authorized push and check Pages.
 - Finish the separately prepared Phoenix DNS/TLS/site migration and verify its new address.
+
+
+## 2026-11-28 11:29 -0700
+
+### User Request
+User confirmed GitHub sign-in and asked to push the website changes.
+
+### Codex Response
+Pushed 59074d2 and 82fdd6d to main in mrmcgrain/nullcorp. GitHub Pages run 46175840338 completed successfully for 82fdd6ddf30b7f14a69fa1438d6cee158b9e514c. The latest company site is live. Form receiver connection and the separate Phoenix host migration remain pending.
+
+### Actions
+Commands:
+- Reviewed current changes and fetched origin main, confirming the two reviewed commits could be pushed without rewriting history.
+- Default gh/Git authentication checks still failed because this process uses a migrated XDG_CONFIG_HOME. Verified the actual user profile with GH_CONFIG_DIR=/home/null/.config/gh gh api user; it returned mrmcgrain.
+- Used GH_CONFIG_DIR=/home/null/.config/gh GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c credential.https://github.com.helper="!gh auth git-credential" push origin main. Push advanced 8002a88 to 82fdd6d.
+- Verified the remote SHA and followed Pages run 46175840338 to success, then checked public pages, assets and private-path exclusions over HTTPS.
+Files changed:
+- Updated exact transcript, current project state, conversation history, changelog, daily/weekly recaps and the Phoenix hosting handoff with the actual publication outcome.
+Decisions:
+- Use the existing signed-in user profile and command-scoped credential helper; preserve global Git/SSH configuration.
+- A documentation-only follow-up uses [skip ci] because the published website files are unchanged.
+Errors/Fixes:
+- Resolved the apparent missing sign-in by selecting /home/null/.config/gh instead of the redirected desktop config directory. No credentials were printed or added to records.
+- An initial exact-byte HTTP check flagged HTML and robots differences. Confirmed Cloudflare email obfuscation and managed robots content, then verified exact normalized DOM equality after reversing only the email protection. No website code change was needed.
+Verification:
+- Fifteen canonical content pages return 200 and match committed page DOM after email decoding. Ten assets/discovery files matched byte-for-byte. robots.txt retains the committed content after a Cloudflare-managed prefix. The email decoder returns 200.
+- Private /logs/project-state.md, /server/intake.py, /HUB/ and /.git/config return 404.
+- Previous eight receiver tests, JavaScript syntax and staged static checks remain applicable because no application source changed in this continuation.
+- The new Phoenix demo address still returns 404. Its migration is separate from GitHub Pages, and the public form endpoint remains blank.
+
+### Next Steps
+- Connect and verify the form receiver endpoint and notification delivery through the separately prepared VPS setup.
+- Complete the separately staged Phoenix host migration and verify its new address and old-link redirect.

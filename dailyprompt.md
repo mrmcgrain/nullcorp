@@ -21,7 +21,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-28 in progress
 
-Last updated: 2026-11-28 11:17 -0700. In progress. Partial coverage based on available project records.
+Last updated: 2026-11-28 11:29 -0700. In progress. Partial coverage based on available project records.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -64,3 +64,5 @@ Last updated: 2026-11-28 11:17 -0700. In progress. Partial coverage based on ava
 - 2026-11-28 11:15 -0700. Created website commit 59074d2 locally. Push failed because GitHub HTTPS credentials are missing and the existing SSH key was rejected. User authentication is required; publication has not occurred. [Exact turn](logs/prompt-log.md).
 
 - 2026-11-28 11:17 -0700. Finalized this publication attempt with website commit 59074d2 preserved locally and GitHub authentication still required. No push/deployment completed. The separate Phoenix migration handoff is documented; its new public address still returned 404. [Exact response](logs/prompt-log.md).
+
+- 2026-11-28 11:29 -0700. Pushed the reviewed website commits to GitHub main and verified successful Pages run 46175840338. All 15 live content pages, public assets and private-file exclusions passed HTTP/content checks. Resolved the CLI configuration-path mismatch without exposing credentials. Intake endpoint connection and the Phoenix VPS migration remain separate unfinished work. [Exact publication response](logs/prompt-log.md).
