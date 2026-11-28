@@ -509,3 +509,77 @@ Verification:
 
 ### Next Steps
 - Commit, push and verify the remote commit and Pages workflow. Recheck key production routes and report remaining integration limitations.
+
+
+## 2026-11-28 11:14 -0700
+
+### User Request
+Explain what CI/CD does for this website and whether it deploys to the VPS.
+
+### Codex Response
+Verified that the website workflow runs on pushes to main or manual dispatch, copies the public allowlist to _site, uploads it and deploys to GitHub Pages. It has no automated test or VPS deployment step. The private Python receiver and Phoenix application need separate deployments. The nested HUB is its own Git repository and has a distinct VPS release workflow with checks, SSH activation, public health verification and rollback.
+
+### Actions
+Commands:
+- Read .github/workflows/pages.yml, the committed HEAD version and server/README.md; checked git status and tracked workflow paths.
+- Read HUB/.github/workflows/vps-release.yml and verified that HUB has its own Git root.
+Files changed:
+- Project prompt/conversation logs, state and daily/weekly recaps only. No workflow or application code was changed.
+Decisions:
+- Explain the website pipeline separately from the Hub pipeline. Do not start deployment or alter CI/CD for this question.
+Errors/Fixes:
+- Corrected the running-summary tool call to its labels schema.
+Verification:
+- The website workflow contains no test, SSH, SCP or rsync step; the final action is actions/deploy-pages@v4.
+- Configuration inspection only; no deployment run, production credential check or app test was performed.
+
+### Next Steps
+- None for this explanation. Website publication and separate service deployment work remain owned by their existing project turns.
+
+
+## 2026-11-28 11:15 -0700
+
+### User Request
+Continue the authorized latest-website commit and push.
+
+### Codex Response
+Created local commit 59074d2, feat: publish NullCorp company website and intake flows. The push is incomplete because GitHub authentication is unavailable. Asked the user to sign in with gh auth login and configure Git with gh auth setup-git.
+
+### Actions
+Commands:
+- git commit created the reviewed website snapshot, 45 files changed.
+- GIT_TERMINAL_PROMPT=0 git push origin main failed: could not read Username for https://github.com.
+- Checked default GitHub SSH authentication. Bypassed an invalid-permissions global SSH include only for the invocation, verified the GitHub host keys against the official HTTPS API, and tested the existing default key. GitHub rejected the key. No system or user SSH configuration was edited.
+- GitHub plugin discovery confirmed it is available but not installed/connected, and offered the integration.
+Files changed:
+- Updated local transcript, project state and recaps with actual commit and failed-push results.
+Decisions:
+- Preserve the completed local commit. Do not claim the push succeeded, change authentication settings or transmit unrelated credentials.
+Errors/Fixes:
+- HTTPS credentials missing; gh not authenticated; no SSH agent; system SSH include permissions invalid; default SSH public key rejected. The per-invocation SSH configuration workaround resolved only the local config parsing error. GitHub authentication remains unresolved.
+
+### Next Steps
+- Receive GitHub sign-in, retry the authorized push and verify its remote SHA and Pages deployment.
+
+
+## 2026-11-28 11:17 -0700
+
+### User Request
+Complete the authorized website publication.
+
+### Codex Response
+The reviewed website is committed locally at 59074d2. GitHub authentication remains required before push. Final response clearly reports the incomplete push, completed tests and needed sign-in. Phoenix new-host HTTP check still returns 404.
+
+### Actions
+Commands:
+- Rechecked the new Phoenix URL, which still returned HTTP 404.
+- Reviewed the newly available docs/phoenix-projects-hosting.md handoff and concurrent changelog contribution; no new website source edits appeared after the reviewed commit.
+Files changed:
+- Finalized the exact transcript and current recaps. Prepared a documentation follow-up commit containing publication status and the concurrent Phoenix handoff.
+Decisions:
+- Preserve the local website commit and prepared migration link. No forced push, credential changes, deployment or production migration was performed.
+- Standard records and recaps were mirrored with hash verification.
+
+### Next Steps
+- User signs into GitHub with gh auth login and gh auth setup-git, then retry the already authorized push and check Pages.
+- Finish the separately prepared Phoenix DNS/TLS/site migration and verify its new address.

@@ -1023,3 +1023,72 @@ The JavaScript checks and all eight intake tests pass. The shared workspace also
 ````text
 The staged site passes checks for all 15 content pages, internal links, metadata, and script permissions. The public Google booking page loads successfully. The new Phoenix demo address currently returns 404, so I’ll preserve its link as prepared and recheck it after the push.
 ````
+
+
+## Turn cicd-question-9d93ad539c0a443e9bb3e99940602d27
+
+- Timestamp: 2026-11-28T11:14:06-07:00
+- Project root: /mnt/dev/23/nullcorp
+- Session: cicd-question-9d93ad539c0a443e9bb3e99940602d27
+- Status: open, final response pending
+
+### User
+
+```json
+"what si the cicd set up to do? push to the vps?"
+```
+
+### Assistant commentary
+
+```json
+"I’ll check the CI/CD configuration and deployment scripts to see what runs on a push and whether it deploys to the VPS. I’m also applying your project records and recap instructions."
+```
+
+### Assistant commentary, turn cicd-question-9d93ad539c0a443e9bb3e99940602d27
+
+```json
+"The website workflow deploys to GitHub Pages when `main` is pushed. It has no VPS deployment step. There is a separate VPS release workflow inside the Hub repository."
+```
+
+### Assistant final, turn cicd-question-9d93ad539c0a443e9bb3e99940602d27, finalized for delivery
+
+```json
+"For **this website repo, CI/CD deploys to GitHub Pages** when we push to `main`.\n\nThe [workflow](/mnt/dev/23/nullcorp/.github/workflows/pages.yml:3) does this:\n\n1. Checks out the pushed code.\n2. Copies the public website files into `_site`.\n3. Uploads that folder and publishes it to GitHub Pages for `nullcorp.dev`.\n\nIt can also be started manually. It currently has no automated test step and **doesn’t deploy anything to the VPS**. The Python intake receiver and Phoenix demo need separate deployments.\n\nThe **Hub** has its own [VPS release workflow](/mnt/dev/23/nullcorp/HUB/.github/workflows/vps-release.yml:26), configured to check the code, upload a release over SSH, verify health, and roll back if verification fails. That belongs to the separate Hub repository."
+```
+
+Turn cicd-question-9d93ad539c0a443e9bb3e99940602d27 recording finalized for delivery at 2026-11-28T11:14:50-07:00; initial open marker superseded. Other chats and incomplete entries are preserved.
+
+### Assistant commentary, turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b
+````text
+The website is committed locally as `59074d2`. The push hit a GitHub authentication issue: HTTPS credentials aren’t available to Git here. I’ll check whether an existing SSH login can push the commit.
+````
+
+### Assistant commentary, turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b
+````text
+GitHub rejected the existing SSH key too. I’m using the plugin management skill to check the GitHub connection as another way to finish the push. The website commit is ready.
+````
+
+### Assistant authentication request, turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b
+````text
+The website is committed as 59074d2, but GitHub authentication is missing. Please run `gh auth login` on this machine, then `gh auth setup-git`, and tell me when you’re signed in so I can finish the push.
+````
+
+Turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b remains incomplete while awaiting GitHub authentication.
+
+### Assistant final, turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b, finalized for delivery
+````text
+Created the website commit locally as `59074d2`, but **the push is blocked by GitHub authentication**. GitHub has not received it, and this commit has not deployed.
+
+All eight intake tests, JavaScript checks, and static checks for the 15 content pages passed.
+
+To finish the push, run these on this machine:
+
+```bash
+gh auth login
+gh auth setup-git
+```
+
+Tell me when you’re signed in, and I’ll finish the authorized push. The Phoenix demo’s new address also still returns 404 while its separate hosting migration is pending.
+````
+
+Turn be4183ae-c7ce-4d27-8b46-1e3b06371a9b response recording finalized at 2026-11-28T11:17:10-07:00. Publication remains incomplete pending GitHub authentication. The final response is prepared for delivery, not evidence of a successful push.

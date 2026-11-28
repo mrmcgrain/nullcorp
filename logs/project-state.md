@@ -28,6 +28,7 @@ Public website: static HTML/CSS/JavaScript -> GitHub Pages -> Cloudflare -> null
 - CHANGELOG.md, logs/prompt-log.md, logs/conversation-log.md, dailyprompt.md, weeklyprompt.md and allPrompts.md: project records.
 
 ## Services and environment
+- CI/CD, verified 2026-11-28: .github/workflows/pages.yml runs on pushes to main or manual dispatch, packages the public allowlist in _site and deploys to GitHub Pages. It has no automated test or VPS deployment step. The Python intake receiver and Phoenix demo are outside this deployment. HUB is a separate Git repository with its own VPS release workflow; this inspection does not verify its production credentials or latest run.
 Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullcorp. GitHub mrmcgrain/nullcorp, main. Linux with Python and Node available. Temporary loopback previews serve the allowlisted _site artifact at http://127.0.0.1:4179/ and the functional intake preview at http://127.0.0.1:4180/. The browser is left on /project-brief/ on port 4180. These development servers may stop when their sessions end. The primary connected Google Calendar uses America/Phoenix. The connector cannot create appointment schedules; its signed-in browser has an unsaved title-only "NullCorp consultation" schedule draft. No schedule or calendar event was saved.
 
 ## Decisions
@@ -43,9 +44,10 @@ Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullc
 - Each content page has a unique title, description, self-canonical URL and page-appropriate JSON-LD. Structured service descriptions match visible copy. JSON-LD scripts have explicit CSP SHA-256 hashes; no unsafe-inline policy was introduced.
 - Use ordinary SEO foundations for AI search: textual content, internal links, accessible pages and matching structured data. llms.txt is supplemental, not a requirement or ranking guarantee. Guidance consulted: https://developers.google.com/search/docs/appearance/ai-features and the structured-data/sitemap documentation.
 - Pages are authored static HTML and remain editable directly. The installed BeautifulSoup library was used once during authoring; it is not an application or CI dependency.
-- The owner explicitly authorized committing and pushing all latest website work on 2026-11-28. This publication is in progress; unrelated Hub work, runtime data and local preview artifacts are excluded.
+- The owner explicitly authorized committing and pushing all latest website work on 2026-11-28. Website commit 59074d2 has been created locally; push is pending GitHub authentication. Unrelated Hub work, runtime data and local preview artifacts are excluded.
 
 ## Known issues and limitations
+- GitHub push is blocked by authentication: HTTPS has no username/credentials, gh is not signed in, and the default SSH key was rejected. The GitHub plugin is not installed/connected. The user was asked to run gh auth login and gh auth setup-git. Commit 59074d2 is preserved locally; no push or Pages deployment has occurred for it.
 - Publication and live indexing remain pending. Last live inspection before the homepage work found Frontdesk at / and /voiceagent/ missing. No Search Console submission, production crawler or ranking acceptance was performed.
 - Direct-file CSS/script resolution is relative and checked on disk. Use the HTTP preview for full navigation. Browser automation rejects file:// URLs, so direct-file rendering itself was not browser-verified.
 - Form email delivery and live receiver deployment are not configured. Optional SMTP behavior was tested with a mock transport only. Local browser submissions used synthetic data and sent no mail. Phone availability and existing voice-product backend capabilities were not tested.
@@ -54,11 +56,11 @@ Existing repository /mnt/dev/23/nullcorp, historically migrated from G:\23\nullc
 - Latest separately recorded VPS inspection found respond TLS mismatch and Hub/OSINT/Receptionist showing Nginx welcome pages. Those services were not rechecked in this task and remain separate from public static site work.
 
 ## Current work
-Publishing the latest company website, Phoenix project listing, public consultation booking configuration, forms and private receiver source to GitHub main. Static validation and eight receiver tests pass. Live intake delivery remains separate; intakeEndpoint is still blank. The newly linked projects.nullcorp.dev Phoenix URL returned 404 at the pre-push check, while its migration is recorded in a separate active project turn.
+The latest website snapshot is committed locally as 59074d2, with 45 files changed. All eight receiver tests, JavaScript syntax checks and 15-page static validation pass. The attempted push failed because GitHub authentication is unavailable. Awaiting user sign-in before retrying the already authorized push. Public Google booking loads; the Phoenix demo URL returned 404 during pre-push review. Public intakeEndpoint remains blank in the committed snapshot.
 
 ## TODO
 - Verify the Phoenix demo migration at projects.nullcorp.dev/phoenix-heat-treating/ and its old-link redirect; expand the portfolio with further approved work as requested.
-- Finish the authorized commit/push and check the resulting GitHub Pages deployment.
+- After GitHub authentication is restored, push local main containing 59074d2 and verify GitHub Pages. Review any additional shared website changes before including them.
 - After publication, verify every live canonical URL and discovery file, then submit the sitemap through the owner's Search Console if requested.
 - Expand individual service copy, case studies and evidence when the owner supplies or requests them.
 - Complete the booking flow acceptance check if requested, without creating an unwanted calendar appointment. The public schedule URL is already configured.
@@ -66,6 +68,8 @@ Publishing the latest company website, Phoenix project listing, public consultat
 - Keep private Hub and unrelated VPS service work in their owning projects.
 
 ## Last known working state
+
+2026-11-28 11:15 -0700: local commit 59074d2 contains the latest reviewed website source and records. HTTPS push failed with missing credentials, and the default SSH key was rejected. Remote main remains at 8002a88; no website deployment occurred in this publication attempt.
 
 2026-11-28 11:08 -0700: publication status verified directly with git ls-remote. GitHub main and local HEAD are 8002a882a8f320b6c14f944337ce89bcdd21fece, the 2026-10-12 response redirect fix. Latest company website and intake source changes are uncommitted locally and are absent from the pushed branch. No commit, push or deployment was performed in this check.
 

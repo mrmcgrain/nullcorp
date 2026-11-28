@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- 2026-11-28: Configured the public Google consultation booking page and added the Phoenix Heat Treating demo to the homepage and Projects collection with synthetic-data disclosure and its projects.nullcorp.dev link. Added production receiver, notification and backup service templates; receiver deployment and email delivery remain separate from static Pages hosting.
+- 2026-11-28: Added Phoenix Heat Treating to the local Projects page and homepage with an interactive-demo card, synthetic-data disclosure, workflow areas and the approved projects.nullcorp.dev destination. Updated listing metadata, structured data/CSP and responsive card styling. Prepared and verified the scoped VPS migration handoff; live activation and Pages publication await access.
+
+- 2026-11-28: Configured the public Google consultation booking page. Added production receiver, notification and backup service templates; receiver deployment and email delivery remain separate from static Pages hosting.
 
 - 2026-11-28: Added separate project-brief and quote forms and a consultation-booking page. Linked the contact choices across the company pages, added server-validated private SQLite intake with idempotent receipts, optional owner email notifications, and a working local form preview. Added a Google booking embed configuration and prepared an unsaved consultation schedule; live receiver selection and booking settings remain pending.
 - 2026-11-28: Added a Projects page and homepage section with an explicit coming-soon state, linked them through navigation and footers, and included Projects in the sitemap, plain-text overview and Pages artifact.

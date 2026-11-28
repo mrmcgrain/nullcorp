@@ -21,7 +21,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-28 in progress
 
-Last updated: 2026-11-28 11:13 -0700. In progress. Partial coverage based on available project records.
+Last updated: 2026-11-28 11:17 -0700. In progress. Partial coverage based on available project records.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -58,3 +58,9 @@ Last updated: 2026-11-28 11:13 -0700. In progress. Partial coverage based on ava
 - 2026-11-28 11:08 -0700. Compared the latest local work with GitHub directly. Both main and local HEAD remain at 8002a88 from October 12; the new website pages and intake source are uncommitted locally and not pushed. GitHub connector was disconnected; read-only git ls-remote succeeded. [Exact status answer](logs/prompt-log.md).
 
 - 2026-11-28 11:13 -0700. Prepared the authorized website commit/push. Eight receiver tests, JavaScript syntax, staged static pages and artifact-scope checks passed. Included the newest public booking and Phoenix portfolio source; publishing and production checks remain in progress. [Exact turn](logs/prompt-log.md).
+
+- 2026-11-28 11:14 -0700. Verified the website CI/CD publishes public static files to GitHub Pages on main pushes or manual dispatch. It has no automated test or VPS deployment step. Distinguished the separate Hub VPS release workflow. No deployment settings changed. [Exact explanation](logs/prompt-log.md).
+
+- 2026-11-28 11:15 -0700. Created website commit 59074d2 locally. Push failed because GitHub HTTPS credentials are missing and the existing SSH key was rejected. User authentication is required; publication has not occurred. [Exact turn](logs/prompt-log.md).
+
+- 2026-11-28 11:17 -0700. Finalized this publication attempt with website commit 59074d2 preserved locally and GitHub authentication still required. No push/deployment completed. The separate Phoenix migration handoff is documented; its new public address still returned 404. [Exact response](logs/prompt-log.md).
