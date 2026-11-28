@@ -1399,3 +1399,21 @@ Both initial record commits were pushed and independently confirmed: Hub 0ad8b53
 ### Final concurrent source merge verification, 2026-11-28T14:27:04-07:00
 
 A normal push encountered the newer, already-published private submissions inbox commit 4a43422 from the owning chat. Merged it without replacing any incoming application/workflow files; preserved both independent changelog entries. All 17 submissions storage/HTTP/export/administrator-rollback tests passed on the combined source. The latest workflow remains in progress, as stated in the unchanged prepared final response. No generated output, private data or credential values were added.
+
+## 2026-11-28 14:27
+
+### User Request
+Reported successful execution of the pinned Hub Submissions administrator command.
+
+### Codex Response
+Read the setup report and service state independently. Setup completed at 2026-11-28T21:26:30Z; six saved requests were exported and are readable by the unprivileged Hub container. Both refresh and existing notification timers are active; their worker results are success/exit 0.
+
+### Actions
+- Verified /var/lib/nullcorp-hub-deploy/reports/submissions-setup.json reports complete, original immutable requests preserved, containers unchanged and intake notification settings unchanged.
+- Root-private rollback backup: /var/backups/nullcorp-hub/submissions-setup/20261128T212628872870Z. No original inbox restoration or data mutation.
+- New refresh service Result=success, ExecMainStatus=0, ConditionResult=yes; minute timer active. Existing FormSubmit worker Result=success/exit 0 and timer active.
+- Existing mmcgrain SSH account has no Docker socket access; no permissions were broadened. The root-created report verifies snapshot readability using the existing unprivileged web container identity.
+- Hub source 4a43422 is pushed; run 46191361460 is executing the actual image tests and disposable persistence. Public Submissions still awaits image activation.
+
+### Next Steps
+- Complete the image pipeline and independently verify its exact revision/healthy containers and all public inbox owner boundaries.

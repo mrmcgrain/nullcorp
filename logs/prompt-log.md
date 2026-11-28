@@ -2609,3 +2609,52 @@ The final response draft saved at 14:22 was not emitted. It is superseded by the
 ```
 
 Recording complete. Verify both final pushes and mirror hashes before emitting this exact response.
+
+
+Continuation for turn hub-submissions-ffb4cf8748df47e78c5791cf41a2c5d9
+
+### Assistant commentary
+
+```json
+"The checks also passed after integrating with the latest published Hub code: 226 tests passed, with two existing skips. I’m pushing the scoped change now, with the current Marketing and Access features retained."
+```
+
+### Assistant commentary
+
+```json
+"The Submissions page is pushed in commit `4a43422`, and its deployment is queued behind the current Hub release.\n\nThe prepared VPS command enables the private refresh job without changing Hub’s containers. It can run while the image deployment completes."
+```
+
+### Assistant administrator-step request, displayed in the app
+
+```json
+"Run this once in your VPS terminal as mmcgrain, then select the result:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-hub-submissions-setup/7d8087151d9541c3f54f/ops/launch_submissions.py --bundle /home/mmcgrain/nullcorp-hub-submissions-setup/7d8087151d9541c3f54f --expected-manifest 7d8087151d9541c3f54f1fc1cac2106e6a211d8332e44a5e7ea3a144e408f081\n```\n\nThe command backs up Hub routing/settings and enables the private read-only inbox copy, preserving existing submissions and notifications. The VPS requires your sudo authentication, which the available SSH session cannot supply."
+```
+
+Options shown: Completed successfully; It reported an error.
+
+### Assistant commentary
+
+```json
+"The previous Hub release finished successfully, and the Submissions image is now building. I’m checking the deployment while the VPS setup step is pending."
+```
+
+### User administrator-step response
+
+```json
+"Completed successfully"
+```
+
+### Assistant commentary
+
+```json
+"I’ll verify the private copy and refresh timer now, then check the deployed page’s access controls once the image release finishes."
+```
+
+### Assistant commentary
+
+```json
+"The VPS setup passed. Hub can read all six saved submissions, and the minute refresh timer is active. The original inbox and FormSubmit worker were preserved.\n\nThe image checks are still running; the new page will become available when that deployment finishes."
+```
+
+Status: administrator setup independently verified complete; exact source image deployment still in progress.
