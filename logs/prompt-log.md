@@ -1758,3 +1758,303 @@ The [receiver deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/461
 ````
 
 Turn f2916c30-98f5-44dc-b990-af76f0c72179 recording finalized at 2026-11-28T12:07:08-07:00; initial incomplete marker superseded. Receiver deployment, live form connection and both requested live browser tests are complete. Final response prepared for delivery.
+
+### Assistant commentary
+````text
+The public checks passed for Black Pearl’s 22 files, the app routes and the old-link redirects. First 72 also accepts its existing credentials at the new address and still rejects an untrusted API origin. I’m finishing the browser checks and publishing the Black Pearl card; the main Ava app remains on receptionist.
+````
+
+
+## Turn intake-activate-b4a2332b98564fea80662ac99484f51a
+
+Timestamp: 2026-11-28T12:10:47-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, activating intake CI/CD and connecting verified forms
+
+### User
+
+```json
+"done, go ahead and enable the workflow, verify the live receiver, and connect the forms once the checks pass"
+```
+
+### Assistant commentary
+
+```json
+"I’ll verify the VPS setup, enable and run the deployment workflow, then check the live receiver before publishing the form connection. I’ll use synthetic submissions to confirm both forms store requests successfully."
+```
+
+### Assistant commentary, turn intake-activate-b4a2332b98564fea80662ac99484f51a
+
+```json
+"The shared project already has the workflow enabled and both forms published. GitHub confirms that the receiver deployment and Pages release succeeded, and recent browser tests returned receipts for both forms.\n\nI’m checking the live health response, running process, CORS, and published form settings directly to confirm they still match."
+```
+
+### Assistant final, finalized for delivery, turn intake-activate-b4a2332b98564fea80662ac99484f51a
+
+```json
+"Done. **CI/CD is enabled, the VPS receiver is healthy, and both forms are connected.**\n\n- The [receiver deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46178746281) passed its checks and deployed successfully. Future receiver changes pushed to `main` will run tests and deploy automatically.\n- Fresh checks passed for HTTPS, CORS, the running revision, service process, and maintenance timers. Private inbox and server-source URLs return 404.\n- Both the [project brief](https://nullcorp.dev/project-brief/) and [quote form](https://nullcorp.dev/request-quote/) passed synthetic browser submissions, returning HTTP 201 and distinct receipt references. Their published endpoint and security settings match the verified deployment.\n\nThe website remains on GitHub Pages, with a [successful Pages deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46178962950).\n\n**Email notifications still need SMTP configuration.** Requests are stored in the private VPS inbox, and daily backups are enabled."
+```
+
+Turn intake-activate-b4a2332b98564fea80662ac99484f51a transcript finalized for delivery at 2026-11-28T12:12:35-07:00; initial incomplete marker superseded. Existing activation/publication were verified directly. No new deployment or duplicate synthetic lead was needed in this turn.
+
+
+## Turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+Timestamp: 2026-11-28T12:13:45-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, configuring SMTP intake notifications
+
+### User
+
+```json
+"lets set up SMTP notifications too so I get an email when someone submits a quote or project brief"
+```
+
+### Assistant commentary
+
+```json
+"I’ll check whether there’s an existing mail configuration we can use, then wire it to the intake notification service. Once configured, I’ll send a clearly marked test notification and verify that new quote and project-brief submissions reach the email queue."
+```
+
+### User follow-up, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+Timestamp: 2026-11-28T12:14:11-07:00
+
+```json
+"why not just dump it to slack like the todos>"
+```
+
+### Assistant commentary, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"Slack fits this better if you already use it for todo alerts. I’ll check that notification route and use it for quote and project-brief submissions, so SMTP won’t be needed."
+```
+
+### Assistant commentary
+````text
+The browser checks passed for the public pages and login screen on desktop and mobile. Black Pearl’s Projects-page update has deployed successfully. I’m finishing the demo-hub link and saving the new addresses in the deployment configuration, including the distinction between main Ava and First 72.
+````
+
+### Assistant commentary
+````text
+Black Pearl and all four standalone apps are live at their new addresses, and both portfolio updates have passed their live-link checks. Main Ava remains on receptionist, and First 72’s private login is retained. I’m saving the final hosting records and verified Obsidian copies.
+````
+
+### Assistant final, finalized for delivery
+````text
+Done. **Main Ava/Frontdesk stays at [receptionist.nullcorp.dev](https://receptionist.nullcorp.dev/).** These projects now have their own addresses:
+
+| Project | New address |
+|---|---|
+| Black Pearl Massage | [projects.nullcorp.dev/black-pearl-massage/](https://projects.nullcorp.dev/black-pearl-massage/) |
+| Item Value | [projects.nullcorp.dev/item-value/](https://projects.nullcorp.dev/item-value/) |
+| LeadDash | [projects.nullcorp.dev/leads-dashboard/](https://projects.nullcorp.dev/leads-dashboard/) |
+| Ava First 72 | [projects.nullcorp.dev/ava-first-72/](https://projects.nullcorp.dev/ava-first-72/) |
+| Standalone voice preview | [projects.nullcorp.dev/voice-agent/](https://projects.nullcorp.dev/voice-agent/) |
+
+The old links permanently redirect. First 72’s private login and the voice preview’s owner login remain enabled. You may need to sign in again at the new addresses.
+
+Black Pearl is also on the [Projects page](https://nullcorp.dev/projects/) and demo hub. Verified the pages, assets, health APIs, redirects and desktop/mobile layouts. The legacy billing callback retains a narrow compatibility route.
+
+Hosting records and their Obsidian copies are updated and hash-verified.
+````
+
+Turn fb8eb165-4cc9-45bd-9ba9-9978703e4044 recording finalized for delivery at 2026-11-28T12:22:47-07:00. Initial incomplete status is superseded; host migration and link publication are verified complete.
+
+### Assistant commentary, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"I found the existing Hub Alerts bot posting todos to private `#hub-alerts`. I’ll use that same bot and channel for clearly labeled website inquiries, including the contact details, request, and receipt reference. Failed deliveries will stay queued for retry.\n\nThe bot credential can stay on the VPS, loaded only by the notification worker. It won’t need SMTP settings or credentials in the website or GitHub."
+```
+
+### Assistant commentary, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"The Slack delivery code passes all 25 tests and the production-server smoke test. It preserves full request details, records Slack receipts, and retries failed deliveries without losing the submission.\n\nOne VPS configuration step remains: the notification worker needs access to the existing Hub bot credential. I’m preparing that scoped change; it won’t alter the Hub worker or its todo alerts."
+```
+
+### Assistant setup question, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"The Slack-capable receiver is deployed and its checks pass. Please run this once on the VPS as `mmcgrain`, then reply with the result:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T191951Z-17060504/enable_slack.py\n```\n\nThis gives only the intake notification worker access to the existing Hub Alerts bot credential and posts a clearly marked test to private `#hub-alerts`. Your VPS still requires interactive sudo authentication, so I cannot apply this worker configuration through the current SSH login."
+```
+
+### Assistant commentary, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"The Slack-capable receiver is deployed, and the live health, CORS, and data-preservation checks passed. The forms remain working.\n\nSlack delivery is waiting on the single sudo command I sent. It will connect the notification worker to the existing bot and post a setup test to `#hub-alerts`; no bot token or SMTP password needs to be pasted here."
+```
+
+### Assistant final, finalized for delivery, turn intake-smtp-170605042b384cbcb1620a3f8abddbd1
+
+```json
+"Yes. We can use the same Hub Alerts bot and private [#hub-alerts](https://app.slack.com/client/T0CHFVACZR9/C0CKZP8UG9X) channel as the todos.\n\nI’ve added and deployed the Slack notification code. Alerts will include the form type, contact details, full request, and receipt reference. Failed sends stay queued for retry. All **25 tests and the [deployment checks](https://github.com/mrmcgrain/nullcorp/actions/runs/46180706583) passed**.\n\nOne VPS configuration step remains to let the notification worker reuse the existing bot credential. Run this on the VPS:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T191951Z-17060504/enable_slack.py\n```\n\nThis requires your interactive sudo login; my SSH account can’t apply that configuration. The reviewed installer is already uploaded and hash-verified. It will post a clearly marked setup test to `#hub-alerts` and enable queued notifications.\n\nSlack delivery is pending that command. No SMTP setup is needed for this route."
+```
+
+Turn intake-smtp-170605042b384cbcb1620a3f8abddbd1 transcript finalized for delivery at 2026-11-28T12:24:24-07:00; initial incomplete recording marker superseded. User steered the SMTP request to Slack. Implementation is deployed; notification-worker activation awaits the staged sudo command. No Slack test or lead message was sent in this turn and no administrator reply was received.
+
+
+## Turn intake-slack-channel-3a9cedc5e1fe4a1aae589aa216fd1a47
+
+Timestamp: 2026-11-28T12:24:44-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, changing intake Slack destination
+
+### User
+
+```json
+"can you send to nullcorp-forms in slack"
+```
+
+### Assistant commentary
+
+```json
+"I’ll find `#nullcorp-forms` and check whether the existing Hub Alerts bot can post there, then update the form notification destination."
+```
+
+### Assistant commentary, turn intake-slack-channel-3a9cedc5e1fe4a1aae589aa216fd1a47
+
+```json
+"I found `#nullcorp-forms` and added the Hub Alerts bot to it. I’m updating the staged worker setup to use that channel and replacing the earlier setup command."
+```
+
+### Assistant setup question, turn intake-slack-channel-3a9cedc5e1fe4a1aae589aa216fd1a47
+
+```json
+"The Hub Alerts bot is now in `#nullcorp-forms`. Use this updated VPS command to activate form notifications there:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T192616Z-nullcorp-forms/enable_slack.py\n```\n\nThis replaces the earlier `#hub-alerts` setup command. The worker settings are root-owned and the current SSH account requires interactive sudo authentication, so this final configuration step needs your VPS login. Reply with the result and I can verify delivery in `#nullcorp-forms`."
+```
+
+### Assistant final, finalized for delivery, turn intake-slack-channel-3a9cedc5e1fe4a1aae589aa216fd1a47
+
+```json
+"Yes. The Hub Alerts bot is now in [#nullcorp-forms](https://nullcorp-group.slack.com/archives/C0CMHJW1M51), and I’ve updated the prepared notification setup to send there.\n\nUse this **updated command** on the VPS:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T192616Z-nullcorp-forms/enable_slack.py\n```\n\nThe remaining step needs your interactive sudo login because the worker configuration is root-owned. This installer will post a setup test to `#nullcorp-forms` and enable queued form alerts. It replaces the earlier setup command."
+```
+
+Turn intake-slack-channel-3a9cedc5e1fe4a1aae589aa216fd1a47 transcript finalized for delivery at 2026-11-28T12:27:54-07:00; initial incomplete recording marker superseded. Bot membership and revised staging are complete. Live worker activation/delivery verification await the updated administrator command.
+
+
+## Turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+Timestamp: 2026-11-28T12:28:02-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2234f-0f5f-78e2-995b-818315e91ebb
+Status: incomplete, adding standalone app listings
+
+### User, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"add the standalone apps to the projects page too"
+```
+
+### Assistant commentary, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"I’ll add the standalone apps to the Projects page and check the links and layout. I’m using the website publishing and project records skills for this update."
+```
+
+
+## Turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+Timestamp: 2026-11-28T12:28:22-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, live browser form and Slack acceptance tests
+
+### User
+
+```json
+"done, test both forms and make sure the notifications show up in nullcorp-forms"
+```
+
+### Assistant commentary
+
+```json
+"I’ll submit one clearly marked test through each live form, then match both receipt references to notifications in `#nullcorp-forms`. I’ll also check the notification worker for delivery errors."
+```
+
+### Assistant commentary, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"I’m adding Item Value, LeadDash, Ava First 72 and the standalone voice preview. First 72 and the voice preview will show their sign-in requirements on the cards. I’ll use Playwright to check the finished page on desktop and mobile."
+```
+
+### Assistant commentary, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"The four cards are in place, with descriptions and links to their new Projects addresses. The GitHub connector isn’t connected, so I’ll publish through the existing authenticated Git CLI after the layout check."
+```
+
+### Assistant commentary, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"The page fits desktop and narrow mobile screens, and the links and page metadata checks passed. The update is pushed and GitHub Pages is deploying it. I’ll check the published page once that finishes."
+```
+
+### Assistant commentary, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"All four app cards are now live on the Projects page. Their links work, the private access gates are retained, and the published layout passes desktop and mobile checks. I’m saving the project records."
+```
+
+### Assistant final, finalized for delivery, turn projects-apps-cf266494085b430a83b2d56856b91b1b
+
+```json
+"Added all four to the live [Projects page](https://nullcorp.dev/projects/):\n\n- Item Value\n- LeadDash\n- Ava First 72\n- Voice Agent Preview\n\nEach card has a description and link to its `projects.nullcorp.dev` address. First 72 and the voice preview are marked as requiring sign-in. Desktop and mobile checks passed."
+```
+
+Turn projects-apps-cf266494085b430a83b2d56856b91b1b finalized for delivery at 2026-11-28T12:32:38-07:00. Initial incomplete marker superseded. Publication and live checks complete.
+
+### Assistant commentary, turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+```json
+"I’m using the Playwright skill to test the actual browser forms. I’ll use synthetic contact details and label both submissions “TEST ONLY” so they’re easy to identify in Slack."
+```
+
+### Assistant commentary, turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+```json
+"The setup succeeded: the worker is active, and the two earlier queued test submissions have arrived in `#nullcorp-forms`. I’m now testing fresh submissions through both browser forms to verify delivery from start to finish."
+```
+
+### Assistant commentary, turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+```json
+"The fresh project brief was accepted with receipt `NC-3DF384B0CEA7DF3E`, and the browser reported no errors or warnings. I’m submitting the quote next, then I’ll confirm both new receipts in Slack."
+```
+
+### Assistant commentary, turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+```json
+"Both new notifications are visible in `#nullcorp-forms` from Hub Alerts, with references matching the browser receipts. Both forms returned HTTP 201 with no browser errors or warnings, and the notification worker finished successfully. I’m saving the verification evidence and updating the setup records."
+```
+
+### Assistant final, finalized for delivery, turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6
+
+```json
+"Both forms passed, and both fresh notifications appeared in **[#nullcorp-forms](https://nullcorp-group.slack.com/archives/C0CMHJW1M51)**.\n\n| Form | Result | Slack notification |\n|---|---|---|\n| Project brief | HTTP 201, confirmed | [NC-3DF384B0CEA7DF3E](https://nullcorp-group.slack.com/archives/C0CMHJW1M51/p1795894268971299) |\n| Quote request | HTTP 201, confirmed | [NC-E587F5C0B7132C18](https://nullcorp-group.slack.com/archives/C0CMHJW1M51/p1795894331901429) |\n\nI matched each Slack message to its browser receipt and verified that Hub Alerts posted it. Both notifications arrived within a minute. Neither browser form produced errors or warnings.\n\nThe notification worker completed successfully, and its minute timer is active. Both test posts are marked **TEST ONLY** with verification ID `f7cb`."
+```
+
+Turn intake-slack-acceptance-f7cbab2e1f8f43d59d3e67225bd91ce6 transcript finalized for delivery at 2026-11-28T12:34:41-07:00; initial incomplete marker superseded. Both fresh live browser submissions and matching Slack messages are independently verified. Administrator activation is complete.
+
+
+## Turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3
+
+Timestamp: 2026-11-28T12:51:53-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, authorized form and Slack commit/push
+
+### User
+
+```json
+"go ahead and commit and push the latest form and Slack notification changes"
+```
+
+### Assistant commentary
+
+```json
+"I’ll review the outstanding form and Slack changes, run the relevant checks, then commit and push that scope. I’ll leave unrelated hosting changes and local browser artifacts out of the commit."
+```

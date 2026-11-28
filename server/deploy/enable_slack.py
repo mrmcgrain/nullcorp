@@ -22,7 +22,7 @@ BASE = Path("/srv/apps/nullcorp-intake")
 SETTINGS = Path("/etc/nullcorp-intake")
 BOT_FILE = Path("/etc/nullcorp-todo/slack-bot.env")
 DATABASE = Path("/var/lib/nullcorp-intake/requests.sqlite3")
-CHANNEL = "C0CKZP8UG9X"
+CHANNEL = "C0CMHJW1M51"
 TEAM = "T0CHFVACZR9"
 BOT = "B0CKZTB7W9X"
 BOT_USER = "U0CKRPUQS2F"
@@ -118,14 +118,14 @@ def main():
         identity, scopes = slack_api("auth.test", token, {})
         validate_identity(identity, scopes)
         before = counts()
-        # A successful synthetic probe confirms this bot can post to this private
+        # A successful synthetic probe confirms this bot can post to this chosen
         # channel before any pending visitor request is sent there.
         probe, _ = slack_api("chat.postMessage", token, {
             "channel": CHANNEL, "text": "Website intake notifications: setup test. New quote requests and project briefs will be delivered here by the existing Hub Alerts bot. This is a synthetic configuration test.",
             "mrkdwn": False, "parse": "none", "unfurl_links": False, "unfurl_media": False,
-            "client_msg_id": str(uuid.uuid5(uuid.NAMESPACE_URL, "nullcorp-intake-slack-setup:" + target["machine_id_sha256"]))})
+            "client_msg_id": str(uuid.uuid5(uuid.NAMESPACE_URL, "nullcorp-intake-slack-setup:" + target["machine_id_sha256"] + ":" + CHANNEL))})
         if probe.get("channel") != CHANNEL or not re.fullmatch(r"[0-9]+\.[0-9]+", str(probe.get("ts", ""))):
-            raise ValueError("The private channel test did not return a receipt")
+            raise ValueError("The selected channel test did not return a receipt")
         timer_was_active = subprocess.run(["systemctl", "is-active", "--quiet", "nullcorp-intake-notify.timer"]).returncode == 0
         run("systemctl", "stop", "nullcorp-intake-notify.timer", "nullcorp-intake-notify.service")
         destinations = {

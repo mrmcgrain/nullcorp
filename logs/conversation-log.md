@@ -820,3 +820,246 @@ Verification:
 ### Next Steps
 - None for receiver activation, form connection or the requested live browser tests.
 - Configure SMTP notifications separately when the owner supplies private mail settings; accepted requests are already stored in the private inbox.
+
+
+## 2026-11-28 12:12 -0700
+
+### User Request
+After completing the administrator setup, enable the receiver workflow, verify the live receiver and connect forms after checks pass.
+
+### Codex Response
+Recovered current project state and found that the shared website turn had already enabled the gate, successfully deployed the receiver and published/tested both form connections. Independently verified the actual GitHub variable, full successful deployment jobs, current live readiness/CORS/process/timers, frontend configuration/CSP and private route exclusions. The requested production state is complete; SMTP notifications remain unconfigured.
+
+### Actions
+Commands:
+- Read current state, deployment/connection guides, recent commits and the real-browser acceptance evidence at output/playwright/live-forms-f291-verification.json.
+- gh variable get INTAKE_DEPLOY_ENABLED returned true.
+- gh run view confirmed receiver run 46178746281 has successful check and deploy jobs and Pages run 46178962950 has a successful deployment.
+- Ran server/deploy/public_health.py for deployed revision 306ad5235511b26d59bd5e2b2dbe6399aa1108c4; public readiness/revision and frontend CORS passed.
+- Used the restricted deployment key for status of that revision. It returned ok=true and inbox_preserved=true after verifying the service process, current symlink and maintenance timers.
+- Fetched public intake-config.js and both live form pages using the operational agent; checked committed config equality, exact CSP origin and refreshed config asset URLs.
+- Compared the three deployed runtime source files with current HEAD; all match. Private inbox/database/source routes returned HTTP 404.
+Files changed:
+- docs/intake-cicd.md: removed a superseded present-tense claim that setup had not run.
+- CHANGELOG.md: corrected the existing activation entry to include the deployment-guide correction.
+- Project exact transcript, history, current state and recaps: independent verification and completed status.
+Decisions:
+- Preserve the already successful deployment and recent synthetic browser submissions. No redundant deployment, duplicate lead or production configuration change was necessary.
+- Keep the website on Pages and the receiver on the VPS; SMTP remains separate.
+Errors/Fixes:
+- The deployment guide's initial-readiness paragraph still described setup as pending despite the later successful activation. Corrected it using verified workflow/runtime evidence.
+Verification:
+- Workflow is enabled; receiver health returns ok=true with revision 306ad52.
+- Both forms return HTTP 200 with the exact receiver origin in connect-src; published config equals frontend commit 2615888.
+- The recent live browser evidence records project-brief receipt NC-C55BE133035A635C and quote receipt NC-6B4CB4297EAD13B5, both HTTP 201 with focused confirmations and zero console errors/warnings.
+- Private receiver inbox/database/source routes and Pages server/log paths return 404.
+- No credentials or real submission details were added to records. No email was sent.
+
+### Next Steps
+- None for workflow activation, live receiver verification or form connection.
+- Configure optional owner email notifications when private SMTP settings are supplied; retain submissions/backups until the owner chooses a retention policy.
+
+## 2026-11-28 12:22 -0700
+
+### User Request
+Move the other demos off receptionist, beginning with Black Pearl. User explicitly included Item Value, LeadDash, Ava First 72 and the standalone voice-agent app, then clarified that receptionist should serve the main Ava rather than First 72.
+
+### Codex Response
+Completed all five host moves with permanent legacy redirects and preserved access controls. Main Ava/Frontdesk remains on receptionist. Black Pearl is published in the company Projects/homepage and existing demo hub. Three affected services received explicit public-origin overrides; original credentials and application releases remain intact.
+
+### Actions
+Commands:
+- Inspected current Nginx, service source/configuration, app health and GitHub/catalogue state. Read the owning project records and preserved concurrent work.
+- Prepared deployment/migrate_project_hosts.py and a pinned two-file plan. Real Nginx integration checks passed 26 routing, gate, query, POST and callback invariants. Black Pearl static checks, isolated Ava origin checks and ten existing VPS privacy/receiver tests passed.
+- Staged /srv/apps/nullcorp-project-hosts/20261128T185605Z/apply.py, SHA-256 3f57b0a61fa175f43dff6b312f1d3fd73b7c8d66cbdddb6fb70e27441b14b890; plan SHA-256 be43d318a1b1b11faad07841dca2b01b3e26bd8ea7ac64a4ffd4bf828b1bb5a5. User ran it successfully with sudo. Existing projects TLS was reused; no DNS/certificate issuance or authentication-policy change.
+- Added the selected projects routes, then legacy redirects after destination verification. Only ava-first-72.service, item-value-doc-app.service and voice-agent.service restarted. Original environment files were byte-unchanged. The main Ava and Phoenix routing blocks were preserved.
+- Independently verified 22 Black Pearl public files, 19 public redirect checks, app health/private gates, existing First 72 credentials, three authenticated static assets and rejection of an untrusted API origin. No model, paid appraisal/search, appointment or payment operation was sent.
+- Checked desktop/mobile render for Black Pearl, Item Value, LeadDash and the voice owner-login screen, plus the live Projects page and button. Runtime exceptions and visible broken images were zero; the private First 72 document/API/assets were checked through existing authentication rather than a full browser login.
+- Company commit 5933d38d2cb6ec01f8d499b9ef6532a6ee90289f changed exactly eight intended files; Pages run 46179662702 succeeded. Public hub commit e44036cb74702ef1c4234c9f246ca5c0ea6a2cf4 changed only index.html; Pages run 46179947135 succeeded. The current catalogue had no Black Pearl entry, so one was added without replacing other current entries. VPS catalogue received a guarded one-link update.
+- Pushed URL/config-only metadata commits with application deployment skipped: Ava e49972ec3f6bd2297fcf366859126481d32c0e33, Item Value 936881ad73f8c44e5ddf561a287be6779808e2e3, VPS sites 47fc21f95f80664083e17a02eab9efac3697dc91. Existing core app releases were retained.
+Files changed:
+- NullCorp deployment/migrate_project_hosts.py, deployment/project-hosts.json and docs/project-hosting.md: scoped apply/rollback, canonical host contract and recovery.
+- NullCorp projects/index.html, index.html, company.css and llms.txt: Black Pearl card, metadata/CSP, responsive spacing and current links.
+- Ava .env.example, workflow, bootstrap and Nginx snippet comments: current trusted origin, shared projects location and canonical health URL. Existing unrelated README/research edits preserved.
+- Item Value workflow/deployment documentation: canonical health and public URLs.
+- Private VPS catalogue/profile/README: new URLs and future Nginx patch target. Black Pearl hosting map/README and public hub catalogue: checked canonical deployment links.
+- Project changelogs, exact prompt logs, concise history, current state and recaps/indexes in six owning projects. Public WebsitesDemo records were initialized in its existing root; its unrelated deletions, Paw Spa edits and ZIPs were preserved.
+Decisions:
+- Main Ava stays on receptionist. Separate projects are /black-pearl-massage/, /item-value/, /leads-dashboard/, /ava-first-72/ and /voice-agent/ on projects.nullcorp.dev. Black Pearl uses 301; app routes use 308 to preserve HTTP methods/bodies.
+- Keep the old POST /newapp/api/billing/webhook compatibility proxy. Do not redirect a machine callback that may rely on its old URL. Its real provider registration/delivery was not tested.
+- Preserve the same First 72 Basic gate and voice owner/origin protection. Browser cookies/localStorage belong to their old origins, so new-origin sign-in may be needed; no browser-store migration was performed. Server-side storage was not moved or deleted by the helper.
+- Keyboard Rescue APK has the same download filename under projects and an old-link 308. Main Ava's own marketing-video asset remains with main Ava.
+Errors/Fixes:
+- A routing fixture incorrectly expected the static upstream's Host to be the public hostname; corrected that test expectation while retaining origin-header checks for apps.
+- A browser check counted Item Value's intentionally hidden, source-less image preview as broken. Corrected visibility/source filtering; no app change was needed. A nonfatal fallback /favicon.ico 404 remains on the projects host.
+- Ava Git fetch initially used an obsolete VPS/root credential helper. Per-command GitHub CLI credential settings reused the authenticated owner without changing stored credential policy.
+- Initial hub URL replacement guard found no old/new Black Pearl target. Inspected the current remote catalogue and added exactly one missing verified entry with an expected blob SHA; unrelated current additions were preserved.
+Verification and recovery:
+- Public pages/health/gates, prefix/query/POST redirects, new voice base path, existing First 72 password and authenticated assets pass. Main Ava still opens https://receptionist.nullcorp.dev/app/. Browser private business actions and human voice quality were not exercised.
+- Backup: /srv/apps/nullcorp-project-hosts/20261128T185605Z/applied-20261128T185846Z. VPS hub backup: /srv/apps/nullcorp-project-hosts/20261128T185605Z/hub-index.before-black-pearl.html.
+- The expected installed shared VPS deployment profile was absent; source profiles/health URLs were updated, but restoring pre-existing CI SSH authorization remains separate work. No existing keys, sudo policy or credentials were changed.
+- Evidence: /mnt/dev/23/nullcorp/output/other-demos-migration/.
+
+### Next Steps
+- None for the requested host moves, redirects and Black Pearl listing. Optional root favicon polish and separately tracked CI restoration/human voice acceptance remain outside this completed hosting change.
+
+
+## 2026-11-28 12:24 -0700
+
+### User Request
+Initially requested SMTP notifications for quote/project-brief submissions, then asked to use Slack like the todos. The follow-up steered this notification task to the existing private Slack route.
+
+### Codex Response
+Confirmed the existing Hub Alerts bot in private #hub-alerts, implemented and deployed Slack intake delivery with durable retries/receipts, and prepared the scoped worker configuration. SMTP setup is unnecessary for the selected route. Live Slack delivery is pending one administrator sudo command because current SSH has no noninteractive sudo. No credential was requested, copied or printed.
+
+### Actions
+Commands:
+- Read current receiver and Hub alert source/state to identify the existing bot, private channel and worker-only secret path. The first targeted Hub app.py read path was stale; current Hub sources are under integration/ and active services use Docker.
+- Used the Slack plugin to read three recent messages from the known #hub-alerts channel and confirm Hub Alerts sender B0CKZTB7W9X. No broad private-channel search or Slack message send occurred.
+- Consulted Slack's official chat.postMessage and plain-text block docs, then ran 14 receiver tests and 11 deployment/setup tests, real Gunicorn smoke, Python compilation and isolated systemd unit/drop-in syntax verification.
+- Checked sudo -n true, which requires a password. Existing notification timer is active, but its service's mail condition is false and the Slack setup report is absent.
+- Uploaded and hash-verified the reviewed setup at /home/mmcgrain/nullcorp-intake-slack/20261128T191951Z-17060504. Source pins the inspected machine, receiver source hash, exact Hub bot identity and approved posting-only scopes.
+- Reviewed staged source for credential patterns. Committed/pushed 06a39195485b2db43a592f3c2070c3e8e554bb86 with scoped receiver, tests, setup helper, service drop-in and guide.
+- Followed receiver Actions run 46180706583 to successful check and deploy jobs. Pages run 46180706557 succeeded. Public readiness/revision/CORS and restricted SSH status passed on the new revision with inbox_preserved=true.
+Files changed:
+- server/intake.py: Slack backend, full plain-text request messages, deterministic message IDs, exact-channel receipt validation and persistent notification_deliveries table with retry timing/error state. Existing SMTP remains optional.
+- server/test_intake.py: both form kinds, full content/plain-text boundaries, accepted receipts, persistent rate-limit retry, no-op after delivery, simultaneous-worker locking and invalid settings.
+- server/deploy/enable_slack.py and test_slack_setup.py: pinned administrator setup and identity/scope validation.
+- server/ops/nullcorp-intake-notify-slack.conf: intake-worker-only environment override, loading the existing root-private Hub bot file.
+- server/README.md, docs/intake-slack-notifications.md and CHANGELOG.md: selected route, operations, exact staged command, retry behavior and pending activation.
+- Project records and current recaps: exact SMTP-to-Slack steering, implementation/deployment and remaining administrator step. Independent Hub/Phoenix changes were preserved.
+Decisions:
+- Reuse private #hub-alerts C0CKZP8UG9X and the installed Hub Alerts bot rather than setting up SMTP or a new Slack app.
+- Reuse /etc/nullcorp-todo/slack-bot.env only in the intake notification worker. Do not print/copy its value, load it into the web receiver or change the Hub Docker worker/credentials/scopes.
+- Notify only after durable form receipt; mark delivered only after Slack acceptance for the fixed channel. Failed deliveries retain the submission, preserve queue order and back off using persistent Retry-After state.
+- Format visitor input as plain text, label it as website intake and create no Hub task/blog event.
+Errors/Fixes:
+- The isolated systemd fixture initially retained an existing ExecStartPre path absent on this machine. Replaced executable paths with validation stubs in the fixture only; final unit/drop-in syntax passes. Production unit paths were not altered for this check.
+Verification:
+- All 25 tests and real Gunicorn smoke pass locally, and both production workflow jobs succeeded.
+- New receiver revision 06a3919 is healthy; website and form origin CORS remain valid. Restricted status verified the current process/symlink/timers and inbox preservation.
+- Setup helper SHA-256: 951849d1c534ee7a1cb23c07d81a14feeef797cb593d3525bcb2e2a85a46774b. Uploaded setup files match local hashes.
+- Last server inspection found no /srv/apps/nullcorp-intake/slack-notifications.json, confirming live Slack configuration has not been applied. No outgoing email or Slack message was sent.
+- Project records contain no credentials or private lead payloads. Only non-secret bot/channel/receipt metadata are recorded.
+
+### Next Steps
+- Administrator runs sudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T191951Z-17060504/enable_slack.py.
+- Verify its non-secret setup report, bot test message and active notification timer. It delivers existing pending requests instead of dropping them.
+- Submit clearly marked synthetic quote/project-brief requests and confirm both references arrive from the Hub bot in private #hub-alerts, with pending-to-delivered state and no duplicate request queue entries.
+- Keep SMTP optional; no SMTP credential setup is needed for this selected notification route.
+
+
+## 2026-11-28 12:27 -0700
+
+### User Request
+Send website form notifications to Slack #nullcorp-forms.
+
+### Codex Response
+Found the exact owner-created channel, added the existing Hub Alerts bot and updated the scoped worker setup for that destination. Uploaded/hash-verified a replacement administrator bundle and disabled the superseded staging entry point while preserving its original source. Live activation still requires the user's sudo login; no message or lead was sent yet.
+
+### Actions
+Commands:
+- Slack channel search found #nullcorp-forms C0CMHJW1M51, public_channel, created by Michael. Used the returned permalink, not a guessed channel.
+- Listed channel members including bots; Hub Alerts user U0CKRPUQS2F was absent. Invited that one bot user and independently verified it in the updated three-member list.
+- Read live setup status: no slack-notifications.json report, worker still references the original mail environment and its condition is false.
+- Ran the two Slack identity/scope setup tests and scoped whitespace validation. Runtime receiver code did not change, so no redundant app deployment or full test run was needed.
+- Staged and hash-verified /home/mmcgrain/nullcorp-intake-slack/20261128T192616Z-nullcorp-forms/enable_slack.py and its worker drop-in/manifest on the inspected VPS.
+- Preserved the prior staged helper as enable_slack.py.superseded; the old command now exits with the new command rather than activating #hub-alerts.
+Files changed:
+- server/deploy/enable_slack.py: selected channel C0CMHJW1M51, channel-specific setup-test message ID, accurate channel wording.
+- server/README.md, docs/intake-slack-notifications.md and CHANGELOG.md: owner-selected form channel, bot membership, correct public-channel description and revised setup command/hash.
+- output/intake-slack-setup.json: current non-secret staging metadata; previous metadata retained separately.
+- Project state, transcript, history and recaps: selected channel and remaining administrator step. Changes remain local; no commit or push was needed for the generic deployed receiver's channel configuration.
+Decisions:
+- Use #nullcorp-forms for website inquiries. Hub task alerts retain #hub-alerts and its existing worker.
+- Do not broaden bot scopes or transfer its token. Existing root-private bot file is loaded only by the intake notification worker after administrator setup.
+- Replace the pending older setup command so the superseded channel cannot be enabled by mistake.
+Errors/Fixes:
+- None. Invitation and re-staging succeeded.
+Verification:
+- Hub Alerts bot membership is confirmed in C0CMHJW1M51. No Slack message send was performed.
+- Both existing setup identity/scope tests pass; scoped whitespace check passes.
+- Updated helper SHA-256: 1349055e0f31677fc779b9164a8f692f46eaba4aed472626a72fdbc098a1a22c. Uploaded setup files match the local manifest.
+- The receiver remains on the previously verified generic Slack-capable code. Actual bot posting and worker activation remain unverified until the administrator command.
+- No credential values, private lead content or unrelated channel messages were copied into records.
+
+### Next Steps
+- Administrator runs sudo python3 /home/mmcgrain/nullcorp-intake-slack/20261128T192616Z-nullcorp-forms/enable_slack.py.
+- Verify the setup test, queued alerts and subsequent synthetic quote/project-brief receipts in #nullcorp-forms; verify the worker timer and receiver remain healthy.
+
+
+## 2026-11-28 12:32
+
+### User Request
+
+Add the standalone apps to the Projects page too.
+
+### Codex Response
+
+Added and published Item Value, LeadDash, Ava First 72 and Voice Agent Preview, bringing the page to six cards. Matched descriptions to the current app pages/source, labeled private access, and updated search/social metadata, the JSON-LD collection and its CSP hash, plus the llms.txt overview.
+
+### Actions
+
+Commands:
+- Reviewed current source, hosting map and live destinations; checked scoped diffs, resource paths, unique IDs, six schema entries and CSP SHA-256.
+- Used Playwright CLI for desktop/mobile review at 1440, 768, 390 and 304px, then the same checks on the live canonical page. Opened Item Value through its live card.
+- Committed only projects/index.html and llms.txt as 11bd517180e2622e0074303f463f62c3917daee7 and pushed main using the existing command-scoped GitHub CLI helper. Pages run https://github.com/mrmcgrain/nullcorp/actions/runs/46181539934 succeeded.
+
+Files changed:
+- projects/index.html: four app cards, canonical links, access labels, page introduction and matching discovery metadata.
+- llms.txt: current six-project overview.
+- CHANGELOG.md and project records/recaps: documented this publication; existing concurrent intake documentation preserved.
+- output/playwright/projects-apps/: static/live verification and screenshots, excluded from publication.
+
+Decisions:
+- Reused the current card layout and CSS. Homepage remains a selection of the two demos; the full Projects page lists all six.
+- Published only the two scoped public source files. Other chats' changes and records were preserved as working-tree content.
+
+Errors/Fixes:
+- GitHub connector is disconnected; the existing authenticated Git CLI published successfully. The initial urllib client received 403, while curl and the real browser reached the public apps; no host setting change was needed. A pre-write metadata assertion expected five occurrences rather than four, corrected before any source write.
+- Live Projects and discovery text return 200. New public app links return 200; First 72 returns its expected 401 private gate, and the voice preview shows owner login. Four viewports pass without overflow, with styled cards, fitting buttons and no console errors/warnings.
+
+### Next Steps
+
+- None for the requested listing update. Separate intake/Slack work remains in its owning records.
+
+Verification note for projects-apps-cf266494085b430a83b2d56856b91b1b: following the Item Value card reached its expected Lens to Listings page with the upload input visible. Its existing projects-host favicon.ico request returns 404; this does not affect the card destination. The Projects collection itself has no console errors or warnings.
+
+
+## 2026-11-28 12:34 -0700
+
+### User Request
+After completing the updated setup, test both forms and confirm their notifications appear in #nullcorp-forms.
+
+### Codex Response
+Verified the successful server setup and existing backlog delivery, then submitted one fresh project brief and quote through actual browser forms. Both returned HTTP 201 and focused confirmations with no browser errors/warnings. Independently read #nullcorp-forms and matched both fresh references, form kinds, test titles/content and the existing Hub Alerts sender. Both notifications arrived within one minute. Worker succeeded and minute timer is active.
+
+### Actions
+Commands:
+- Checked npx availability, read/applied Playwright instructions, and opened an isolated forms-slack-f7cb browser session.
+- Verified /srv/apps/nullcorp-intake/slack-notifications.json reports ok=true, channel C0CMHJW1M51, the expected bot, worker-only credential loading, and initial backlog counts changing from two pending to zero pending.
+- Read systemd worker/timer status. The worker condition passes, Result=success and ExecMainStatus=0; timer remains active.
+- Filled the public /project-brief/ and /request-quote/ forms using fresh snapshot element references and explicit Playwright CLI fill/check/click commands. Synthetic titles were TEST ONLY - project brief Slack f7cb and TEST ONLY - quote Slack f7cb.
+- Captured each browser POST's HTTP status and response body, confirmation/focus snapshot and console warnings/errors.
+- Read the selected Slack channel through the plugin and matched both new messages from bot B0CKZTB7W9X/user U0CKRPUQS2F. No assistant-written Slack test message was substituted for the actual intake worker.
+- Closed only this test browser session and ran scoped documentation whitespace verification.
+Files changed:
+- output/playwright/nullcorp-forms-slack-f7cb/verification.json and sibling synthetic browser response/request-summary/snapshot/console captures: acceptance evidence.
+- docs/intake-slack-notifications.md: completed activation and exact fresh Slack acceptance links.
+- CHANGELOG.md: existing Slack feature entry updated from pending worker setup to verified live delivery.
+- logs/project-state.md, exact transcript/history and recaps: active delivery and completed status. No application code, runtime configuration, Git commit or deployment changed in this acceptance turn.
+Decisions:
+- Create exactly two fresh synthetic requests through the live browser UI and verify the real server-to-Slack delivery.
+- Keep accepted synthetic requests/receipts as clearly marked verification records; do not delete production inbox rows or alter retention.
+- SMTP stays optional; Slack delivery is the selected notification route.
+Errors/Fixes:
+- The migrated Playwright wrapper had CRLF line endings, causing pipefail to fail in Bash. Used its equivalent direct npx @playwright/cli command without changing the skill or installing project dependencies.
+Verification:
+- Project brief NC-3DF384B0CEA7DF3E: HTTP 201, visible/focused confirmation, zero console errors/warnings. Slack timestamp 1795894268.971299; observed at 12:31:08 Phoenix, about 45 seconds after receipt.
+- Quote NC-E587F5C0B7132C18: HTTP 201, visible/focused confirmation, zero console errors/warnings. Slack timestamp 1795894331.901429; observed at 12:32:11 Phoenix, about 32 seconds after receipt.
+- Exact Slack links and receipt metadata are in the acceptance JSON and setup guide. Fresh notifications include the synthetic contact, selected service and form-specific outcome/budget fields.
+- Notification service completed at 12:32:11 Phoenix with Result=success and exit status 0; timer active. Inactive oneshot state between timer runs is expected.
+- No credentials or real customer details were entered, printed, logged or mirrored. No email was sent. This turn did not directly read the private production database.
+
+### Next Steps
+- None for form submission or Slack delivery acceptance. Both requested flows are live and verified.

@@ -52,7 +52,7 @@ python /mnt/dev/23/nullcorp/server/intake.py show NC-REFERENCE
 python /mnt/dev/23/nullcorp/server/intake.py notify-pending
 ```
 
-The owner selected private Slack `#hub-alerts`, using the existing Hub Alerts bot. [Slack setup and verification](../docs/intake-slack-notifications.md) describes the scoped worker configuration. No SMTP credentials are required for this choice.
+The owner selected Slack `#nullcorp-forms`, using the existing Hub Alerts bot. [Slack setup and verification](../docs/intake-slack-notifications.md) describes the scoped worker configuration. No SMTP credentials are required for this choice.
 
 `notify-pending` sends up to 50 queued requests to the selected backend. Slack messages include the form kind, receipt reference, contact details and all submitted request fields as plain text. Only the configured owner channel is used. Requests are marked notified only after Slack returns a receipt for that exact channel; receipts and retry state live in `notification_deliveries`. Failures retain the request, preserve order, honor Slack's Retry-After and back off between attempts. One worker holds the notification lock. Stable message IDs reduce duplicate retries, though a crash between remote acceptance and saving its receipt can still produce a duplicate.
 
