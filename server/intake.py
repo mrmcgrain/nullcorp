@@ -1,0 +1,405 @@
+"""Private receiver for the two public NullCorp contact forms.
+
+Run ``python server/intake.py preview`` for the local, unpublished preview.
+Production WSGI entry point: ``server.intake:application``.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict, deque
+from contextlib import contextmanager, closing
+from datetime import datetime, timezone
+from email.message import EmailMessage
+import fcntl
+import hashlib
+from http import HTTPStatus
+import ipaddress
+import json
+import mimetypes
+import os
+from pathlib import Path
+import re
+import secrets
+import smtplib
+import sqlite3
+import ssl
+import sys
+import tempfile
+import threading
+import time
+from urllib.parse import unquote, urlsplit
+from uuid import UUID
+from wsgiref.simple_server import make_server, WSGIRequestHandler
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MAX_BODY_BYTES = 32768
+SERVICES = {
+    "AI & workflow automation", "Voice agents", "Software & websites",
+    "Hosting & infrastructure", "Security", "Integrations & custom solutions",
+    "I’m not sure yet",
+}
+FIELD_LIMITS = {
+    "name": 120, "email": 254, "organization": 160, "phone": 40,
+    "title": 160, "description": 5000, "outcome": 3000,
+    "current_setup": 3000, "website": 500, "budget": 120, "timeline": 1000,
+}
+REQUIRED = {"name", "email", "title", "description"}
+EMAIL_PATTERN = re.compile(
+    r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+\Z"
+)
+
+
+class IntakeError(Exception):
+    def __init__(self, status: int, code: str):
+        self.status = status
+        self.code = code
+
+
+class IntakeApp:
+    def __init__(self, database: Path, origins: set[str], *, preview: bool = False,
+                 booking_url: str = "", rate_limit: int = 10,
+                 trust_local_proxy: bool = False):
+        self.database = database.expanduser().resolve()
+        if self.database.is_relative_to(PROJECT_ROOT):
+            raise ValueError("The intake database must be outside the source repository and public site directory.")
+        self.origins = origins
+        self.preview = preview
+        self.booking_url = booking_url
+        self.rate_limit = rate_limit
+        self.trust_local_proxy = trust_local_proxy
+        self._attempts: dict[str, deque] = defaultdict(deque)
+        self._rate_lock = threading.Lock()
+        self._rate_salt = secrets.token_bytes(32)
+        self._database_lock = threading.Lock()
+        self._initialized = False
+
+    @contextmanager
+    def _connect(self):
+        # Initialize only when needed. Importing the WSGI module never creates data.
+        with self._database_lock:
+            if not self._initialized:
+                self.database.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+                fd = os.open(self.database, os.O_CREAT | os.O_WRONLY, 0o600)
+                os.close(fd)
+                self.database.chmod(0o600)
+                with closing(sqlite3.connect(self.database)) as db:
+                    with db:
+                        db.execute("""CREATE TABLE IF NOT EXISTS requests (
+                            request_id TEXT PRIMARY KEY,
+                            reference TEXT NOT NULL UNIQUE,
+                            kind TEXT NOT NULL,
+                            created_at TEXT NOT NULL,
+                            payload TEXT NOT NULL,
+                            notified_at TEXT
+                        )""")
+                self._initialized = True
+        connection = sqlite3.connect(self.database, timeout=10)
+        connection.row_factory = sqlite3.Row
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
+
+    def _client_key(self, environ):
+        address = environ.get("REMOTE_ADDR", "unknown")
+        if self.trust_local_proxy:
+            try:
+                if ipaddress.ip_address(address).is_loopback:
+                    address = str(ipaddress.ip_address(environ.get("HTTP_X_REAL_IP", address)))
+            except ValueError:
+                pass
+        return hashlib.sha256(self._rate_salt + address.encode()).hexdigest()
+
+    def _limit(self, environ):
+        now = time.monotonic()
+        with self._rate_lock:
+            # Expire inactive entries so arbitrary addresses cannot grow memory forever.
+            for key in list(self._attempts):
+                queue = self._attempts[key]
+                while queue and queue[0] <= now - 3600:
+                    queue.popleft()
+                if not queue:
+                    del self._attempts[key]
+            key = self._client_key(environ)
+            if key not in self._attempts and len(self._attempts) >= 10000:
+                raise IntakeError(429, "rate_limited")
+            attempts = self._attempts[key]
+            if len(attempts) >= self.rate_limit:
+                raise IntakeError(429, "rate_limited")
+            attempts.append(now)
+
+    @staticmethod
+    def _validate(data):
+        if not isinstance(data, dict) or set(data) != {"kind", "requestId", "fields"}:
+            raise IntakeError(400, "invalid_fields")
+        kind, request_id, fields = data["kind"], data["requestId"], data["fields"]
+        if kind not in ("project_brief", "quote") or not isinstance(request_id, str):
+            raise IntakeError(400, "invalid_fields")
+        try:
+            parsed_id = UUID(request_id)
+            if parsed_id.version != 4 or str(parsed_id) != request_id:
+                raise ValueError
+        except (ValueError, AttributeError):
+            raise IntakeError(400, "invalid_fields") from None
+        if not isinstance(fields, dict) or set(fields) - (set(FIELD_LIMITS) | {"services", "company_website"}):
+            raise IntakeError(400, "invalid_fields")
+        if fields.get("company_website", "") != "":
+            raise IntakeError(400, "invalid_fields")
+        clean = {}
+        for name, limit in FIELD_LIMITS.items():
+            value = fields.get(name, "")
+            if not isinstance(value, str) or len(value) > limit or "\x00" in value:
+                raise IntakeError(400, "invalid_fields")
+            value = value.strip()
+            if name in REQUIRED and not value:
+                raise IntakeError(400, "invalid_fields")
+            clean[name] = value
+        if not EMAIL_PATTERN.fullmatch(clean["email"]) or len(clean["description"]) < 20:
+            raise IntakeError(400, "invalid_fields")
+        if clean["website"]:
+            try:
+                url = urlsplit(clean["website"])
+                if url.scheme not in ("https", "http") or not url.hostname or url.username or url.password:
+                    raise ValueError
+            except ValueError:
+                raise IntakeError(400, "invalid_fields") from None
+        services = fields.get("services", [])
+        if (not isinstance(services, list) or len(services) > len(SERVICES)
+                or any(not isinstance(item, str) or item not in SERVICES for item in services)):
+            raise IntakeError(400, "invalid_fields")
+        clean["services"] = sorted(set(services))
+        return kind, request_id, json.dumps(clean, sort_keys=True, ensure_ascii=False)
+
+    def _receive(self, environ):
+        if environ.get("CONTENT_TYPE", "").split(";", 1)[0].strip().lower() != "application/json":
+            raise IntakeError(415, "json_required")
+        try:
+            length = int(environ.get("CONTENT_LENGTH", ""))
+        except (ValueError, TypeError):
+            raise IntakeError(411, "length_required") from None
+        if length < 1 or length > MAX_BODY_BYTES:
+            raise IntakeError(413, "request_too_large")
+        self._limit(environ)
+        try:
+            data = json.loads(environ["wsgi.input"].read(length))
+        except (ValueError, UnicodeDecodeError):
+            raise IntakeError(400, "invalid_json") from None
+        kind, request_id, payload = self._validate(data)
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("SELECT * FROM requests WHERE request_id = ?", (request_id,)).fetchone()
+            if existing:
+                if existing["kind"] != kind or existing["payload"] != payload:
+                    raise IntakeError(409, "request_changed")
+                return 200, {"ok": True, "reference": existing["reference"]}
+            reference = "NC-" + secrets.token_hex(8).upper()
+            db.execute("INSERT INTO requests VALUES (?, ?, ?, ?, ?, NULL)", (
+                request_id, reference, kind, datetime.now(timezone.utc).isoformat(), payload,
+            ))
+        return 201, {"ok": True, "reference": reference}
+
+    def _static(self, path):
+        if path == "/intake-config.js":
+            config = {"intakeEndpoint": "/api/intake", "googleBookingUrl": self.booking_url}
+            return "application/javascript; charset=utf-8", (
+                "window.NULLCORP_CONTACT = Object.freeze(" + json.dumps(config) + ");\n"
+            ).encode()
+        root = (PROJECT_ROOT / "_site").resolve()
+        relative = unquote(path).lstrip("/")
+        if any(part.startswith(".") for part in Path(relative).parts):
+            raise IntakeError(404, "not_found")
+        target = (root / relative).resolve()
+        if not target.is_relative_to(root):
+            raise IntakeError(404, "not_found")
+        if target.is_dir():
+            target = (target / "index.html").resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise IntakeError(404, "not_found")
+        return mimetypes.guess_type(target.name)[0] or "application/octet-stream", target.read_bytes()
+
+    def __call__(self, environ, start_response):
+        method, path = environ.get("REQUEST_METHOD", "GET"), environ.get("PATH_INFO", "/")
+        origin = environ.get("HTTP_ORIGIN", "")
+        headers = [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")]
+        if origin in self.origins:
+            headers.extend([("Access-Control-Allow-Origin", origin), ("Vary", "Origin")])
+        content_type = "application/json; charset=utf-8"
+        try:
+            if path == "/api/intake" and method in ("POST", "OPTIONS"):
+                if origin not in self.origins:
+                    raise IntakeError(403, "origin_not_allowed")
+                if method == "OPTIONS":
+                    headers.extend([("Access-Control-Allow-Methods", "POST, OPTIONS"),
+                                    ("Access-Control-Allow-Headers", "Content-Type")])
+                    status, body = 204, b""
+                else:
+                    status, result = self._receive(environ)
+                    body = json.dumps(result).encode()
+            elif path == "/api/health" and method == "GET":
+                status, body = 200, b'{"ok":true}'
+            elif self.preview and method in ("GET", "HEAD") and not path.startswith("/api/"):
+                content_type, body = self._static(path)
+                status = 200
+            else:
+                raise IntakeError(404, "not_found")
+        except IntakeError as error:
+            status, body = error.status, json.dumps({"ok": False, "error": error.code}).encode()
+            if status == 429:
+                headers.append(("Retry-After", "3600"))
+        except Exception:
+            # Never log a submitted payload, contact details, or SMTP credentials.
+            print("Intake request failed. Check private storage and service configuration.", file=sys.stderr)
+            status, body = 503, b'{"ok":false,"error":"temporarily_unavailable"}'
+        headers.extend([("Content-Type", content_type), ("Content-Length", str(len(body)))])
+        start_response(f"{status} {HTTPStatus(status).phrase}", headers)
+        return [b"" if method == "HEAD" else body]
+
+
+def configured_app(**kwargs):
+    database = Path(os.environ.get("NULLCORP_INTAKE_DB", Path.home() / ".local/share/nullcorp-intake/requests.sqlite3"))
+    origins = {item.strip() for item in os.environ.get("NULLCORP_ALLOWED_ORIGINS", "https://nullcorp.dev").split(",") if item.strip()}
+    return IntakeApp(database, origins, trust_local_proxy=os.environ.get("NULLCORP_TRUST_LOCAL_PROXY") == "1", **kwargs)
+
+
+application = configured_app()
+
+
+def notify_pending(app):
+    # A timer and an owner command must not send the same queue simultaneously.
+    with app._connect():
+        pass
+    lock_path = app.database.parent / "notifications.lock"
+    with lock_path.open("a") as lock:
+        lock_path.chmod(0o600)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        try:
+            return _send_pending(app)
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def _send_pending(app):
+    """Send stored requests to the configured owner, never to arbitrary form recipients."""
+    required = ["NULLCORP_SMTP_HOST", "NULLCORP_SMTP_USER", "NULLCORP_SMTP_PASSWORD",
+                "NULLCORP_NOTIFY_FROM", "NULLCORP_NOTIFY_TO"]
+    if any(not os.environ.get(name) for name in required):
+        raise ValueError("SMTP notification settings are incomplete. No mail was sent.")
+    sender, recipient = os.environ["NULLCORP_NOTIFY_FROM"], os.environ["NULLCORP_NOTIFY_TO"]
+    if not EMAIL_PATTERN.fullmatch(sender) or not EMAIL_PATTERN.fullmatch(recipient):
+        raise ValueError("Configure one valid notification sender and recipient.")
+    sent = 0
+    with app._connect() as db:
+        rows = db.execute("SELECT * FROM requests WHERE notified_at IS NULL ORDER BY created_at LIMIT 50").fetchall()
+    if not rows:
+        return sent
+    with smtplib.SMTP_SSL(os.environ["NULLCORP_SMTP_HOST"], int(os.environ.get("NULLCORP_SMTP_PORT", "465")),
+                          timeout=20, context=ssl.create_default_context()) as smtp:
+        smtp.login(os.environ["NULLCORP_SMTP_USER"], os.environ["NULLCORP_SMTP_PASSWORD"])
+        for row in rows:
+            fields = json.loads(row["payload"])
+            message = EmailMessage()
+            message["From"], message["To"] = sender, recipient
+            message["Reply-To"] = fields["email"]
+            message["Subject"] = f"NullCorp {'quote request' if row['kind'] == 'quote' else 'project brief'} {row['reference']}"
+            message["Message-ID"] = f"<{row['reference']}@nullcorp.dev>"
+            content = [f"Reference: {row['reference']}", f"Received: {row['created_at']}"]
+            for key, value in fields.items():
+                content.extend(["", key.replace("_", " ").capitalize() + ":", ", ".join(value) if isinstance(value, list) else value])
+            message.set_content("\n".join(content))
+            smtp.send_message(message)
+            with app._connect() as db:
+                db.execute("UPDATE requests SET notified_at = ? WHERE reference = ?", (datetime.now(timezone.utc).isoformat(), row["reference"]))
+            sent += 1
+    return sent
+
+
+def backup_inbox(app):
+    """Create a consistent, private owner backup without expiring submissions."""
+    directory = app.database.parent / "backups"
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    filename = datetime.now(timezone.utc).strftime("requests-%Y%m%dT%H%M%SZ-") + secrets.token_hex(4) + ".sqlite3"
+    descriptor, temporary = tempfile.mkstemp(prefix=".backup-", dir=directory)
+    os.close(descriptor)
+    temporary_path = Path(temporary)
+    try:
+        with app._connect() as source, closing(sqlite3.connect(temporary_path)) as target:
+            source.backup(target)
+            if target.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+                raise RuntimeError("Inbox backup integrity check failed.")
+        destination = directory / filename
+        temporary_path.replace(destination)
+        return destination
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+class QuietRequestHandler(WSGIRequestHandler):
+    def log_message(self, format, *args):
+        # Request paths can carry query strings. Keep them out of the intake log.
+        pass
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    preview = sub.add_parser("preview", help="Loopback-only local preview, including the public staged files")
+    preview.add_argument("--port", type=int, default=4180)
+    preview.add_argument("--booking-url", default="")
+    sub.add_parser("list", help="List request references in the private owner inbox")
+    show = sub.add_parser("show", help="Read a stored request locally")
+    show.add_argument("reference")
+    sub.add_parser("notify-pending", help="Send pending owner notifications through configured SMTP")
+    sub.add_parser("backup", help="Create a private, consistent inbox backup")
+    sub.add_parser("status", help="Show private inbox counts and notification configuration status")
+    args = parser.parse_args()
+    if args.command == "preview":
+        if not (PROJECT_ROOT / "_site/index.html").is_file():
+            parser.error("Stage the public _site artifact before starting the preview.")
+        app = configured_app(preview=True, booking_url=args.booking_url)
+        app.origins = {f"http://127.0.0.1:{args.port}", f"http://localhost:{args.port}"}
+        print(f"Local intake preview: http://127.0.0.1:{args.port}/", flush=True)
+        print("This development server is not a production server.", flush=True)
+        with make_server("127.0.0.1", args.port, app, handler_class=QuietRequestHandler) as server:
+            server.serve_forever()
+    elif args.command == "backup":
+        print(backup_inbox(application))
+    elif args.command == "status":
+        with application._connect() as db:
+            total = db.execute("SELECT COUNT(*) FROM requests").fetchone()[0]
+            pending = db.execute("SELECT COUNT(*) FROM requests WHERE notified_at IS NULL").fetchone()[0]
+        names = ["NULLCORP_SMTP_HOST", "NULLCORP_SMTP_USER", "NULLCORP_SMTP_PASSWORD", "NULLCORP_NOTIFY_FROM", "NULLCORP_NOTIFY_TO"]
+        print(json.dumps({"requests": total, "pending_notifications": pending,
+                          "smtp_configured": all(os.environ.get(name) for name in names)}))
+    elif args.command == "notify-pending":
+        try:
+            print(f"Sent {notify_pending(application)} owner notifications.")
+        except Exception:
+            print("Notifications failed. Requests remain in the private inbox for retry. Check SMTP settings.", file=sys.stderr)
+            return 1
+    else:
+        with application._connect() as db:
+            if args.command == "list":
+                for row in db.execute("SELECT reference, kind, created_at FROM requests ORDER BY created_at DESC"):
+                    print(row["reference"], row["kind"], row["created_at"])
+            else:
+                row = db.execute("SELECT reference, kind, created_at, payload FROM requests WHERE reference = ?", (args.reference,)).fetchone()
+                if row is None:
+                    print("No request found with that reference.", file=sys.stderr)
+                    return 1
+                result = dict(row)
+                result["fields"] = json.loads(result.pop("payload"))
+                print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

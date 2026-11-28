@@ -2,4 +2,11 @@
 
 ## Unreleased
 
+- 2026-11-28: Configured the public Google consultation booking page and added the Phoenix Heat Treating demo to the homepage and Projects collection with synthetic-data disclosure and its projects.nullcorp.dev link. Added production receiver, notification and backup service templates; receiver deployment and email delivery remain separate from static Pages hosting.
+
+- 2026-11-28: Added separate project-brief and quote forms and a consultation-booking page. Linked the contact choices across the company pages, added server-validated private SQLite intake with idempotent receipts, optional owner email notifications, and a working local form preview. Added a Google booking embed configuration and prepared an unsaved consultation schedule; live receiver selection and booking settings remain pending.
+- 2026-11-28: Added a Projects page and homepage section with an explicit coming-soon state, linked them through navigation and footers, and included Projects in the sitemap, plain-text overview and Pages artifact.
+- 2026-11-28: Added individual solutions, service, approach, about, and contact pages using the current homepage information. Preserved section anchors and added page links, breadcrumbs, unique search/social metadata, structured data, sitemap.xml, robots.txt, and a supplemental llms.txt overview. Expanded the Pages artifact to include the new public files and fixed mobile navigation between pages and narrow-pane sizing on the Ava page.
+- 2026-11-28: Fixed company and voice-agent CSS/JavaScript URLs to resolve relative to each HTML file, supporting direct file previews as well as HTTP hosting. Adjusted narrow-pane sizing below 320px.
+- 2026-11-28: Added the NullCorp company homepage with AI automation, voice agents, software and websites, hosting, security, and custom solutions. Added human-centered company philosophy, business-outcome messaging, forward-deployed engineering approach, and consultation, quote, and project-brief contact options. Moved the existing Frontdesk/Ava product page to /voiceagent/ and included both pages in the public Pages artifact.
 - 2026-10-12: Prepared /response static redirect to the Overdose VPS domain and limited GitHub Pages artifact to public site assets.

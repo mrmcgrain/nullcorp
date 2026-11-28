@@ -18,3 +18,494 @@ Errors/Fixes: Git dubious ownership resolved with scoped per-command trust. Firs
 
 ### Next Steps
 Validate prepared route, obtain explicit commit/publication authorization required by global AGENTS.md, then publish and verify live route. Existing untracked files excluded.
+
+### Publication completion, 2026-10-12
+User explicitly approved commit/publication. Commit 8002a882a8f320b6c14f944337ce89bcdd21fece pushed to main. Pages run 38317458078 succeeded. Live /response resolves to /response/ HTTP 200; published HTML contains immediate meta redirect, canonical and fallback link to https://respond.nullcorp.dev/. Public /logs/project-state.md returns 404 as intended. Existing root Ava site preserved. Unrelated assets/index.html and output remain untracked and excluded from commit. Target still has infrastructure landing page; public phone application cutover is a separate project task. No remaining route-repair next steps.
+
+
+## 2026-11-21 20:06 Phoenix, Hub Projects verification
+
+### User Request
+Create a Projects section as well, in the Hub workspace.
+
+### Codex Response
+Found that the existing VPS Hub already has a Projects section at https://hub.nullcorp.dev/projects/ and a dashboard link beside Tasks. Verified the existing renderer against the live database in a read-only investigation. No project report exists, so the page currently has an empty state. No application changes or production data writes were needed for the requested section.
+
+### Actions
+Commands:
+- Inspected the actual repository root with git rev-parse/status and existing project records. /mnt/dev/23/nullcorp/HUB is empty; its parent is the static website repository.
+- Read the related chat “Sync Hub tasks with Slack” for the Hub scope. Its task is separate; no message was sent to it and no Slack message was sent.
+- Read /opt/nullcorp-todo/app.py and the dedicated Hub Nginx routing over the existing VPS SSH alias. The app is a Python standard-library service with SQLite.
+- Ran a read-only project_report SELECT and called home_page/project_page without creating authentication sessions. Confirmed Tasks and Projects links, the Projects heading, zero project cards, and the “No project report has been published yet.” message.
+- Opened the live Projects route in Chrome. It redirected to sign-in. curl independently confirmed HTTP 303 to /todo/login.
+Files changed:
+- Project transcript, conversation log, current state, daily/weekly recaps, and transcript index only. Application source, configuration, dependencies, credentials, and production database were unchanged.
+Decisions:
+- Use the already deployed Projects section rather than build a second section or fabricate project status data.
+- Keep existing project records in the actual parent repository and use its documented Obsidian mirror.
+Errors/Fixes:
+- Default SSH failed because /etc/ssh/ssh_config.d/20-omarchy-keepalive.conf has disallowed permissions. Used ssh -F /home/null/.ssh/config for this authorized read-only inspection; no system configuration was changed.
+- The GitHub connector was disconnected and gh had no login. Located the actual app through the existing VPS connection.
+- No authenticated browser view was available. Verification used deployed source, a read-only live database inspection, and public authentication routing.
+
+### Next Steps
+- Publish a curated project report through the existing import-projects command when the user supplies or authorizes project contents. Populating the report was not part of this section-only request.
+- The separate Slack/Jen integration request remains tracked in its own chat.
+
+## 2026-11-28 09:03 -0700
+
+### User Request
+
+Identify the current hosting for nullcorp.dev.
+
+### Codex Response
+
+Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
+
+### Actions
+
+Checked public DNS and live HTTPS response headers, and inspected the repository remote and CNAME.
+
+### Next Steps
+
+- None.
+
+## 2026-11-28 09:04 -0700
+
+### User Request
+
+Keep the public site on GitHub Pages and provide VPS subdomain and HTTPS setup commands.
+
+### Codex Response
+
+Confirmed public DNS returned NXDOMAIN for vps.nullcorp.dev. Documented a proposed DNS-only subdomain, dedicated Nginx site and Certbot checks. User directed keeping nullcorp.dev on GitHub Pages. DNS creation and HTTPS are pending.
+
+### Actions
+
+Queried DNS and checked Cloudflare and Certbot documentation. No deployment or DNS changes.
+
+### Next Steps
+
+- Create the subdomain and verify HTTPS and renewal when configured.
+
+## 2026-11-28 09:09 -0700
+
+### User Request
+
+Verify VPS hosting and public GitHub Pages hosting, and show how to check the apex.
+
+### Codex Response
+
+Verified vps.nullcorp.dev serves the Nginx welcome page through Cloudflare and directly at 2.24.215.188 with a valid TLS certificate. Both public DNS-over-HTTPS resolvers returned Cloudflare addresses, while direct UDP DNS queries in this environment returned inconsistent results. Verified nullcorp.dev still serves Frontdesk from GitHub Pages and www redirects to the apex. User reports Certbot renewal dry run passed.
+
+### Actions
+
+Checked DNS and HTTPS headers, and forced the VPS address for the HTTPS origin check. No infrastructure changes.
+
+### Next Steps
+
+- None.
+
+## 2026-11-28 09:10 -0700
+
+### User Request
+
+Explain HTTPS enforcement for GitHub Pages and Certbot coverage for subdomains.
+
+### Codex Response
+
+Verified HTTP apex returns 200 and HTTP www redirects to the HTTP apex. Public HTTPS works. Documented GitHub Pages HTTPS enforcement, scoped Cloudflare redirect fallback, and certificate options for VPS subdomains. No deployment or settings changes.
+
+### Actions
+
+Checked live HTTP and HTTPS headers and official provider documentation.
+
+### Next Steps
+
+- Enable or verify enforcement and retest both public HTTP names.
+
+## 2026-11-28 09:12 -0700
+
+### User Request
+
+Troubleshoot GitHub Pages Enforce HTTPS being unavailable.
+
+### Codex Response
+
+GitHub Pages reported Enforce HTTPS unavailable. Public HTTPS through Cloudflare works, while a direct TLS check at 185.199.108.153 rejected the certificate for nullcorp.dev due to hostname mismatch. Provided scoped Cloudflare redirect settings; no DNS or rule changes made.
+
+### Actions
+
+Checked live HTTPS and direct GitHub origin TLS with curl --resolve; checked provider documentation.
+
+### Next Steps
+
+- Configure and test the scoped redirects if desired.
+
+## 2026-11-28 09:14 -0700
+
+### User Request
+
+Verify the new Cloudflare redirects and continued GitHub Pages hosting.
+
+### Codex Response
+
+User configured both Cloudflare redirects. Independently verified HTTP apex and www each return a direct 301 to the HTTPS apex and preserve the query string. HTTPS returns 200 with the Frontdesk page and a GitHub request ID. Repository CNAME still points to nullcorp.dev.
+
+### Actions
+
+Used curl to inspect four redirect responses and the HTTPS landing page. Checked Git remote and repository CNAME. No infrastructure changes by Codex.
+
+### Next Steps
+
+- None.
+
+## 2026-11-28 09:16 -0700
+
+### User Request
+
+Check VPS subdomains and certificate coverage.
+
+### Codex Response
+
+Read-only check: respond DNS points to 2.24.215.188 and TLS fails. vps has the matching Certbot-managed certificate. Hub, OSINT and Receptionist show the Nginx welcome page through Cloudflare and receive the vps-only certificate on direct origin tests. None of those four app names has an enabled site in the readable sites-enabled directory. SSH as mmcgrain worked with the dedicated key; sudo requires a password. Complete proxy origin targets are unverified.
+
+### Actions
+
+Read DNS, TLS certificates and HTTPS page titles; inspected enabled Nginx sites over SSH. No deployment changes.
+
+### Next Steps
+
+- Verify Cloudflare targets and Certbot inventory before restoring app sites.
+
+## 2026-11-28 09:34
+
+### User Request
+Plan a professional NullCorp company homepage, with the current Frontdesk/Ava site moving to /voiceagent. Explain established company context and identify the information needed from the owner.
+
+### Codex Response
+Reviewed the current site, source, publishing workflow and project records. Confirmed the public homepage is the Frontdesk/Ava product page and /voiceagent/ currently returns HTTP 404. Identified the existing dark/lime identity, N/ mark, NULL CORP spelling and published contact address. Proposed a software and automation studio positioning as a recommendation requiring owner direction, not an established company fact. Requested company identity, audience, active services, primary visitor action and visual direction, plus optional public work and company assets.
+
+### Actions
+Commands:
+- Read index.html, styles.css, script.js, theme-init.js and .github/workflows/pages.yml; inspected Git status and existing project records.
+- Read-only HTTPS requests to https://nullcorp.dev/ and https://nullcorp.dev/voiceagent/ returned 200 and 404 respectively. The homepage included a GitHub request ID.
+Files changed:
+- logs/prompt-log.md and logs/conversation-log.md: captured this planning interaction.
+- logs/project-state.md: recorded the requested homepage and route direction as pending implementation.
+- dailyprompt.md and weeklyprompt.md: added the verified planning results.
+Decisions:
+- User direction: company homepage at /, existing product page at /voiceagent. No site implementation or deployment performed in this turn.
+- Broader service lineup and public portfolio require the owner's direction; advertised voice-agent behavior was not accepted as proof of current backend operation.
+Errors/Fixes:
+- Web open could not access the homepage. Direct HTTPS inspection succeeded.
+- No application source, workflow, hosting, DNS, Git commit or remote changes. Existing working-tree changes were preserved.
+
+### Next Steps
+- Obtain the owner's positioning, target audience, available services, main visitor action and brand direction.
+- Draft company copy and page structure, then implement the homepage and /voiceagent with correct asset/navigation paths and Pages publication scope.
+
+### Homepage planning follow-up, 2026-11-28 09:34 -0700
+The owner clarified that Ava should remain highlighted on the company homepage, with a link to /voiceagent for further details. Accepted this as part of the homepage direction. Proposed a featured Ava section with a concise explanation, demo action and Explore Ava link; section placement and copy remain to be designed. No application changes were made.
+
+## 2026-11-28 09:52
+
+### User Request
+Build a professional NullCorp company homepage covering AI automation, hosting, security, voice agents, development, websites, integrations and custom solutions. Center the goal of making or saving customers money; explain forward-deployed engineering. Follow-up established the company philosophy that technology should adapt to humanity, an inclusive customer audience, removing pain points so clients can focus on what they love, and consultation, quote and project-brief contact options. Preserve Ava as a featured main-page offering with details at /voiceagent.
+
+### Codex Response
+Implemented the company homepage with a forest/ivory/lime design, a custom SVG systems illustration, the owner's company and outcome statements, six service areas, a four-step engineering approach, an Ava feature and three email contact choices. Preserved the original Frontdesk page at /voiceagent/ with correct root asset paths and company-home links. Updated the Pages allowlist to include the new public assets and route. Built and tested locally; no commit, push, DNS change or deployment.
+
+### Actions
+Commands:
+- Inspected the existing static stack, Git status, publishing workflow and project instructions.
+- Constructed _site using the Pages public file allowlist; served only that directory with python -m http.server 4179 --bind 127.0.0.1.
+- Ran node --check company.js, a scoped git diff --check, local resource/anchor validation, original-product-page comparison and HTTP route/private-file checks.
+- Used npx --package @playwright/cli for browser review at 320, 390, 768, 1024 and 1440 pixels. Captured desktop, mobile and hero screenshots.
+Files changed:
+- index.html: new professional company homepage and metadata.
+- company.css and company.js: new responsive design, mobile navigation and focus behavior.
+- voiceagent/index.html: relocated original product page with root asset paths, canonical metadata and links to the company homepage.
+- .github/workflows/pages.yml: include company assets and voiceagent route in the public artifact.
+- CHANGELOG.md: recorded the implemented website and route changes.
+- Project records and recaps: exact prompt/response capture, current state and verified outcomes.
+- output/playwright/: screenshots and browser review artifacts; excluded from the public artifact.
+Decisions:
+- Retain the static stack and existing product behavior. No new application dependencies.
+- Consultation booking prepares an email to arrange a time. All three contact options clearly disclose email-app behavior; no false booking/submission success states.
+- Use the owner's actual company principles and services without fabricated customers, claims, certifications or results.
+Errors/Fixes:
+- The migrated Playwright wrapper has CRLF line endings that break bash's pipefail option. Used the equivalent direct npx CLI command without modifying the installed skill.
+- An initial patch was rejected for combining delete/add operations on the same path. Reapplied successfully; the original page was already preserved in the new route.
+- Text contrast review identified small labels needing darker colors; corrected and checked again with no remaining flagged DOM text under the review's size/weight thresholds.
+- Full-repository whitespace check flags pre-existing historical-record whitespace. Scoped application/workflow check passes; exact prompt history remains unchanged.
+Verification:
+- No missing local resources, fragment targets or duplicate IDs; one h1 per public content page.
+- Original product page matches the tracked source apart from intended asset paths, canonical metadata and company navigation.
+- Local /, /voiceagent, /voiceagent/, shared assets and /response/ respond successfully. /logs/project-state.md and /HUB/ return 404.
+- No horizontal overflow at the five tested widths. Mobile navigation, Escape focus restoration, section focus/hash, reduced motion, Ava/company links and product theme switch passed. Browser console has zero errors or warnings.
+- Screenshots were visually reviewed. No npm build, lint or test scripts exist.
+
+### Next Steps
+- Owner review of the local preview and copy.
+- Commit and publish through Pages only when explicitly requested; verify live routes after publication.
+- Add a scheduling URL or public portfolio material when supplied.
+
+## 2026-11-28 09:59
+
+### User Request
+The homepage preview has no CSS.
+
+### Codex Response
+Identified that the in-app browser was displaying file:///mnt/dev/23/nullcorp/index.html, while root-relative CSS and script URLs resolved against the filesystem root. Corrected company assets to sibling-relative URLs and voice-agent assets to parent-relative URLs. Opened the working HTTP preview visibly in the in-app browser and confirmed the styled page. Also adjusted the minimum width and narrow heading sizes to fit the app's narrow preview pane without a horizontal scrollbar.
+
+### Actions
+Commands:
+- Inspected HTML resource paths and existing records. Checked each CSS/script path against its file URL and local HTTP preview; all five resource files exist and return HTTP 200.
+- Updated staged preview files and ran the scoped source/workflow/changelog diff whitespace check successfully.
+Files changed:
+- index.html: relative company.css and company.js URLs.
+- voiceagent/index.html: ../styles.css, ../theme-init.js and ../script.js URLs.
+- company.css: 280px minimum width and narrow heading sizing.
+- CHANGELOG.md and project records/recaps: documented the fix and verification.
+Decisions:
+- Preserve clean published navigation and use the HTTP preview for the complete local site flow.
+Errors/Fixes:
+- Previous testing only covered HTTP hosting and missed direct-file asset resolution. Fixed the actual paths.
+- Browser automation rejects file:// navigation, so direct-file rendering was not browser-verified; resource resolution was checked on disk. The HTTP page's styled rendering was verified visually in the actual in-app browser.
+- No CSP relaxation, commit, push or publication.
+Verification:
+- All five CSS/script resources resolve to existing local files and return HTTP 200.
+- The in-app screenshot shows the forest/lime layout and the adjusted narrow-pane layout without the earlier horizontal scrollbar. The visible preview was marked as a deliverable.
+
+### Next Steps
+- Continue owner review at http://127.0.0.1:4179/.
+- Publication remains pending explicit authorization.
+
+## 2026-11-28 10:11
+
+### User Request
+Create individual section pages for SEO and AI SEO, while keeping the anchor links and reusing the current landing-page information for now.
+
+### Codex Response
+Created nine pages: /solutions/, /ai-automation/, /software-development/, /hosting/, /security/, /custom-solutions/, /approach/, /about/ and /contact/. Kept /voiceagent/ as the existing product page, and preserved all five homepage section anchors. Added crawlable card, section and footer links; each interior page also has appropriate section jumps and visible breadcrumbs. Applied the current design and copied existing content rather than inventing service claims.
+
+### Actions
+Commands:
+- Read project records, source and Pages workflow; reviewed primary Google documentation for AI search, structured data and sitemaps.
+- Used an existing local BeautifulSoup installation for one-time static HTML authoring. No app dependencies or generator contract were added.
+- Built the allowlisted _site artifact, tested local HTTP routes and private-path exclusion, and validated links/anchors, unique metadata, structured data, CSP hashes and visible-copy consistency.
+- Ran node --check company.js and scoped git diff --check successfully.
+- Used the in-app browser for page navigation, viewport checks at 1440/768/304px, rendered styles, mobile menu page navigation and preserved homepage anchors. Restored normal viewport and left /solutions/ open.
+Files changed:
+- Nine new section/service index.html files: independent static pages using the existing copy.
+- index.html: page links, footer directory, metadata and structured data; homepage anchors retained.
+- company.css and company.js: interior pages, directory styles and safe mobile navigation for page URLs as well as hashes.
+- voiceagent/index.html and styles.css: product breadcrumbs, company links, metadata/structured data, and narrow-pane minimum width.
+- robots.txt, sitemap.xml and llms.txt: crawler discovery, 11 canonical URLs and a supplemental plain-text overview.
+- .github/workflows/pages.yml: include the nine pages and discovery files without exposing records, outputs or HUB.
+- CHANGELOG.md and project records/recaps: documented completed changes and verification.
+Decisions:
+- Preserve homepage anchor navigation and add dedicated-page links alongside it. Interior headers navigate between full pages; their local jump links remain separate.
+- Use canonical URLs for each page; keep the redirect-only /response/ route outside the content sitemap.
+- Match schema descriptions to visible content. Avoid fabricated business facts, claims or ratings. Added per-page CSP hashes for JSON-LD.
+- llms.txt is a supplemental overview; Google states no special AI text file is required for AI search inclusion. No ranking claim or indexing guarantee was made.
+- Existing Ava phone/contact blocks in current source were preserved and reused.
+Errors/Fixes:
+- Mobile navigation previously queried document.querySelector with an empty hash for page URLs. Added a guarded fragment lookup; cross-page menu navigation now succeeds without errors.
+- Browser checks found the old Ava body minimum width caused a scrollbar in the narrow pane. Changed it to 280px and verified 304px fits.
+- Initial CSS presence metric link.sheet returned false in the tool's DOM scope despite visible styles. Verified actual rendered fonts/margins and screenshots instead.
+- Normalized SVG attribute case and final newlines after static HTML authoring.
+Verification:
+- All 11 canonical pages and all three discovery files return HTTP 200 locally. Private record, HUB and output paths return 404.
+- Static validation found no missing local resources or fragment targets, no duplicate IDs or metadata, one h1/JSON-LD block per page, correct canonicals and CSP hashes, and visible matching service descriptions.
+- Browser review covered all pages at three widths; the one old product width issue was fixed and rechecked. All page styles were confirmed and console warnings/errors were empty. Homepage mobile Solutions anchor set #solutions, focused that section and closed the menu.
+- No commit, push, production deployment, Search Console submission or live ranking/indexing check.
+
+### Next Steps
+- Owner review of the local pages; publish only when explicitly requested.
+- Verify live canonical URLs and submit the sitemap after publication if requested.
+- Expand individual page content later as the owner requests.
+
+## 2026-11-28 10:15
+
+### User Request
+Add Projects, to be filled in later.
+
+### Codex Response
+Added the public /projects/ page and a matching #projects homepage section, with an explicit Projects coming soon state. Added anchor navigation on the homepage and page links in interior-page navigation and all footers, including the existing voice-agent page. Projects metadata describes the coming-soon state; no portfolio items or client claims were created.
+
+### Actions
+Commands:
+- Inspected current project records, page templates, navigation, CSS, sitemap, plain-text overview and Pages workflow.
+- Built the updated allowlisted _site artifact and ran static link/anchor/metadata/CSP checks for all 12 content pages.
+- Checked local Projects, homepage and CSS HTTP responses, scoped git diff --check and in-app browser layouts/navigation.
+Files changed:
+- projects/index.html: new static placeholder page with breadcrumbs, CollectionPage structured data, self-canonical metadata and links to solutions/contact.
+- index.html: Projects homepage section and #projects anchor.
+- All existing content-page HTML files: navigation/footer links to Projects.
+- company.css: matching empty-state layout for desktop and mobile.
+- sitemap.xml, llms.txt and .github/workflows/pages.yml: discover and publish the new page.
+- CHANGELOG.md and project records/recaps: documented the work and verified state.
+Decisions:
+- Keep the project collection empty until the owner supplies real work to publish. No fake case studies, clients, ratings, sample project cards or private Hub data.
+- Preserve existing homepage anchors and link the dedicated page separately. No commit, push or deployment.
+Errors/Fixes:
+- None.
+Verification:
+- All 12 content pages have unique titles/descriptions, one h1, correct canonical/JSON-LD/CSP metadata, and no missing local resources or fragment targets. Every page links to /projects/. The artifact contains 25 public files and excludes records, outputs and HUB.
+- In-app checks of the homepage and Projects at 1440, 851 and 304px found no horizontal overflow. Clicking the mobile homepage Projects link sets #projects, focuses that section and closes the menu. Console warnings/errors are empty. Temporary viewport overrides were reset and the Projects tab was left open.
+
+### Next Steps
+- Fill Projects with approved project details and case studies when the owner is ready.
+- Publication remains pending explicit authorization.
+
+## 2026-11-28 10:36 -0700
+
+### User Request
+Add forms for sending a project brief and requesting a quote, and connect consultation booking to the owner's Google Calendar.
+
+### Codex Response
+Added three styled pages and changed the company contact choices to link to them. Built a private Python/SQLite receiving service and working local preview. Both forms were submitted with synthetic details and independently confirmed in private storage. Google Calendar is connected in Phoenix time, but its connector cannot create appointment schedules. Prepared an unsaved title-only consultation schedule in the signed-in Calendar browser. Availability and live intake destination were asked through two asynchronous setup choices; no answers have arrived. Neither the live receiver nor public booking schedule is connected yet.
+
+### Actions
+Commands:
+- Staged 30 public files using the Pages allowlist, excluding receiver/tests/runtime data and project/private records.
+- Restarted the stopped static preview on loopback port 4179. Started `server/intake.py preview --port 4180` with an external synthetic-review database.
+- Ran `python -m unittest discover -s /mnt/dev/23/nullcorp/server -p 'test_*.py' -v`, `node --check intake.js`, static HTML/link/metadata/CSP/sitemap checks and scoped `git diff --check`.
+- Verified two synthetic inbox records through SQLite and 404 responses for private/server/record/Git URLs.
+Files changed:
+- project-brief/index.html, request-quote/index.html and book-consultation/index.html: new intake/booking pages with accessible fields, page metadata and confirmation/fallback states.
+- intake.js, intake-config.js and company.css: submission states, Google booking embed setup and responsive form styles. Public live settings remain empty until configured.
+- Company contact choices across index.html and section/service pages, sitemap.xml, llms.txt and .github/workflows/pages.yml: route and artifact updates.
+- server/intake.py, server/test_intake.py and server/README.md: private WSGI intake, owner inbox/optional SMTP commands, local preview, seven tests and setup documentation. .gitignore excludes Python caches.
+- CHANGELOG.md and project records/recaps: current work, verification and pending settings.
+Decisions:
+- Preserve GitHub Pages as the public host. The private receiver is separate, local and not yet deployed. No new package dependencies are needed for local review.
+- Store requests before returning success, use request IDs for duplicate retry protection, keep data outside the repository/public artifact, and expose no public request-reading API.
+- Restrict payload size/origins, validate fields on the server, add a honeypot and process-local rate control. Optional SMTP sends to a server-configured owner only.
+- Do not save guessed availability. Proposed consultation defaults are 30-minute Google Meet sessions, weekdays 9am-5pm Phoenix time, with a 15-minute buffer; these remain unanswered.
+- Asked whether the owner wants a private VPS inbox with email notifications, delivery through a hosted form service to hello@nullcorp.dev, or an existing setup. No choice has arrived.
+Errors/Fixes:
+- The prior preview process had stopped. Restarted it and replaced its stale browser error tab.
+- A one-off label check assumed explicit for attributes and incorrectly flagged existing valid wrapping labels. Scoped/corrected the check; no product fields were altered.
+- A browser test initially used the wrong quote button label. Re-read the controls and completed the flow with the actual Send quote request button.
+Verification:
+- All 15 content pages passed sitemap, internal links/resources, unique metadata, labeled intake fields, IDs, valid JSON-LD and matching CSP hashes; staged pages equal source.
+- All three intake/booking layouts fit 1440, 768 and 304px, with no overflow or initial console errors. Final styled project-brief review at 1280px passed.
+- Browser required-field validation focused the missing name. Project brief and quote submissions each produced a distinct NC reference and moved focus to confirmation. A rejected website value kept quote fields and allowed a successful corrected retry.
+- Private preview database contains exactly two accepted synthetic requests and no sent-notification markers. No external mail was sent.
+- Seven receiver tests passed, including concurrent idempotency, invalid/spam data, origin/rate rejection, storage failure, database placement and mocked SMTP retry behavior. Private routes returned 404.
+- Calendar remains an unsaved draft. No schedule/event was created, no site was published and no commit/push or infrastructure change occurred.
+
+### Next Steps
+- Receive consultation hours/duration/buffer, finish/save its public Google appointment schedule, configure the booking URL and verify visitor availability.
+- Receive the live intake destination choice; configure/deploy it and verify real delivery. For the private receiver, add authenticated owner operation, notification settings/timer, backups and retention before launch.
+- Publish the website only when requested, respecting the no-auto-commit/push instruction.
+
+## 2026-11-28 11:00 -0700
+
+### User Request
+Questioned why the Phoenix Heat Treating app is hosted under receptionist and asked whether a new projects subdomain is the right location.
+
+### Codex Response
+Recommended projects.nullcorp.dev for working demos/client previews, one path per project, and nullcorp.dev/projects/ for the public portfolio linking to those demos. Proposed Phoenix at projects.nullcorp.dev/phoenix-heat-treating/ with a redirect from the existing receptionist URL. This is a recommendation, not an approved or executed migration.
+
+### Actions
+Commands:
+- Read current NullCorp and Phoenix project/deployment records and inspected the local Projects page.
+- Tried the web fetch tool, which could not access the two URLs, then used Python urllib HTTPS requests to check them directly.
+Files changed:
+- logs/prompt-log.md: exact request, visible commentary and finalized response for turn a8256660-1b7e-4424-9dfa-f7a6c3fe80d1.
+- logs/conversation-log.md and logs/project-state.md: hosting recommendation and scoped live verification.
+- dailyprompt.md, weeklyprompt.md and allPrompts.md: current recap contribution and transcript coverage.
+Decisions:
+- Proposed company portfolio at nullcorp.dev/projects/ and executable previews at projects.nullcorp.dev/<project>/. Final hostname choice and migration remain pending.
+- Preserve existing shared Phoenix links with a redirect when a migration is performed. No code, DNS, hosting, commit, push or deployment changes were made.
+Errors/Fixes:
+- The running-summary tool initially received the wrong argument shape; corrected to its labels schema.
+- Web fetch was unavailable for the project URLs; direct HTTPS checks succeeded.
+Verification:
+- Existing Phoenix URL returned HTTP 200 with title Phoenix | Operations workspace. This checks the document only, not full app behavior or build version.
+- Public nullcorp.dev/projects/ returned HTTP 404. Its placeholder source exists locally.
+
+### Next Steps
+- Select the final demo hostname, configure DNS/TLS and a dedicated VPS site, migrate the demo, update links and add the old-route redirect.
+- Publish/populate the company Projects page when requested.
+
+
+## 2026-11-28 11:06 -0700
+
+### User Request
+Identify this project’s GitHub repository.
+
+### Codex Response
+Confirmed mrmcgrain/nullcorp from the workspace’s configured Git origin.
+
+### Actions
+Commands:
+- git rev-parse --show-toplevel and git remote -v in /mnt/dev/23/nullcorp confirmed the root and https://github.com/mrmcgrain/nullcorp.git for fetch and push.
+Files changed:
+- logs/prompt-log.md, logs/conversation-log.md, dailyprompt.md and weeklyprompt.md record this repository lookup.
+Decisions:
+- No application changes, commit or push were needed.
+Errors/Fixes:
+- Corrected the running-summary tool call to use its labels argument.
+
+### Next Steps
+- None for this lookup. Existing project work remains documented separately.
+
+
+## 2026-11-28 11:08 -0700
+
+### User Request
+Check whether all latest work is pushed to the NullCorp GitHub repository.
+
+### Codex Response
+No. GitHub main and local HEAD are both 8002a882a8f320b6c14f944337ce89bcdd21fece, the 2026-10-12 response redirect fix. The company homepage, voiceagent relocation, service/Projects pages, SEO files, intake forms, consultation page and private server remain uncommitted locally.
+
+### Actions
+Commands:
+- git status --short --branch, git branch -vv, git log -5, git diff --stat and git rev-parse HEAD origin/main established local state.
+- GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin confirmed the live GitHub branch is main at 8002a882a8f320b6c14f944337ce89bcdd21fece.
+Files changed:
+- Project transcript, conversation log, state and current recaps record the publication-status check. No application files changed.
+Decisions:
+- This request was a status check. No commit, push or deployment was performed.
+Errors/Fixes:
+- GitHub connector reported it is not connected. Read-only Git remote verification succeeded instead.
+Verification:
+- Working-tree snapshot showed 11 modified tracked files and 50 untracked items, including a separate HUB directory and preview outputs. Counts include project records.
+
+### Next Steps
+- Website changes require review, a scoped commit and push when requested. Preserve unrelated private HUB work and preview output.
+
+
+## 2026-11-28 11:13 -0700
+
+### User Request
+Commit and push all latest website work to mrmcgrain/nullcorp.
+
+### Codex Response
+Prepared a scoped website publication on main, including the company pages, voiceagent route, Projects/Phoenix listing, public booking configuration, intake source and project records. Commit/push and Pages verification remain in progress.
+
+### Actions
+Commands:
+- Fetched origin main and confirmed no divergence before publication.
+- Reviewed the website changes, private receiver source, production service templates and related Ava documentation.
+- Staged an explicit website/documentation path list, excluding the separate HUB repository, output previews, untracked assets/index.html and runtime data.
+- Ran Python receiver unit tests, JavaScript syntax checks, staged-tree static validation, scoped git diff --cached --check and candidate secret review.
+Files changed:
+- Latest website source and records were staged. Corrected current-state notes for the configured booking schedule and Phoenix portfolio entry, and refreshed receiver documentation/changelog.
+Decisions:
+- Publish the current website snapshot, preserving separately prepared project/booking changes. No forced Git operations or Hub/runtime files.
+Errors/Fixes:
+- gh is not authenticated. Public GitHub REST reads succeeded without credentials; Git push authentication is not yet verified.
+- Eight receiver tests passed with a non-failing sqlite connection ResourceWarning in the existing backup test.
+Verification:
+- Staged artifact contains 29 files and 15 canonical content pages. Internal resources/fragments, unique metadata, JSON-LD/CSP hashes, form labels and public/private artifact scope pass.
+- All eight receiver tests and all five JavaScript syntax checks passed. The only secret-review match was an intentional synthetic credential-URL rejection fixture.
+- The public Google consultation URL returned 200 and title NullCorp consultation. The new Phoenix demo URL returned 404 during pre-push review and requires recheck.
+
+### Next Steps
+- Commit, push and verify the remote commit and Pages workflow. Recheck key production routes and report remaining integration limitations.

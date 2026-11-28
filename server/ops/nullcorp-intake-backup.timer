@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily private NullCorp intake backup
+
+[Timer]
+OnCalendar=*-*-* 10:15:00 UTC
+Persistent=yes
+RandomizedDelaySec=5min
+Unit=nullcorp-intake-backup.service
+
+[Install]
+WantedBy=timers.target

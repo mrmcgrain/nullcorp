@@ -1,0 +1,28 @@
+[Unit]
+Description=NullCorp private project and quote intake
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=nullcorp-intake
+WorkingDirectory=/srv/apps/nullcorp-intake/current
+EnvironmentFile=/etc/nullcorp-intake/receiver.env
+ExecStart=/srv/apps/nullcorp-intake/venv/bin/gunicorn --config server/gunicorn.conf.py server.intake:application
+Restart=on-failure
+RestartSec=5
+StateDirectory=nullcorp-intake
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

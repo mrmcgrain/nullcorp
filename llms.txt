@@ -1,0 +1,30 @@
+# NullCorp
+
+> Technology on human terms. AI automation, voice agents, software, hosting, security, and custom solutions built around the people who use them.
+
+Humanity should never adapt to technology. Technology should adapt to humanity. NullCorp works with businesses, startups, nonprofits, and anyone ready to solve a problem. The business goal is to make clients money or save them money.
+
+## Solutions
+
+- [AI & workflow automation](https://nullcorp.dev/ai-automation/): Automate data entry, follow-ups, and routine handoffs. Connect your tools and use AI where it makes a practical difference.
+- [Voice agents](https://nullcorp.dev/voiceagent/): Give callers a useful answer and your team a clear next step. Build conversations around your services, scheduling, and real business rules.
+- [Software & websites](https://nullcorp.dev/software-development/): Turn an idea or an awkward process into an application people can use. Websites, internal tools, customer portals, and custom development.
+- [Hosting & infrastructure](https://nullcorp.dev/hosting/): Give your applications a dependable place to run. Get help with deployment, domains, migrations, backups, and the systems behind your website.
+- [Security](https://nullcorp.dev/security/): Understand where your systems need attention. Review access, find weaknesses, harden configurations, and plan recovery around what matters.
+- [Integrations & custom solutions](https://nullcorp.dev/custom-solutions/): Bring us the problem that doesn't fit a product category. We connect existing tools or build the missing pieces around the way your organization works.
+
+## Company
+
+- [All solutions](https://nullcorp.dev/solutions/): Overview of the service areas.
+- [Projects](https://nullcorp.dev/projects/): Selected work, including the Phoenix Heat Treating operations workspace demo with synthetic sample data.
+- [How we work](https://nullcorp.dev/approach/): Forward-deployed engineering, understanding the work, building, deployment, and measuring the result.
+- [Our thinking](https://nullcorp.dev/about/): The company philosophy and who we help.
+- [Contact](https://nullcorp.dev/contact/): Consultation, quote, and project-brief email options.
+
+## Contact
+
+Email: hello@nullcorp.dev.
+
+- [Book a consultation](https://nullcorp.dev/book-consultation/): Consultation scheduling.
+- [Request a quote](https://nullcorp.dev/request-quote/): Quote intake form for scope, timing, budget, and contact details.
+- [Send a project brief](https://nullcorp.dev/project-brief/): Project intake form for the problem, goals, current tools, timeline, and contact details.

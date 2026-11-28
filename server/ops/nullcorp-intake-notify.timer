@@ -1,0 +1,11 @@
+[Unit]
+Description=Retry queued NullCorp intake email notifications
+
+[Timer]
+OnCalendar=minutely
+Persistent=yes
+RandomizedDelaySec=10
+Unit=nullcorp-intake-notify.service
+
+[Install]
+WantedBy=timers.target

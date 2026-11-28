@@ -30,8 +30,8 @@ jobs:
       - name: Prepare public site files
         run: |
           mkdir -p _site
-          cp index.html styles.css script.js theme-init.js CNAME .nojekyll _site/
-          cp -R assets response _site/
+          cp index.html company.css company.js intake-config.js intake.js styles.css script.js theme-init.js CNAME .nojekyll robots.txt sitemap.xml llms.txt _site/
+          cp -R assets response voiceagent solutions ai-automation software-development hosting security custom-solutions projects approach about contact book-consultation request-quote project-brief _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

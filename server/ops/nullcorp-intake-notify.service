@@ -1,0 +1,23 @@
+[Unit]
+Description=Send queued NullCorp owner intake notifications
+Requires=nullcorp-intake.service
+After=nullcorp-intake.service network-online.target
+ConditionPathExists=/etc/nullcorp-intake/mail.env
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=nullcorp-intake
+WorkingDirectory=/srv/apps/nullcorp-intake/current
+EnvironmentFile=/etc/nullcorp-intake/receiver.env
+EnvironmentFile=/etc/nullcorp-intake/mail.env
+ExecStart=/srv/apps/nullcorp-intake/venv/bin/python server/intake.py notify-pending
+StateDirectory=nullcorp-intake
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+TimeoutStartSec=5min
