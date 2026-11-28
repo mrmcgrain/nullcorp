@@ -38,7 +38,7 @@ GH_CONFIG_DIR=/home/null/.config/gh gh variable set INTAKE_DEPLOY_ENABLED --repo
 GH_CONFIG_DIR=/home/null/.config/gh gh workflow run intake-vps.yml --repo mrmcgrain/nullcorp --ref main
 ```
 
-Watch that run through completion and verify the public receiver before publishing `intake-config.js` with the endpoint and allowing `https://vps.nullcorp.dev` in the two form pages' `connect-src`. Keep the public site on Pages. Do not connect the forms to an unverified receiver.
+That production run completed successfully. Frontend commit `2615888` then connected the verified endpoint and the two form CSPs; Pages run 46178962950 succeeded. Both public forms subsequently returned HTTP 201 and confirmation references in real browser tests. Future rollout changes must continue verifying the receiver before enabling frontend traffic. The public site remains on Pages.
 
 ## Service layout
 

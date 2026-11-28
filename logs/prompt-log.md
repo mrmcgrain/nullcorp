@@ -1664,3 +1664,97 @@ The setup output confirms the installation succeeded. I’ll enable and run the 
 ````text
 The receiver deployment succeeded. Its HTTPS readiness check, allowed website origin, running revision, and backup timers all passed. I’m publishing the form settings now, then I’ll submit one project brief and one quote through the live site.
 ````
+
+### User answer
+````text
+sudo python3 /srv/apps/nullcorp-project-hosts/20261128T185605Z/apply.py
+Preparing the new Projects routes...
+Applying public origin settings to First 72, Item Value and the standalone voice preview...
+Checking destination pages, APIs and private access gates...
+{
+  "status": "applied",
+  "routes": [
+    {
+      "name": "Black Pearl Massage",
+      "old_path": "/demos/black-pearl-massage",
+      "new_path": "/black-pearl-massage",
+      "status": 301
+    },
+    {
+      "name": "Item Value",
+      "old_path": "/item-value",
+      "new_path": "/item-value",
+      "status": 308
+    },
+    {
+      "name": "LeadDash",
+      "old_path": "/leads-dashboard",
+      "new_path": "/leads-dashboard",
+      "status": 308
+    },
+    {
+      "name": "Voice Agent preview",
+      "old_path": "/newapp",
+      "new_path": "/voice-agent",
+      "status": 308
+    },
+    {
+      "name": "Ava First 72",
+      "old_path": "/ava-first-72",
+      "new_path": "/ava-first-72",
+      "status": 308
+    }
+  ],
+  "backup": "/srv/apps/nullcorp-project-hosts/20261128T185605Z/applied-20261128T185846Z",
+  "checks": {
+    "origin_and_public_checks": 22,
+    "ava_basic_gate": "retained",
+    "voice_owner_gate": "retained",
+    "voice_wrong_origin_rejected": true
+  },
+  "redirect_variants": 15,
+  "main_ava": "unchanged and reachable",
+  "original_environment_files_unchanged": true,
+  "legacy_billing_callback": "kept at its registered URL",
+  "new_public_origin": "https://projects.nullcorp.dev",
+  "restarted_services": [
+    "ava-first-72.service",
+    "item-value-doc-app.service",
+    "voice-agent.service"
+  ],
+  "existing_deployment_profile_updated": false
+}
+````
+
+### Assistant commentary
+````text
+The migration reports success for all five destinations, with permanent redirects for their old links. First 72’s private gate is retained, and the main Ava route is reachable. I’ll verify the public pages and APIs, then publish Black Pearl’s portfolio entry and update the demo links.
+````
+
+### Assistant commentary, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+The form settings are now live on the website. I’m checking required-field validation and submitting both test requests through the browser. Each successful submission should return a receipt from the private VPS inbox.
+````
+
+### Assistant commentary, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+Both live submissions succeeded and returned separate receipt references. Each form showed its confirmation, moved focus to it, and logged no browser errors. I’m saving the results and deployment records. Email notifications still need SMTP configuration; requests are already being saved in the private VPS inbox.
+````
+
+### Assistant final, turn f2916c30-98f5-44dc-b990-af76f0c72179, finalized for delivery
+````text
+Both forms are now live and tested successfully.
+
+| Form | Live test receipt |
+|---|---|
+| [Project brief](https://nullcorp.dev/project-brief/) | `NC-C55BE133035A635C` |
+| [Quote request](https://nullcorp.dev/request-quote/) | `NC-6B4CB4297EAD13B5` |
+
+Each synthetic submission returned **HTTP 201**, displayed its confirmation, and produced no browser errors. Required-field validation also passed.
+
+The [receiver deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46178746281) and [website publication](https://github.com/mrmcgrain/nullcorp/actions/runs/46178962950) both succeeded. Requests go over HTTPS to the private VPS inbox, and daily backups are enabled.
+
+**Email notifications still need SMTP configuration.** Form submissions are already being saved successfully.
+````
+
+Turn f2916c30-98f5-44dc-b990-af76f0c72179 recording finalized at 2026-11-28T12:07:08-07:00; initial incomplete marker superseded. Receiver deployment, live form connection and both requested live browser tests are complete. Final response prepared for delivery.

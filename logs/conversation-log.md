@@ -788,3 +788,35 @@ Verification:
 
 ### Next Steps
 - Publish the frontend connection through Pages and test both live forms in the isolated Playwright browser session.
+
+
+## 2026-11-28 12:07 -0700
+
+### User Request
+Finish receiver deployment, connect the forms and test both on the live website.
+
+### Codex Response
+Completed the receiver production deployment, published the frontend connection and verified both actual browser submissions. Project brief receipt NC-C55BE133035A635C and quote receipt NC-6B4CB4297EAD13B5 were returned with HTTP 201 and displayed confirmations. SMTP remains separate and unconfigured.
+
+### Actions
+Commands:
+- Pushed frontend commit 2615888 and followed Pages run 46178962950 through successful deployment.
+- Verified live config byte equality, both live form CSPs/refreshed config references, receiver readiness, private path exclusions and systemd state/timers.
+- Used isolated Playwright CLI session nullcorp-forms-f291 to reload the live project brief, verify enabled submission and missing-name validation, fill synthetic details and submit. Navigated to the live quote form, filled a separate synthetic quote and submitted.
+- Read each confirmation/reference, focus state, POST status and console summary, then closed only the task-owned browser session.
+Files changed:
+- output/playwright/live-forms-f291-verification.json: actual deployment/browser test evidence. Screenshots were unnecessary; CLI snapshots remain in the untracked session artifacts.
+- Exact transcript, current state, connection/CI documentation, changelog, recaps and transcript coverage record completion.
+Decisions:
+- Keep synthetic test requests clearly marked. No customer details were used and no email was sent.
+- Leave unrelated demo/Hub source changes untouched. The final follow-up contains only documentation/records.
+Verification:
+- Backend Actions run 46178746281 succeeded at 306ad5235511b26d59bd5e2b2dbe6399aa1108c4; Pages run 46178962950 succeeded at 261588838734c17535ca8eebe916738ce15491a0.
+- Both browser POSTs to https://vps.nullcorp.dev/api/intake returned 201. Both forms hid after success, displayed a distinct reference and focused confirmation. Each page reported zero console errors and warnings.
+- Required empty name correctly focused on the project brief. The browser loaded the intended VPS endpoint and enabled the button.
+- Receiver active/running, NRestarts=0, runtime user nullcorp-intake; backup and notification timers active. Notification ConditionResult=no confirms mail settings are absent.
+- Public /api/requests, /requests.sqlite3 and website /server/intake.py returned 404. No direct production SQL readback was performed; actual browser stored-receipt responses and readiness were verified. Earlier isolated VPS tests covered direct SQLite and backup readback.
+
+### Next Steps
+- None for receiver activation, form connection or the requested live browser tests.
+- Configure SMTP notifications separately when the owner supplies private mail settings; accepted requests are already stored in the private inbox.

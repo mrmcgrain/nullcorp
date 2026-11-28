@@ -55,11 +55,32 @@ database for initial installation and future deployments.
    their receipt references. Do not use customer data for deployment checks.
 
 The administrator setup and production receiver deployment completed on November
-28, 2026. Receiver workflow run 46178746281 passed all 18 checks and tests,
-activated revision 306ad5235511b26d59bd5e2b2dbe6399aa1108c4, and verified
-public HTTPS readiness, CORS and the running service/timers. The prepared frontend
-connection is being published next; live browser acceptance remains pending.
+28, 2026. [Receiver run 46178746281](https://github.com/mrmcgrain/nullcorp/actions/runs/46178746281)
+passed all 18 tests and the production smoke check, activated revision
+`306ad5235511b26d59bd5e2b2dbe6399aa1108c4`, and verified public HTTPS readiness,
+CORS and the running service/timers.
 
-The prior isolated VPS test passed both request kinds, CORS allow/reject,
-idempotent retries, changed-content rejection, size limits, private route
-exclusion, SQLite readback and consistent private backups.
+[Pages run 46178962950](https://github.com/mrmcgrain/nullcorp/actions/runs/46178962950)
+published the frontend connection from commit
+`261588838734c17535ca8eebe916738ce15491a0`. The live config matches that commit;
+both form pages permit the VPS origin and load the refreshed config URL.
+
+Both forms passed actual browser submissions using clearly marked synthetic
+requests on November 28, 2026:
+
+| Form | Response | Receipt |
+| --- | --- | --- |
+| Project brief | HTTP 201 | `NC-C55BE133035A635C` |
+| Quote request | HTTP 201 | `NC-6B4CB4297EAD13B5` |
+
+Both displayed and focused their confirmation, with zero browser errors or
+warnings. Empty required fields correctly focused the missing name on the
+project-brief form. Public inbox, database and server-source paths returned 404.
+The receiver was active with zero restarts and both maintenance timers active.
+SMTP remains unconfigured, so no notification mail was sent.
+
+Browser receipt responses verify the receiver's storage-before-confirmation
+contract. This SSH session did not independently query the production database.
+The prior isolated VPS test independently verified both stored rows and a
+consistent private backup. Local test evidence is saved under
+`output/playwright/live-forms-f291-verification.json`; it is excluded from Pages.

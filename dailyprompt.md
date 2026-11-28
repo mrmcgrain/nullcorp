@@ -21,7 +21,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-28 in progress
 
-Last updated: 2026-11-28 11:29 -0700. In progress. Partial coverage based on available project records.
+Last updated: 2026-11-28 12:07 -0700. In progress. Partial coverage based on available project records.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -66,3 +66,11 @@ Last updated: 2026-11-28 11:29 -0700. In progress. Partial coverage based on ava
 - 2026-11-28 11:17 -0700. Finalized this publication attempt with website commit 59074d2 preserved locally and GitHub authentication still required. No push/deployment completed. The separate Phoenix migration handoff is documented; its new public address still returned 404. [Exact response](logs/prompt-log.md).
 
 - 2026-11-28 11:29 -0700. Pushed the reviewed website commits to GitHub main and verified successful Pages run 46175840338. All 15 live content pages, public assets and private-file exclusions passed HTTP/content checks. Resolved the CLI configuration-path mismatch without exposing credentials. Intake endpoint connection and the Phoenix VPS migration remain separate unfinished work. [Exact publication response](logs/prompt-log.md).
+
+- 2026-11-28 11:36 -0700. Completed the approved Phoenix hostname move and old-link 301 at projects.nullcorp.dev/phoenix-heat-treating/. Published the company Projects/homepage card and updated both existing demo-hub links. Resolved explicit ACME account selection and probe-readiness failures. Verified trusted HTTPS, all 11 file hashes, four redirects, browser hash reload, desktop/mobile layouts and the live portfolio button; both Pages deployments succeeded. Current synthetic deployed build preserved. Scoped recovery and evidence recorded in [the exact transcript](logs/prompt-log.md) and project deployment documents.
+
+- 2026-11-28 11:49 -0700. Prepared the live form endpoint/CSP/cache updates and verified both request types through isolated VPS Nginx/Gunicorn, private SQLite storage and backups. Adopted the shared intake CI/CD deployment and verified nine deployment tests. Live cutover awaits its one-time sudo installation; frontend changes remain unpushed. [Exact turn](logs/prompt-log.md), [connection notes](docs/live-form-connection.md).
+
+- 2026-11-28 11:50 -0700. Built and pushed separate intake VPS CI/CD, fixed-command deployment access, inbox backups/preservation and code rollback while keeping GitHub Pages. All 18 tests, production Gunicorn smoke, workflow lint, isolated Nginx and package checks pass; receiver Actions run 46177915476 and Pages run 46177915540 succeeded. Production is intentionally gated pending the staged administrator sudo command; published forms remain disconnected and SMTP is unconfigured. [Setup and next steps](docs/intake-cicd.md), [exact transcript](logs/prompt-log.md).
+
+- 2026-11-28 12:07 -0700. Completed production receiver activation and live form connection. Receiver run 46178746281 and Pages run 46178962950 succeeded. Both real browser submissions returned HTTP 201 with distinct receipt references, visible/focused confirmations and no console errors/warnings. Required-field validation passed; service and backup timers are active. SMTP remains unconfigured. [Exact turn](logs/prompt-log.md), [connection and acceptance details](docs/live-form-connection.md).
