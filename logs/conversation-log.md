@@ -1063,3 +1063,45 @@ Verification:
 
 ### Next Steps
 - None for form submission or Slack delivery acceptance. Both requested flows are live and verified.
+
+
+## 2026-11-28 12:55 -0700
+
+### User Request
+Commit and push the latest form and Slack notification changes.
+
+### Codex Response
+Reviewed and published the remaining #nullcorp-forms setup, documentation and verified acceptance records as f4f3e1713659700da633bde6604e7ed0af0a328e. Receiver and Pages workflows succeeded. Fresh public/SSH checks confirm the new running revision, inbox preservation, correct live form endpoint/CSP, successful Slack worker and active timer. Verification records are prepared for the final authorized records commit/push.
+
+### Actions
+Commands:
+- Reviewed git status/diff, recent commits, current project state and remote main. Local/remote main initially matched 11bd517.
+- Ran all 14 receiver and 11 deployment/setup tests plus the production Gunicorn smoke check; all passed.
+- Staged the explicit ten-file form/Slack scope. For the shared changelog, staged only the Slack entry using a scoped index blob, preserving the separate Projects entry in the worktree.
+- Reviewed staged scope, credential patterns and git diff --cached --check; all passed.
+- git commit created f4f3e17, Finalize form notifications in nullcorp-forms. Authenticated command-scoped Git credential helper pushed it to main without changing global authentication.
+- Followed receiver run 46183512887 and Pages run 46183512908 through completion. Receiver check and deploy jobs both succeeded.
+- Ran public_health.py for f4f3e17 and the restricted SSH status command; readiness/CORS, revision, process/current symlink, maintenance timers and inbox preservation passed.
+- Checked both public form routes and intake-config.js over HTTPS; all return 200, exact CSP origin and endpoint remain correct.
+- Read non-secret Slack setup report and worker/timer status; destination remains C0CMHJW1M51, worker Result=success/exit 0/condition passes and timer active.
+Files changed/committed:
+- server/deploy/enable_slack.py and server/README.md: #nullcorp-forms destination and setup behavior.
+- docs/intake-cicd.md and docs/intake-slack-notifications.md: completed production setup and precise live acceptance proof.
+- CHANGELOG.md: scoped Slack entry only.
+- Project transcript, current state, conversation history and daily/weekly recaps: exact prior/current work and publication/verification.
+Decisions:
+- The form frontend and Slack runtime were already committed; publish the remaining scoped setup and records.
+- Preserve unrelated docs/phoenix-projects-hosting.md, Projects changelog/index additions, private HUB repository, untracked assets/index.html and browser output outside the commit.
+- Record deployment verification in a final documentation commit with [skip ci], avoiding an additional unchanged-runtime deployment.
+Errors/Fixes:
+- None.
+Verification:
+- Main change commit f4f3e1713659700da633bde6604e7ed0af0a328e is pushed.
+- Receiver: https://github.com/mrmcgrain/nullcorp/actions/runs/46183512887 succeeded with both jobs.
+- Pages: https://github.com/mrmcgrain/nullcorp/actions/runs/46183512908 succeeded.
+- Live revision f4f3e17; restricted status ok=true, inbox_preserved=true; public form/CORS/config checks pass.
+- Worker still targets #nullcorp-forms and is healthy. Existing successful live browser-to-Slack acceptance remains documented; no duplicate synthetic lead or Slack message was created during this publication.
+- No credential values or runtime databases were staged. Raw local browser artifacts remain excluded.
+
+### Next Steps
+- None after final records commit/push and remote confirmation.

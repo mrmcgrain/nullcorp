@@ -20,7 +20,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-23 through 2026-11-29 in progress
 
-Last updated: 2026-11-28 12:34 -0700. In progress. Partial coverage based on available project records.
+Last updated: 2026-11-28 12:55 -0700. In progress. Partial coverage based on available project records.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -85,3 +85,5 @@ Last updated: 2026-11-28 12:34 -0700. In progress. Partial coverage based on ava
 - 2026-11-28 12:32 -0700. Published four standalone app cards on the Projects page: Item Value, LeadDash, Ava First 72 and Voice Agent Preview. The collection now has six cards with canonical app links, access labels and matching metadata. Pages run 46181539934 succeeded for 11bd517; all four destinations and desktop/mobile layouts at 1440/768/390/304px pass. Opened Item Value through its live card. Private access remains enabled. [Exact transcript](logs/prompt-log.md), [verification](output/playwright/projects-apps/live-verification.json).
 
 - 2026-11-28 12:34 -0700. Completed live form-to-Slack acceptance after administrator activation. Fresh browser project brief NC-3DF384B0CEA7DF3E and quote NC-E587F5C0B7132C18 each returned HTTP 201, focused confirmation and zero browser errors/warnings. Independently verified both fresh Hub Alerts messages in #nullcorp-forms within a minute. Worker exit 0/Result=success and minute timer active. Earlier two queued tests also delivered. Evidence: [verification details](docs/intake-slack-notifications.md), [exact turn](logs/prompt-log.md). No application change or extra deployment was required.
+
+- 2026-11-28 12:55 -0700. Published the remaining form/Slack setup and acceptance records in f4f3e17. All 25 tests and Gunicorn smoke pass; receiver run 46183512887 and Pages run 46183512908 succeeded. Fresh checks confirm the new live revision, preserved inbox, correct public forms/CORS/config and healthy #nullcorp-forms worker/timer. Kept unrelated hosting edits and raw browser output local. Final verification records are prepared for the authorized documentation push. [Publication history](logs/conversation-log.md), [delivery guide](docs/intake-slack-notifications.md).

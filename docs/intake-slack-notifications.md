@@ -55,3 +55,9 @@ Both public forms were filled and submitted in a real isolated browser with synt
 The project-brief message arrived about 45 seconds after receipt and the quote about 32 seconds after receipt. The last notification service invocation exited with status 0 and Result=success; the minute timer remains active. The service is a oneshot, so inactive between successful runs is expected.
 
 Evidence: output/playwright/nullcorp-forms-slack-f7cb/verification.json, with synthetic browser response/snapshot/console captures beside it. No private production database readback was needed for this acceptance check. The initial setup report separately confirmed its two pending historical test requests were delivered. No source code or deployment was changed during these live acceptance tests.
+
+## Publication verification, 2026-11-28
+
+The finalized #nullcorp-forms setup and acceptance records were committed and pushed as [f4f3e17](https://github.com/mrmcgrain/nullcorp/commit/f4f3e1713659700da633bde6604e7ed0af0a328e). All 25 tests and the production Gunicorn smoke check passed. [Receiver run 46183512887](https://github.com/mrmcgrain/nullcorp/actions/runs/46183512887) and [Pages run 46183512908](https://github.com/mrmcgrain/nullcorp/actions/runs/46183512908) both succeeded.
+
+Public readiness/CORS and restricted SSH status confirm the running f4f3e17 revision and inbox preservation. Both form pages and their public endpoint configuration remain correct. The worker still targets #nullcorp-forms with Result=success and exit status 0; its minute timer remains active. Runtime code is identical to the earlier successful browser-to-Slack acceptance, so no duplicate synthetic submission was made for this publication.

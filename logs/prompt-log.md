@@ -2058,3 +2058,29 @@ Status: incomplete, authorized form and Slack commit/push
 ```json
 "I’ll review the outstanding form and Slack changes, run the relevant checks, then commit and push that scope. I’ll leave unrelated hosting changes and local browser artifacts out of the commit."
 ```
+
+### Assistant commentary, turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3
+
+```json
+"All 25 tests and the production-server smoke test pass. The remaining changes cover the `#nullcorp-forms` setup and its verified delivery records; the form frontend and Slack delivery code are already committed. I’m staging the remaining scope now."
+```
+
+### Assistant commentary, turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3
+
+```json
+"Commit `f4f3e17` is pushed to `main`. It includes the `#nullcorp-forms` setup, operating notes, and successful form-to-Slack verification records. GitHub Pages and the receiver workflow have started; I’m checking their results and the live receiver before wrapping up."
+```
+
+### Assistant commentary, turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3
+
+```json
+"Both deployments passed. The VPS is running `f4f3e17`, the inbox-preservation check passed, and the forms still point to the correct endpoint. The Slack worker remains configured for `#nullcorp-forms` and reports success. I’m saving and pushing the final verification records."
+```
+
+### Assistant final, finalized for delivery, turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3
+
+```json
+"Committed and pushed the form and Slack notification changes to `main` in [mrmcgrain/nullcorp](https://github.com/mrmcgrain/nullcorp).\n\nMain change: [`f4f3e17`](https://github.com/mrmcgrain/nullcorp/commit/f4f3e1713659700da633bde6604e7ed0af0a328e) — `Finalize form notifications in nullcorp-forms`.\n\n- All 25 tests and the production-server smoke test passed.\n- The [receiver deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46183512887) and [GitHub Pages deployment](https://github.com/mrmcgrain/nullcorp/actions/runs/46183512908) succeeded.\n- Live health, CORS, form routes, inbox preservation, and the `#nullcorp-forms` notification worker checks passed.\n\nThe verification records are also pushed. Unrelated hosting changes remain local."
+```
+
+Turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3 response finalized for delivery at 2026-11-28T12:55:40-07:00; initial incomplete marker superseded. Source commit and production verification are complete. This exact response and verification records are prepared for the authorized final records commit/push; delivery follows successful remote confirmation.
