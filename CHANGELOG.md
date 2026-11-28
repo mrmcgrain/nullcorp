@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-28: Listed Item Value, LeadDash, Ava First 72 and Voice Agent Preview on the Projects page, with canonical Projects links, access labels, descriptions and matching discovery metadata.
+
 - 2026-11-28: Added Slack intake alerts for quote requests and project briefs, using the existing Hub Alerts bot and owner-selected #nullcorp-forms channel. Added the bot to that channel and updated the staged worker setup; todo alerts remain in #hub-alerts. Added full plain-text request formatting, persistent Slack receipts/retry state, rate-limit backoff, worker locking tests and a scoped administrator configuration helper. The administrator enabled the worker, and fresh browser project-brief/quote submissions were independently confirmed in #nullcorp-forms with matching receipts. The minute timer and worker delivery result pass; SMTP is optional.
 
 - 2026-11-28: Moved Black Pearl, Item Value, LeadDash, Ava First 72 and the standalone voice preview to projects.nullcorp.dev with permanent old-link redirects, matching public-origin settings and retained private access. Added Black Pearl to Projects and the homepage, plus a guarded migration helper and recovery mapping. Main Ava stays on receptionist; the registered billing callback remains compatible.
