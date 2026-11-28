@@ -1,9 +1,8 @@
 # Project state
 
-## Final verification records publication
+## Documentation and records publication
 
-2026-11-28T14:45:16-07:00: the authorized final publication includes deployment, private inbox and gateway acceptance notes plus current project records. Commits contain Markdown documentation only and use [skip ci]. The verified Hub application remains 3eabedf with successful run 46191650885; this publication does not change runtime code or configuration. Test output, browser artifacts, private databases/credentials, locks and the pre-existing untracked website assets/index.html remain outside the commits. Current runtime proof is recorded below; exact publication commits are available in Git history.
-
+2026-11-28T15:00:07-07:00: owner-authorized documentation publication is verified. Website commit 057aea17d0d9d5ad97d23bde0fe7f0a8bdf74e60 and Hub commit 3f1d5b416c14b51c99a1dd1b98f5b6b05bd25cf2 were pushed, with matching remote branch/file hashes. The closing response/verification records travel in documentation-only follow-up commits. All selected changes are Markdown and use [skip ci]. Concurrent Hub application code and active investigation statuses below are preserved separately. Private data, test output, local artifacts and lock files are excluded. Final exact commit IDs remain available in Git history; nonsecret verification metadata is in the website output/docs-publication-*.json files.
 
 ## Objective
 NullCorp is a technology solutions company built around the owner's principle: humanity should never adapt to technology; technology should adapt to humanity. The website presents AI automation, voice agents, software and websites, hosting, security, integrations, and custom solutions. It welcomes businesses, startups, nonprofits, and anyone with a problem to solve.

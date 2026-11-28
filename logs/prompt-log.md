@@ -2851,3 +2851,17 @@ Status: in progress
 ```json
 "New Hub application changes are arriving from another chat. I’ll publish the docs and records from isolated checkouts so those code edits stay with that work."
 ```
+
+### Assistant commentary
+
+```json
+"The documentation commits are pushed in both repositories. I’m finishing the publication records and verifying the GitHub files and Obsidian copies."
+```
+
+### Assistant final, prepared for delivery after final push and mirror checks
+
+```json
+"Committed and pushed the remaining documentation and project records for [NullCorp](https://github.com/mrmcgrain/nullcorp/commits/main) and [Hub](https://github.com/mrmcgrain/nullcorp-hub/commits/main).\n\nI verified the published files against GitHub and synchronized both Obsidian mirrors with matching hashes.\n\nThese commits contain Markdown only and use `[skip ci]`. Concurrent Hub application-code changes are outside this documentation publication.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:386-387|note=[reported GitHub publication separately from runtime and concurrent work]\n</citation_entries>\n<rollout_ids>\n01a22011-6bf2-7cd1-8894-2ef7fa865cbe\n</rollout_ids>\n</oai-mem-citation>"
+```
+
+Turn publish-docs-955d9f03c2cd4fbe8ede0114a5e470d8 finalized at 2026-11-28T15:00:07-07:00. Both initial scoped documentation commits are pushed and verified. This exact response is emitted only after the closing records are also pushed and both Obsidian mirrors verify.

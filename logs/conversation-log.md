@@ -1530,3 +1530,21 @@ Recovered current records and verified both remotes. Earlier inbox/gateway docum
 
 ### Next Steps
 - Verify both pushes and record the exact publication result before the final reply.
+
+## 2026-11-28 15:00
+
+### User Request
+Publish all remaining documentation and project records for NullCorp and Hub.
+
+### Codex Response
+Published this repository's selected Markdown changes in 057aea17d0d9d5ad97d23bde0fe7f0a8bdf74e60. The remote branch and every selected file's SHA-256 matched the reviewed commit. Both initial repository publications succeeded; closing exact-response records are included in the final documentation-only follow-up.
+
+### Actions
+- Ran output/publish_docs_records_955d9f03.py initial from the website project. Isolated checkouts fetched current main, copied and scanned Markdown only, checked authored-document whitespace, committed with [skip ci], pushed without force and compared remote file blobs.
+- This repository's initial published files: dailyprompt.md, logs/conversation-log.md, logs/project-state.md, logs/prompt-log.md, weeklyprompt.md.
+- Website commit 057aea17d0d9d5ad97d23bde0fe7f0a8bdf74e60 and Hub commit 3f1d5b416c14b51c99a1dd1b98f5b6b05bd25cf2 are verified. Publication metadata and per-file hashes are in /mnt/dev/23/nullcorp/output/docs-publication-initial.json, excluded from Git.
+- Current canonical source/index were preserved. Hub application changes from other active work were excluded; no new application tests/deployment or privilege change was requested by this publication. Exact transcript content is retained.
+- Final reply was persisted before emission. Final closing-record pushes and guarded, hash-verifying Obsidian copies are the remaining completion checks.
+
+### Next Steps
+- None beyond the final publication/mirror verification gates for this reply. Active application/investigation work remains with its owning chats.
