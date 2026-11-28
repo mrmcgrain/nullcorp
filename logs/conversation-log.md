@@ -1512,3 +1512,21 @@ Errors/Fixes:
 Preserved incoming Hub commit 9a4d132 and both current runtime proof and historical private-inbox acceptance. Seven Markdown conflicts were resolved without application changes. Final GitHub references are checked before the saved completion response is emitted.
 
 Resolved-index check: explicitly staged all resolved Markdown conflicts, including files matching HEAD, before reviewing stage-0 blobs. The initial review stopped on an unresolved-index entry; no commit or push occurred during that failed check.
+
+## 2026-11-28 14:57
+
+### User Request
+Explicitly commit and push remaining docs and project records for both NullCorp and Hub.
+
+### Codex Response
+Recovered current records and verified both remotes. Earlier inbox/gateway documentation had already been published by concurrent work; this request includes newer records and current publication notes. Publication is isolated from concurrent Hub application changes.
+
+### Actions
+- Used project-records/project-recaps and read current project state. Fetched both origin/main branches; website baseline 4a4b7e0, Hub baseline cfde748 then its newer documentation update 76775d9.
+- Initialized isolated codex/docs-records-955d9f03 review checkouts under each project's ignored output directory. No canonical source or Git index reset.
+- Selected changed Markdown files only, excluding application/configuration changes, tests, private runtime data, credentials, output and lock files. Reviewed the pending record entries and credential patterns.
+- Removed 0 identical duplicate current-state sections in this project's state; retained append-only history and active investigation notes. Corrected the website's stale statement that its owner-help update was still local.
+- Prepared scoped documentation commits using [skip ci], followed by remote verification and canonical Obsidian synchronization. No application tests are needed for these Markdown-only changes.
+
+### Next Steps
+- Verify both pushes and record the exact publication result before the final reply.

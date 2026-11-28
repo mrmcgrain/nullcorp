@@ -20,7 +20,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-23 through 2026-11-29 in progress
 
-Last updated: 2026-11-28T14:46:38-07:00. In progress. Partial recorded coverage; no hours inferred.
+Last updated: 2026-11-28T14:57:37-07:00. In progress; coverage is limited to available recorded project work.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -121,3 +121,5 @@ Last updated: 2026-11-28T14:46:38-07:00. In progress. Partial recorded coverage;
 - 2026-11-28T14:42:41-07:00. Audited both repositories against freshly fetched GitHub main. All tracked application code is published; remaining local changes are website inbox help, Hub gateway verification documentation, changelogs and project records. No commit/push or runtime mutation. [Exact status](logs/prompt-log.md).
 
 - 2026-11-28T14:46:38-07:00. Documented and reviewed the final deployment verification-record publication for both repositories, including completed inbox/gateway notes and website access help. Scoped files are Markdown only; test output and private runtime files are excluded. [Exact publication result](logs/prompt-log.md).
+
+- 2026-11-28T14:57:37-07:00. Reviewed and prepared the explicitly approved documentation/record publication for both repositories in isolated checkouts. Current application work stays with its owning chat. Removed an identical current-state duplicate, corrected stale publication wording and selected Markdown only. Remote verification follows each push. [Exact request](logs/prompt-log.md).

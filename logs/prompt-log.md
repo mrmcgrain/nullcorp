@@ -2821,3 +2821,33 @@ The earlier finalization entry was an un-emitted draft. The completion response 
 ```json
 "Committed and pushed the final verification records to `main` in both repositories:\n\n- [Hub](https://github.com/mrmcgrain/nullcorp-hub/commits/main/): deployment, inbox and gateway verification notes, plus project records.\n- [NullCorp website](https://github.com/mrmcgrain/nullcorp/commits/main/): deployment records and inbox-access documentation.\n\nBoth pushes were verified against GitHub. Test output, browser artifacts, lock files and private runtime data were excluded. The commits contain documentation only and use `[skip ci]`.\n\n<oai-mem-citation>\n<citation_entries>\nMEMORY.md:728-729|note=[Kept private Hub databases and backup artifacts outside Git]\n</citation_entries>\n<rollout_ids>\n01a220c9-2027-76b3-a03f-01538d75048c\n</rollout_ids>\n</oai-mem-citation>"
 ```
+
+
+## 2026-11-28T14:54:29-07:00 | turn publish-docs-955d9f03c2cd4fbe8ede0114a5e470d8
+
+Project root: /mnt/dev/23/nullcorp
+Status: in progress
+
+### User
+
+```json
+"yes commit and push the remaining docs and project records for both nullcorp and hub"
+```
+
+### Assistant commentary
+
+```json
+"I’ll review the remaining docs and records for secrets, then commit and push each repository separately and verify both against GitHub."
+```
+
+### Assistant commentary
+
+```json
+"Most of the earlier docs have now been pushed by the other ongoing work. I’m publishing the newer records and checking for stale publication notes. I also found a duplicated section in Hub’s current-state file and will remove it."
+```
+
+### Assistant commentary
+
+```json
+"New Hub application changes are arriving from another chat. I’ll publish the docs and records from isolated checkouts so those code edits stay with that work."
+```
