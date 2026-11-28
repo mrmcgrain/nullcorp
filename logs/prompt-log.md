@@ -1193,3 +1193,474 @@ The forms still need their live VPS endpoint connected, and the Phoenix demo’s
 ````
 
 Turn 42d19c58-164f-4eb5-b9bf-83c921dd1f35 recording finalized at 2026-11-28T11:29:15-07:00; initial incomplete marker superseded. Website push, Pages deployment and live verification are complete. Final response prepared for delivery.
+
+
+## Turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+
+Timestamp: 2026-11-28T11:34:59-07:00
+Project: /mnt/dev/23/nullcorp
+Session: a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+Chat ID: unavailable
+Status: incomplete, connecting live forms to private VPS intake
+
+### User
+````text
+go ahead and connect the forms to the vps so they work on the live site, explain how you are doing this
+````
+
+### Assistant commentary
+````text
+I’ll connect the live forms to the private receiver on your VPS. The website will send each request over HTTPS, and the receiver will validate it and save it in a private inbox before showing a confirmation. I’ll check the existing VPS setup, deploy what’s missing, then test both live forms with synthetic details. I’m using the project records and recap skills to save the setup and results.
+````
+
+## Canonical completion for turn e64844c6-c82d-4090-b33f-a865faba4937
+
+Timestamp: 2026-11-28T11:36:46-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2234f-0f5f-78e2-995b-818315e91ebb
+Session: e64844c6-c82d-4090-b33f-a865faba4937
+
+Earlier incremental entries are preserved. This completion block restores the visible message order, including commentary persisted late. Platform question replies are represented by their exact answer strings. One-time authentication codes are redacted. Final response is prepared for delivery.
+
+### 1. User
+````text
+yes lets do that, move phoenix to projects.nullcorp.dev/phoenix-heat-treating/ and redirect the old link. add it to the projects page too
+````
+
+### 2. Assistant commentary
+````text
+I’ll move the Phoenix demo to `projects.nullcorp.dev/phoenix-heat-treating/`, redirect the old URL, and add it to the NullCorp Projects page. I’m using the demo publishing skill and will verify both addresses and the portfolio link after deployment.
+````
+
+### 3. Assistant commentary
+````text
+`projects.nullcorp.dev` doesn’t have a DNS record yet. The VPS was also rebuilt since the original deployment, so I’m checking its current access and routing while I prepare the Projects entry.
+````
+
+### 4. Assistant commentary
+````text
+I found the live Phoenix build and its routing, so the move can preserve the version people are using now. The remaining access limits are DNS, the VPS’s password-protected Nginx configuration, and GitHub sign-in. I’m preparing the redirect, certificate setup and portfolio card so those steps are ready to apply.
+````
+
+### 5. Assistant commentary
+````text
+The Phoenix card is now in the local Projects page and homepage, labeled as an interactive demo with sample data. The migration script prepares the new host and HTTPS first, verifies the demo, then enables the old-link redirect. I’m checking that redirects preserve asset paths and query strings before staging it on the VPS.
+````
+
+### 6. Assistant setup question
+````text
+The changes are prepared and staged, but live activation needs your access. Please add a Cloudflare A record named `projects` pointing to `2.24.215.188`, with proxy status **DNS only** for certificate setup. Then run this on the VPS: `sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py`. The VPS requires your sudo password, so I cannot apply Nginx or HTTPS myself. For publishing the Projects page, sign into GitHub on this Linux machine with `gh auth login`. Reply when those steps are done so I can verify the live move and finish publication.
+````
+
+### 7. Assistant commentary
+````text
+The Projects page fits desktop and mobile, and the local redirect checks preserve both query strings and asset paths. The new hostname has started resolving, but it currently returns 404. I’m checking its routing before treating the move as live.
+````
+
+### 8. Assistant diagnostic question
+````text
+I can see the VPS migration was attempted, but its safeguards restored the original routing and the new URL still returns 404. What error did the command print? Please paste the last few error lines so I can fix the specific failure.
+````
+
+### 9. Assistant commentary
+````text
+The staged demo renders on desktop and mobile, including after reloading its Work orders view. I’ve also confirmed that the activation attempt left the original receptionist routing intact, so the old link still works. I need the command’s error output to identify why activation stopped.
+````
+
+### 10. User answer to setup question
+````text
+k
+````
+
+### 11. User answer to diagnostic question
+````text
+sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py
+[sudo] password for mmcgrain:
+Traceback (most recent call last):
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 180, in <module>
+    main()
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 146, in main
+    run(["certbot", "certonly", "--webroot", "-w", str(WEBROOT), "--cert-name", HOST,
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 74, in run
+    raise RuntimeError(f"{args[0]} failed: {(result.stderr or result.stdout)[-2500:]}")
+RuntimeError: certbot failed: Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Missing command line flag or config entry for this setting:
+Please choose an account
+Choices: ['ubuntu-24.localhost@2026-08-16T17:33:30Z (f0fb)', 'ubuntu-24.localhost@2026-11-28T15:58:09Z (2d86)']
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /var/log/letsencrypt/letsencrypt.log or re-run Certbot with -v for more details.
+````
+
+### 12. Assistant commentary
+````text
+Certbot stopped because the restored VPS has two Let’s Encrypt accounts and needs one selected explicitly. I’ll update the script to reuse the account from the VPS’s working certificate renewal configuration, then stage the corrected version. The old Phoenix link is still working.
+````
+
+### 13. Assistant setup question
+````text
+The corrected script now explicitly selects the VPS’s working certificate account. Please run this on the VPS: `sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py`. I also started GitHub sign-in on this Linux machine. In the browser page at https://github.com/login/device, enter the one-time code `[REDACTED]` and approve the sign-in so I can publish the Projects page. Reply when both are done, or paste any new script error.
+````
+
+### 14. User answer
+````text
+mmcgrain@srv1819908:~$ sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py
+Traceback (most recent call last):
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py", line 197, in <module>
+    main()
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py", line 160, in main
+    actual = get(f"http://{HOST}/.well-known/acme-challenge/{probe.name}").strip()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py", line 102, in get
+    return run(args + [url])
+           ^^^^^^^^^^^^^^^^^
+  File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply-fixed.py", line 75, in run
+    raise RuntimeError(f"{args[0]} failed: {(result.stderr or result.stdout)[-2500:]}")
+RuntimeError: curl failed: curl: (22) The requested URL returned error: 404
+````
+
+### 15. User
+````text
+&#x20;sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py\
+[sudo] password for mmcgrain:\
+Traceback (most recent call last):\
+&#x20; File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 180, in \<module>\
+&#x20;   main()\
+&#x20; File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 146, in main\
+&#x20;   run(["certbot", "certonly", "--webroot", "-w", str(WEBROOT), "--cert-name", HOST,\
+&#x20; File "/srv/apps/phoenix-projects-migration/20261128T181349Z/apply.py", line 74, in run\
+&#x20;   raise RuntimeError(f"{args[0]} failed: {(result.stderr or result.stdout)[-2500:]}")\
+RuntimeError: certbot failed: Saving debug log to /var/log/letsencrypt/letsencrypt.log\
+Missing command line flag or config entry for this setting:\
+Please choose an account\
+Choices: ['ubuntu-24.localhost@2026-08-16T17:33:30Z (f0fb)', 'ubuntu-24.localhost@2026-11-28T15:58:09Z (2d86)']\
+Ask for help or search for solutions at https\://community.letsencrypt.org. See the logfile /var/log/letsencrypt/letsencrypt.log or re-run Certbot with -v for more details.
+````
+
+### 16. Assistant commentary
+````text
+The first script missed the account selection. I’ve corrected that. Your newer run hit a separate 404 on the certificate verification URL; I’m checking that path before another retry.
+````
+
+### 17. Assistant commentary
+````text
+The updated helper now checks the VPS directly, waits for Nginx to finish reloading, and retries the public verification URL. I tested the retry with two 404 responses followed by a successful response. Public DNS still shows Cloudflare proxy addresses, so I also need the `projects` record set to DNS only during certificate setup.
+````
+
+### 18. Assistant setup question
+````text
+Please set the Cloudflare `projects` A record to `2.24.215.188` with proxy status **DNS only**, then run the latest checked helper on the VPS: `sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply-ready.py`. This version selects the correct certificate account, checks the local origin first, and retries the public route after Nginx reload. Reply with its result; if it fails, its last lines will identify whether the local or public route failed.
+````
+
+### 19. User answer
+````text
+mmcgrain@srv1819908:~$ sudo python3 /srv/apps/phoenix-projects-migration/20261128T181349Z/apply-ready.py
+Checking the local origin ACME route...
+Checking the public ACME route...
+Requesting HTTPS with the existing VPS certificate account...
+HTTPS is verified. Enabling the old-link redirect...
+{
+  "status": "applied",
+  "public_url": "https://projects.nullcorp.dev/phoenix-heat-treating/",
+  "old_url": "https://receptionist.nullcorp.dev/demos/phoenix-heat-treating/",
+  "backup": "/srv/apps/phoenix-projects-migration/20261128T181349Z/applied-20261128T182656Z",
+  "demo_source": "/srv/apps/websitesdemo-ci/current/sites/phoenix-heat-treating",
+  "nginx_config": "/etc/nginx/sites-available/nullcorp-projects",
+  "verified_public_https_and_assets": true
+}
+````
+
+### 20. Assistant commentary
+````text
+The migration reports success: the new HTTPS demo is serving and the old-link redirect is enabled. I’ll verify both from outside the VPS, then finish the Projects page publication. GitHub sign-in is the remaining access step for publishing the site.
+````
+
+### 21. Assistant setup question
+````text
+The new Phoenix URL and old-link redirect are now independently verified. To publish the Projects page, please complete the GitHub sign-in request at https://github.com/login/device using code `[REDACTED]`. The code is also on this Linux machine’s clipboard. The CLI is still waiting for approval; no more VPS commands are needed.
+````
+
+### 22. User answer
+````text
+k
+````
+
+### 23. Assistant commentary
+````text
+The outside checks passed for all 11 demo files and four forms of the old URL, including asset paths and query strings. The VPS also presents a valid certificate for `projects.nullcorp.dev`. I’m finishing the browser checks and project records while GitHub sign-in is pending.
+````
+
+### 24. Assistant commentary
+````text
+GitHub sign-in is complete. I’m publishing the prepared company site with the Phoenix Projects entry and updating the existing demo-hub link to the new address. The live demo also passed desktop and mobile browser checks, including following the old link with a saved view.
+````
+
+### 25. Assistant commentary
+````text
+The Projects page is live and its Open demo button reaches Phoenix at the new address. The old link also preserves the saved Work orders view. I’m finishing the demo-hub link update and recording the verified deployment and rollback details.
+````
+
+### 26. Assistant commentary
+````text
+The demo, redirect and Projects page are verified live, and the demo hub now links directly to the new address. I’m saving the final deployment records and their Obsidian copies.
+````
+
+### 27. Assistant final, finalized for delivery
+````text
+Phoenix is now live at [projects.nullcorp.dev/phoenix-heat-treating/](https://projects.nullcorp.dev/phoenix-heat-treating/).
+
+- The [old receptionist link](https://receptionist.nullcorp.dev/demos/phoenix-heat-treating/) permanently redirects to it, preserving query strings and bookmarked screens.
+- The [NullCorp Projects page](https://nullcorp.dev/projects/) now lists Phoenix with an **Open demo** button.
+- The existing [demo hub](https://mrmcgrain.github.io/WebsitesDemo/) also points directly to the new address.
+
+Verified HTTPS, all 11 demo files, desktop and mobile layouts, and the live Projects-to-demo link. Project records and their Obsidian copies are updated and hash-verified.
+````
+
+Turn e64844c6-c82d-4090-b33f-a865faba4937 recording finalized for delivery. Initial incomplete marker is superseded; the requested deployment and portfolio updates are verified complete.
+
+
+## Turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+Timestamp: 2026-11-28T11:37:33-07:00
+Project: /mnt/dev/23/nullcorp
+Session: intake-cicd-05f3b67fe81b4968904331280cd53d1c
+Status: incomplete, implementing intake receiver CI/CD
+
+### User
+
+```json
+"set up CI/CD to deploy the intake receiver to the VPS too, while keeping the website on GitHub Pages or on hostinger... thoughts?"
+```
+
+### Assistant commentary
+
+```json
+"I’d keep the static website on GitHub Pages and run the intake receiver on the VPS. That fits the current setup and lets us deploy each independently. I’ll inspect the receiver, existing VPS services, and deployment access, then set up the receiver’s CI/CD alongside the Pages workflow."
+```
+
+## Turn fb8eb165-4cc9-45bd-9ba9-9978703e4044
+
+Timestamp: 2026-11-28T11:39:45-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2234f-0f5f-78e2-995b-818315e91ebb
+Session: fb8eb165-4cc9-45bd-9ba9-9978703e4044
+Status: incomplete, moving remaining demos
+
+### User
+````text
+lets move the other demos off receptionist too, starting with black pearl, and put them under projects.nullcorp.dev with redirects for the old links
+````
+
+### Assistant commentary
+````text
+I’ll check which other demo routes are still under receptionist, then move Black Pearl first and add redirects to their new addresses under `projects.nullcorp.dev`. I’m using the demo publishing skill and will verify each destination before enabling its old-link redirect.
+````
+
+### Assistant scope question
+````text
+Black Pearl is the only remaining route explicitly under `/demos/`. I also found Item Value, LeadDash, Ava First 72 and the newer voice-agent app under receptionist. Should those standalone apps move to `projects.nullcorp.dev` too, or should this move cover website demos only? I’ll continue with Black Pearl while you decide.
+````
+
+### User answer
+````text
+Include the standalone apps too
+````
+
+### Assistant commentary
+````text
+I’ll include those apps too. I’m checking their sign-in, API and streaming routes before moving them so the new addresses retain the same access controls and application behavior. Black Pearl can use the existing Projects certificate.
+````
+
+### User
+````text
+receptionist should only be the main ava, not 72
+````
+
+### Assistant commentary
+````text
+Understood. `receptionist.nullcorp.dev` will keep the main Ava/Frontdesk app. Ava First 72 is a separate project and will move to `projects.nullcorp.dev/ava-first-72/` with its existing private access retained.
+````
+
+### Assistant commentary, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+````text
+I’ll use `https://vps.nullcorp.dev/api/intake`, keeping the main site on GitHub Pages. Nginx will pass that URL to the private form service, and I’ll allow browser requests from `https://nullcorp.dev`.
+
+The VPS login works, but installing the service needs administrator access that currently requires a password. I’m preparing and checking the deployment first so that, if needed, activation will be one command you can run on the VPS.
+````
+
+### Assistant commentary, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+````text
+The receiver tests pass. I’ve prepared an installer that checks the target VPS and current configuration, installs the service, and restores the previous Nginx settings if activation fails. It also sets up daily private backups. I’m now testing that package with the VPS’s Python and Nginx.
+````
+
+### Assistant commentary, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+````text
+Another active chat is setting up automatic deployments for this same receiver. I’m aligning this connection with that setup so both use the same service and inbox. The isolated VPS test passed through Nginx and Gunicorn: both request types were saved, retries kept the same reference, and backups preserved the records.
+````
+
+### Assistant commentary, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+````text
+The form connection and proxy checks are ready. I’m keeping the live submit buttons disabled until the shared receiver installation passes its HTTPS and storage checks. That installation still needs a VPS administrator command; I’m checking the shared setup so I can give you the correct activation step.
+````
+
+### Assistant administrator setup request, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40
+````text
+The shared receiver installer is ready. Please run this once on the VPS as `mmcgrain`, then reply with its result:
+
+```bash
+sudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub
+```
+
+This is the same setup command from your CI/CD chat. It needs your interactive sudo login because my SSH account cannot install system services. Once it succeeds, I’ll verify the receiver, publish the form connection and test both live forms.
+````
+
+Turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40 remains open awaiting the one-time administrator setup. Frontend changes are local and unpushed.
+
+### Assistant commentary, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"The receiver already has production service templates, and GitHub access is available. I’m adding a separate workflow that tests the receiver before deployment, keeps submissions outside code releases, and checks health after activation. I also checked Hostinger’s current guidance: this Python receiver needs VPS hosting there, so moving the static site would not simplify its deployment."
+```
+
+### Assistant commentary, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"The VPS login works, but it requires your sudo password for the one-time installation. I’ll prepare and test a single setup command for you to run there. After that, GitHub Actions will use a dedicated deployment key restricted to this receiver.\n\nI’ll use `https://vps.nullcorp.dev/api/intake`, which already has HTTPS, and keep the website on GitHub Pages."
+```
+
+### Assistant commentary, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"The workflow and VPS installer are written. Deployments will back up the inbox, switch to the new code, verify the running revision, and restore the previous code if health checks fail. I’m testing those paths now, along with a real Gunicorn start and synthetic form submissions.\n\nThe one-time VPS installation is still pending. I’ll keep the public forms disabled until the receiver passes its live checks."
+```
+
+### Assistant setup question, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"The tested installer is staged on the VPS. Please run this there as `mmcgrain`, then reply with the result:\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub\n```\n\nYour VPS requires interactive sudo authentication, so my current SSH session cannot perform this one-time installation. After it completes, I can enable the deployment workflow and verify the live receiver."
+```
+
+### Assistant commentary, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"All 18 tests pass, along with the Gunicorn smoke test, workflow lint, and Nginx configuration check. The dedicated deployment key and verified VPS host key are stored in GitHub Actions secrets.\n\nI’ve sent the one-time sudo command. While that’s pending, I’m publishing the tested workflow with production deployment disabled, so it can’t run against an unprepared server."
+```
+
+### Assistant commentary, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c
+
+```json
+"The workflow is pushed, and its checks passed on GitHub. The Pages deployment also succeeded, and the company website still loads.\n\nThe receiver endpoint currently returns 404 because the one-time VPS installation hasn’t run yet. Production deployment remains disabled until that step is complete."
+```
+
+### Assistant final, turn intake-cicd-05f3b67fe81b4968904331280cd53d1c, finalized for delivery
+
+```json
+"I’ve committed and pushed the receiver CI/CD setup. **The website stays on GitHub Pages; live receiver deployment needs one VPS setup command.**\n\nThe [new workflow passed its checks](https://github.com/mrmcgrain/nullcorp/actions/runs/46177915476), including 18 tests and a real Gunicorn smoke test. Once activated, changes to the receiver on `main` will:\n\n- Run those checks before deploying.\n- Deploy through a dedicated, restricted SSH key.\n- Back up the inbox and preserve submissions across releases.\n- Verify HTTPS, CORS, and the running revision, with code rollback on failure.\n\nThe [website’s Pages deployment also succeeded](https://github.com/mrmcgrain/nullcorp/actions/runs/46177915540).\n\nI’d keep this split. Moving the static site to Hostinger would not simplify the receiver; [Hostinger currently supports Python applications on VPS hosting](https://www.hostinger.com/support/which-programming-languages-and-frameworks-are-supported-at-hostinger/).\n\n**Please run this on the VPS as `mmcgrain`:**\n\n```bash\nsudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub\n```\n\nYour VPS requires interactive sudo authentication, which my SSH session cannot provide. The tested installer is already uploaded and hash-verified. Production deployment remains disabled, and the published forms remain disconnected until the receiver is verified.\n\nAfter the command succeeds, I can enable the workflow and verify the live receiver at `https://vps.nullcorp.dev/api/intake`. Email notifications still need separate SMTP configuration."
+```
+
+Turn intake-cicd-05f3b67fe81b4968904331280cd53d1c recording finalized for delivery at 2026-11-28T11:50:47-07:00; initial incomplete transcript marker superseded. Implementation is pushed and verified in CI; live VPS setup, workflow activation and form connection remain pending the administrator command. No administrator reply was received in this turn.
+
+### Assistant final, turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40, finalized for delivery
+````text
+The connection is prepared and tested. **Live activation needs one administrator command on the VPS** because my SSH account cannot install system services without your interactive `sudo` login.
+
+Here’s how it will work:
+
+1. The website sends each project brief or quote over HTTPS to `vps.nullcorp.dev/api/intake`.
+2. The VPS validates the request and saves it in a private SQLite inbox outside the public website.
+3. The form shows a receipt reference only after storage succeeds. Retries reuse that reference.
+4. Daily backups protect the inbox. Email notifications can run separately once SMTP is configured.
+
+Eight receiver tests, nine deployment tests, and an isolated VPS test of both forms, retries and backups passed.
+
+Run this once on the VPS as `mmcgrain`:
+
+```bash
+sudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub
+```
+
+This is the same setup command from your CI/CD chat. After it succeeds, I’ll deploy the receiver, publish the form connection and test both live forms. The live submit buttons remain disabled until then.
+````
+
+Turn a031cf81-2225-4fb7-a96b-f6d5c0df7b40 response recording finalized at 2026-11-28T11:51:14-07:00; initial incomplete marker superseded for this response. The deployment task remains incomplete pending administrator bootstrap. Live browser acceptance has not been run.
+
+
+## Turn f2916c30-98f5-44dc-b990-af76f0c72179
+
+Timestamp: 2026-11-28T11:56:11-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a22355-8454-7e20-bc2c-10596743c5d4
+Session: f2916c30-98f5-44dc-b990-af76f0c72179
+Status: incomplete, completing receiver deployment and live form acceptance
+
+### User
+````text
+done, go ahead and finish deploying the receiver and connect the forms, then test both on the live site
+````
+
+### Assistant commentary
+````text
+I’ll verify the VPS setup, finish deploying the receiver, then publish the form connection and test both live forms with synthetic details. I’m using the project records, recap, and Playwright skills to save the results and check the browser flow.
+````
+
+### Assistant commentary
+````text
+Both voice apps check the exact public origin, so the move needs matching service settings as well as Nginx routes. I’m preparing one checked migration for Black Pearl, Item Value, LeadDash, Ava First 72 and the standalone voice-agent preview. It will preserve First 72’s private gate and the main Ava route.
+````
+
+### Assistant commentary
+````text
+I’m also updating the deployment checks to use the new addresses. The standalone voice preview has a billing callback registered at its old URL, so I’ll keep that narrow callback route working while its browser links redirect to `/voice-agent/`.
+````
+
+### Assistant commentary
+````text
+The migration is staged. It passed 26 routing checks covering redirects, API methods, First 72’s private gate, the billing callback and the main Ava route. Applying it needs one sudo command on the VPS; it will briefly restart the three apps that need new origin settings.
+````
+
+### Assistant setup question
+````text
+Please run this checked migration on the VPS: `sudo python3 /srv/apps/nullcorp-project-hosts/20261128T185605Z/apply.py`. The VPS still requires your sudo password for Nginx and service settings. It moves Black Pearl, Item Value, LeadDash, Ava First 72 and the standalone voice preview, then enables their old-link redirects after verification. The main Ava/Frontdesk route stays intact. Paste the result, or any error it reports.
+````
+
+### Assistant commentary, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+The receiver service and deployment tools are still absent on the VPS, so the setup hasn’t completed successfully. I’m checking where it stopped before enabling the deployment or changing the live forms.
+````
+
+### Assistant setup-output request, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+Please paste the final output from the VPS setup command you ran, including any error. The bundle checks pass, but no service or deployment tools were installed, so I need that output to identify where it stopped. Please omit any password.
+````
+
+### User answer, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+mcgrain@srv1819908:~$ sudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub
+[sudo] password for mmcgrain:
+256 SHA256:EgImO9JlFM5G4ofxRmqxR76A2ykkmOf26vlhmZjU6Ag nullcorp-intake-github-actions (ED25519)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Looking in links: /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/wheels
+Processing ./nullcorp-intake-setup/20261128T184637Z-05f3b67f/wheels/gunicorn-27.0.1-py3-none-any.whl (from -r /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/requirements.lock (line 2))
+Installing collected packages: gunicorn
+Successfully installed gunicorn-27.0.1
+/srv/apps/nullcorp-intake/setup-backups/1795892301562186678/sudoers.checked: parsed OK
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+/etc/sudoers: parsed OK
+/etc/sudoers.d/90-cloud-init-users: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/nullcorp-intake-deploy: parsed OK
+Created symlink /etc/systemd/system/multi-user.target.wants/nullcorp-intake.service → /etc/systemd/system/nullcorp-intake.service.
+Created symlink /etc/systemd/system/timers.target.wants/nullcorp-intake-notify.timer → /etc/systemd/system/nullcorp-intake-notify.timer.
+Created symlink /etc/systemd/system/timers.target.wants/nullcorp-intake-backup.timer → /etc/systemd/system/nullcorp-intake-backup.timer.
+{"ok": true, "deployment_user": "nullcorp-intake-deploy", "endpoint": "https://vps.nullcorp.dev/api/intake", "setup_backup": "/srv/apps/nullcorp-intake/setup-backups/1795892301562186678", "next": "Enable and dispatch the intake GitHub workflow"}
+````
+
+### Assistant commentary, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+The setup output confirms the installation succeeded. I’ll enable and run the receiver deployment now, then publish the form connection and test both live submissions.
+````
+
+### Assistant commentary, turn f2916c30-98f5-44dc-b990-af76f0c72179
+````text
+The receiver deployment succeeded. Its HTTPS readiness check, allowed website origin, running revision, and backup timers all passed. I’m publishing the form settings now, then I’ll submit one project brief and one quote through the live site.
+````

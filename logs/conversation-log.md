@@ -616,3 +616,175 @@ Verification:
 ### Next Steps
 - Connect and verify the form receiver endpoint and notification delivery through the separately prepared VPS setup.
 - Complete the separately staged Phoenix host migration and verify its new address and old-link redirect.
+
+## 2026-11-28 11:36 -0700
+
+### User Request
+Move Phoenix Heat Treating to projects.nullcorp.dev/phoenix-heat-treating/, permanently redirect the old receptionist link and add Phoenix to the NullCorp Projects page. User supplied actual administrator error output during two retries, then completed the reviewed activation and GitHub sign-in.
+
+### Codex Response
+Completed and independently verified the new HTTPS host, old 301 redirects, live company Projects/homepage entry and direct demo-hub links. Preserved the currently deployed 11-file synthetic build. The local newer v0.3 application was not published by this hostname move.
+
+### Actions
+Commands:
+- Inspected current source, deployment mapping, shared company commits, Nginx/Certbot configuration, DNS and existing SSH/GitHub authentication. Old vps/root key was rejected; current codex key worked.
+- Prepared deployment/migrate_projects_host.py in the Phoenix project, staged and hash-verified its reviewed helper versions. Administrator ran apply-ready.py successfully after the two reported preparation failures. No authentication-policy change was made.
+- Ran a standalone local Nginx configuration, route/asset/query/private-path checks and a real HTTP 404/404/200 readiness test. Copied the current public artifact for hash comparison.
+- Verified normal trusted public and direct-origin TLS, all 11 file hashes, four old-link redirect forms, browser hash preservation/reload, responsive rendering and the public Projects-to-demo button. Receptionist and Black Pearl returned 200.
+- Completed user-approved gh auth login as mrmcgrain without recording its device code or token. Reviewed the prepared company commit/artifact. Verified local/remote main e132b5c8fbb8e57599381c29c7bcf79cdcc82b23; the push was already up to date because the shared company publication had completed. Pages run 46175840338 at 82fdd6ddf30b7f14a69fa1438d6cee158b9e514c succeeded.
+- Updated only index.html in the Website Demos hub, commit 67abe85d7388c262d134f55af46f71bc2d103178; Pages run 46176408679 succeeded. Public hub has the new link once and old link zero times. Updated the VPS hub with a guarded one-link replacement and retained its prior HTML.
+Files changed:
+- NullCorp index.html, projects/index.html, company.css and llms.txt: Phoenix cards, synthetic-data disclosure, responsive layout, metadata/structured data/CSP and canonical demo link, included in the shared company publication.
+- NullCorp docs/phoenix-projects-hosting.md: verified hosting, certificate/renewal configuration, source/build identity, publication and scoped rollback.
+- Phoenix deployment/migrate_projects_host.py, deployment/hosting.json, docs/deployment.md and README.md: guarded deployment helper and current canonical mapping/documentation.
+- Changelogs, exact transcript, conversation history, current state, daily/weekly recaps and transcript indexes in both projects.
+- Public/staged/browser evidence is under NullCorp output/phoenix-projects-publication and Phoenix output/projects-host-migration; application/private records were not included in public artifacts.
+Decisions:
+- Dedicated projects hostname with one project path, using the existing static upstream. Enable the legacy redirect only after new-host HTTPS verification.
+- Keep the current synthetic deployed build for this move. Module/role previews and production limitations remain as previously documented.
+- Preserve shared/other-chat source commits and unrelated cards. Company artifact has 29 tracked public files and 15 canonical pages; untracked assets/index.html, server, Hub, Git and records are excluded.
+Errors/Fixes:
+- Certbot initially stopped on two restored ACME accounts. Explicitly select the account from the working VPS renewal configuration.
+- Second administrator attempt reported HTTP 404 on a single immediate public ACME probe. Added an origin check, unique no-store probe and bounded readiness retries; the final administrator run and independent public checks pass. Exact cause of that transient 404 was not established.
+- Initial local Nginx fixture needed user-owned temporary paths; corrected without changing system Nginx. Initial browser assertion used the wrong Overview heading; corrected to the observed Production overview. heading and verified the supported orders hash route.
+Verification:
+- Public demo 1440/390px and public Projects 1440/768/390px have no overflow/runtime errors; live link and old-link orders reload pass.
+- Direct-origin certificate verifies projects.nullcorp.dev and expires February 26, 2027 at 17:28:33 UTC. Certbot timer is active and an existing executable global deploy hook includes Nginx reload. Actual renewal and client business acceptance were not run.
+- Nginx backup: /srv/apps/phoenix-projects-migration/20261128T181349Z/applied-20261128T182656Z/ai-receptionist.before.conf. Hub backup is beside the staged helpers at hub-index.before-url-update.html.
+
+### Next Steps
+- None for the requested move, redirect and portfolio entry. Future prototype publication and real client acceptance remain separate project work.
+
+
+## 2026-11-28 11:49 -0700
+
+### User Request
+Connect the public project-brief and quote forms to the VPS and explain the setup.
+
+### Codex Response
+Prepared the frontend endpoint, exact-origin CSP permission and fresh config asset references. The shared receiver CI/CD setup is the deployment path. Live activation still requires the administrator to run the staged bootstrap; forms remain unpublished and disabled until public receiver checks pass.
+
+### Actions
+Commands:
+- Inspected the current receiver, systemd templates, public VPS TLS site and SSH privileges. codex SSH works but sudo -n requires a password; no receiver service is installed.
+- Verified the pinned Gunicorn wheel against the official PyPI metadata and downloaded Cloudflare proxy ranges from its official HTTPS endpoints.
+- Staged an initial isolated receiver review at /srv/apps/nullcorp-intake-deploy/20261128T183935Z-60aad1 and ran its production runtime tests on loopback ports 19787/19788.
+- Detected simultaneous shared CI/CD work, preserved it and adopted server/deploy/bootstrap.py instead of activating a second deployment mechanism. The initial standalone installer was superseded without production activation.
+- Verified the updated proxy syntax on the VPS and ran nine deployment tests plus the eight receiver tests.
+Files changed:
+- intake-config.js: prepared https://vps.nullcorp.dev/api/intake.
+- project-brief/index.html and request-quote/index.html: allow only the intended VPS origin in connect-src and refresh the config URL. book-consultation/index.html: refresh the same shared config URL.
+- server/ops/nullcorp-intake.conf: trusted Cloudflare proxy directives and scoped limits/cache handling. server/ops/nullcorp-intake.service: readiness status before startup. These shared server changes were included by the CI/CD chat in commit 5b3f833.
+- docs/live-form-connection.md: architecture, private owner inbox, SMTP separation and deployment order. Project records describe the live activation prerequisite.
+Decisions:
+- Keep the static website on GitHub Pages. Use the existing vps.nullcorp.dev certificate and proxy only intake/health to Gunicorn on loopback.
+- Confirm receipt only after SQLite storage. Preserve form content on failure, reuse request IDs for retries, and expose no public read endpoint.
+- Reuse the CI/CD installer and its static runtime account/release layout. Do not run the superseded standalone output installer.
+Errors/Fixes:
+- Read-only inspection hit protected unrelated Nginx/private directories; narrowed reads to the public VPS site and service metadata. No protected data or credential values were read.
+- The shared bootstrap copies one proxy snippet. Inlined the verified Cloudflare directives to remove an extra include-file dependency before its package was staged.
+Verification:
+- Eight receiver tests passed locally and on VPS Python 3.12.3. Nine deployment tests passed.
+- Isolated VPS Nginx/Gunicorn test passed both form kinds, two-row SQLite readback, original-reference retries, changed retry rejection, CORS allow/reject, 32 KiB proxy limit, private route exclusion and consistent 0600 backups. No live service or email was changed by that test.
+- Frontend syntax, CSP script hashes and exact VPS origin checks pass. Current proxy passes actual VPS Nginx syntax validation.
+- Shared CI/CD commit 5b3f833 is pushed; its check job passed and deployment remains gated off. Live VPS intake health remains unavailable pending bootstrap.
+
+### Next Steps
+- Administrator runs the staged shared bootstrap in /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f.
+- Deploy and verify the live receiver, then commit/push the frontend connection and run both real browser submissions with synthetic data.
+- Configure SMTP separately if owner email notifications are required; accepted requests remain in the private inbox regardless.
+
+
+## 2026-11-28 11:50 -0700
+
+### User Request
+Set up CI/CD to deploy the intake receiver to the VPS, and advise whether to retain GitHub Pages or use Hostinger for the website.
+
+### Codex Response
+Recommended retaining GitHub Pages for the static site and using the existing HTTPS VPS hostname for the Python receiver. Implemented and pushed a separate tested receiver workflow, restricted deployment entry point, manifest package, data-preserving activation, backups, code rollback, revision/storage readiness, synthetic Gunicorn smoke and reviewed administrator bootstrap. Production remains intentionally disabled until the one-time sudo setup completes. The existing website remains published with its intake endpoint blank.
+
+### Actions
+Commands:
+- Inspected source, service templates, current Git state, authenticated GitHub administration and live VPS configuration. Read the other active website chat when shared receiver edits appeared; preserved its prepared frontend/CSP changes and combined its verified Cloudflare trusted-proxy ranges.
+- Verified dedicated SSH access as mmcgrain. sudo -n true requires a password; the historical codex_vps key was rejected, and the current dedicated key set succeeded. Root SSH is disabled by current server settings.
+- Generated a dedicated intake deployment identity outside the repository; installed INTAKE_VPS_DEPLOY_KEY and INTAKE_VPS_KNOWN_HOSTS in GitHub Actions without printing private values. Created the main-only intake-production environment. Set INTAKE_DEPLOY_ENABLED=false pending bootstrap.
+- Ran 9 receiver tests and 9 deployment tests, production Gunicorn smoke, actionlint, isolated nginx -t, committed-source package/extract and current Cloudflare API range comparison.
+- Uploaded and hash-verified 11 setup files at /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/. VPS Python 3.12 venv preflight passed. Administrator command was presented through the asynchronous question tool and remains pending.
+- Committed/pushed 5b3f833ccfb8e443bf14c181bc6fcfd8ddb45721 and 306ad5235511b26d59bd5e2b2dbe6399aa1108c4 to main with the authenticated gh credential helper.
+Files changed:
+- .github/workflows/intake-vps.yml: checks and separately gated receiver deployment.
+- server/deploy/: committed-runtime packaging, restricted root-owned release entry point, reviewed bootstrap, public readiness, smoke and deployment tests.
+- server/intake.py, server/test_intake.py: readiness opens storage and reports revision; regression test and proper backup-test connection closure.
+- server/ops/: dedicated static runtime account, revision environment and private proxy access logging; preserved the concurrent website turn's trusted Cloudflare ranges.
+- server/README.md, docs/intake-cicd.md, CHANGELOG.md: architecture, operations, precise staged command/hash and pending production status.
+- Project transcript/state/history and daily/weekly recaps: progress and remaining administrator step. Unrelated frontend, Phoenix, Hub and preview changes were left outside the commits.
+Decisions:
+- Keep the static website on GitHub Pages. Use https://vps.nullcorp.dev/api/intake without new DNS/certificate work.
+- Store runtime submissions outside releases. Rollback code only; never restore an older database over accepted submissions. Retain submissions/backups until the owner selects a deletion policy.
+- Root-owned deployment tooling accepts fixed deploy/status/rollback commands and exact runtime file paths. Dependency changes require administrator approval/installation. SMTP remains absent and no email was sent.
+Errors/Fixes:
+- actionlint caught a colon in the unquoted pip command; changed it to a YAML block.
+- Shared proxy edits temporarily duplicated limit_req directives; preserved the existing shared setting and removed the duplicate. The local Nginx fixture initially used a root-only default temp path; configured isolated temp paths and verification passed.
+- Default Python HTTP user-agent probes returned 403. Explicit operational-agent requests returned the company site at 200 and pending receiver at 404; updated the public-health script accordingly.
+- Direct Cloudflare text-list fetch returned 403; verified all proxy ranges against its official public API instead.
+Verification:
+- Both GitHub receiver runs succeeded. Latest: https://github.com/mrmcgrain/nullcorp/actions/runs/46177915476. All check steps passed; production deployment is skipped by the intentional false gate.
+- Latest Pages deployment succeeded: https://github.com/mrmcgrain/nullcorp/actions/runs/46177915540. Public company site and intake-config.js return 200 with a suitable agent; published intakeEndpoint remains blank.
+- VPS origin and public /api/intake/health return 404, and the root-owned deployment entry point is absent. These confirm live installation has not happened.
+- Bootstrap SHA-256: d5d24b33544564b4a9e1ec9ca74662406d115e0c9ad5b2ce627eccf7cba144a5. All 11 uploaded files match local SHA-256 values.
+- New staged source and records were reviewed for credentials. No private key, token, password, SMTP value or submission payload was recorded.
+
+### Next Steps
+- Administrator runs the exact staged sudo bootstrap command documented in docs/intake-cicd.md.
+- After successful setup, verify the restricted SSH identity, set INTAKE_DEPLOY_ENABLED=true, dispatch the workflow and follow it through live HTTPS/CORS/revision/process/backup-timer checks.
+- Publish the separately prepared form endpoint/CSP connection only after the receiver is verified; test a controlled submission and its durable receipt.
+- Configure optional owner email delivery separately when SMTP settings are supplied.
+
+
+## 2026-11-28 11:51 -0700
+
+### User Request
+Connect the live forms and explain the implementation.
+
+### Codex Response
+Finalized a clear explanation of the prepared HTTPS/private-storage flow and supplied the exact shared administrator command. Live activation is not complete. The final SSH check still reported LoadState=not-found.
+
+### Actions
+Commands:
+- Rechecked systemd service metadata immediately before finalizing the response.
+- Standard project records and recaps were mirrored successfully with SHA-256 verification during preparation.
+Files changed:
+- Finalized the exact transcript and documented the remaining administrator prerequisite.
+- Marked the obsolete isolated review installer superseded on the VPS, preserving its test evidence; it must not be activated.
+Decisions:
+- Preserve the shared receiver CI/CD architecture and leave frontend publication pending a healthy live receiver.
+Errors/Fixes:
+- No administrator access is available in the current SSH session. This is the actual system privilege requirement, not a request for renewed deployment authorization.
+
+### Next Steps
+- Administrator runs the reviewed shared bootstrap, then finish receiver deployment, frontend publication and real browser acceptance for both forms.
+
+
+## 2026-11-28 12:01 -0700
+
+### User Request
+User confirmed administrator setup and asked to finish receiver deployment, connect the forms and test both live. User supplied the successful setup output after the initial verification.
+
+### Codex Response
+Confirmed the installed service/deployment accounts, enabled INTAKE_DEPLOY_ENABLED and completed the first production receiver deployment. Publishing the prepared browser endpoint/CSP connection next.
+
+### Actions
+Commands:
+- Checked the VPS through codex and the existing administrator SSH identity. Initial checks found the service absent. Staged machine identity, file hashes, public key format, proxy insertion, required commands and port availability all passed read-only inspection.
+- After the user supplied actual setup success output, fresh systemd/account checks confirmed the installation. No bootstrap code change or additional administrator command was needed.
+- Set INTAKE_DEPLOY_ENABLED=true, dispatched intake-vps.yml on main and followed run 46178746281 through successful check and deploy jobs.
+- Ran server/deploy/public_health.py independently for revision 306ad5235511b26d59bd5e2b2dbe6399aa1108c4.
+Files changed:
+- Current state, exact transcript, connection/CI documentation and changelog reflect actual receiver activation. Prepared frontend source is unchanged from the previously reviewed connection patch.
+Verification:
+- Nine receiver and nine deployment tests plus production Gunicorn smoke passed in Actions.
+- Public HTTPS readiness, exact active revision, website CORS preflight and running process/maintenance timers passed.
+- Frontend endpoint, CSP origin, config asset references, JSON-LD hashes and JavaScript syntax pass locally.
+
+### Next Steps
+- Publish the frontend connection through Pages and test both live forms in the isolated Playwright browser session.

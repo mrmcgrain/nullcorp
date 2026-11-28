@@ -7,7 +7,7 @@ The public site stays on GitHub Pages. The private Python receiver runs on the e
 - `.github/workflows/pages.yml` continues publishing the public allowlist to GitHub Pages. It excludes server code, records, databases and Hub.
 - `.github/workflows/intake-vps.yml` runs receiver tests, deployment tests and a real Gunicorn smoke test on relevant pull requests and main pushes. The smoke test uses a disposable synthetic inbox and sends no email.
 - Successful checks on `main` can deploy the receiver through the `intake-production` environment. That environment admits only the `main` branch. Manual dispatch is also supported. Pull requests never receive deployment access.
-- `INTAKE_DEPLOY_ENABLED` must be `true` to enable production deployment. It stays `false` until the one-time administrator setup is complete.
+- `INTAKE_DEPLOY_ENABLED` must be `true` to enable production deployment. It was enabled after the administrator completed setup on November 28, 2026.
 
 The runner packages only the committed `server/intake.py`, `server/gunicorn.conf.py` and `server/requirements.lock`, with a revision and SHA-256 manifest. The fixed server-side entry point rejects paths outside that list, links, duplicates, mismatched hashes and dependency changes that an administrator has not installed. A release key cannot change service units, Nginx settings, secret files or arbitrary server paths.
 
@@ -19,7 +19,7 @@ Deployment stops the receiver and its maintenance jobs, backs up the private SQL
 
 The SSH account available to Codex is `mmcgrain`; sudo requires interactive authentication. The tested setup bundle must be run by the administrator once. It includes the reviewed bootstrap, service units, deployment entry point, public deployment key and hash-pinned Gunicorn wheel. It verifies the inspected machine identity and every bundle file before changing the server. The setup record lists its exact staged path and SHA-256.
 
-Staged on 2026-11-28 at `/home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/`. The upload's 11 files passed SHA-256 comparison. Bootstrap SHA-256: `d5d24b33544564b4a9e1ec9ca74662406d115e0c9ad5b2ce627eccf7cba144a5`. Activation is pending the administrator's command:
+Staged on 2026-11-28 at `/home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/`. The upload's 11 files passed SHA-256 comparison. Bootstrap SHA-256: `d5d24b33544564b4a9e1ec9ca74662406d115e0c9ad5b2ce627eccf7cba144a5`. The administrator completed this setup successfully on November 28, 2026:
 
 ```bash
 sudo python3 /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/server/deploy/bootstrap.py --public-key /home/mmcgrain/nullcorp-intake-setup/20261128T184637Z-05f3b67f/deploy_key.pub
@@ -31,7 +31,7 @@ The CI key is restricted to the fixed receiver deploy/status/rollback command. I
 
 GitHub Actions secrets are `INTAKE_VPS_DEPLOY_KEY` and `INTAKE_VPS_KNOWN_HOSTS`. The host key is taken through an already authenticated SSH session and matched against local known_hosts. Private key material stays outside the repository. No password or mail credential is needed in CI.
 
-After the administrator runs the staged setup, verify access and activate CI:
+Production was enabled and receiver run [46178746281](https://github.com/mrmcgrain/nullcorp/actions/runs/46178746281) successfully deployed revision `306ad5235511b26d59bd5e2b2dbe6399aa1108c4`, including public HTTPS/CORS and running-process/timer verification. The commands for enabling and manually dispatching the workflow are:
 
 ```bash
 GH_CONFIG_DIR=/home/null/.config/gh gh variable set INTAKE_DEPLOY_ENABLED --repo mrmcgrain/nullcorp --body true

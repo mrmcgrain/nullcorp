@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-28: Configured the project-brief and quote forms for the verified private VPS intake endpoint, scoped their browser connection policy to the VPS origin and refreshed shared config asset URLs. Enabled receiver production deployment after administrator setup and successful HTTPS/revision/CORS checks.
+
 - 2026-11-28: Added a separate tested intake-receiver VPS workflow while keeping the website on GitHub Pages. Added restricted source releases, inbox-preserving activation and code rollback, revision/storage readiness, dedicated service accounts and a verified one-time administrator setup bundle. Production activation remains gated until that setup completes. Added nine deployment tests and a production Gunicorn smoke check; receiver tests now total nine.
 
 - 2026-11-28: Published the latest company website, service and Projects pages, public booking configuration and intake frontend through GitHub Pages. Verified all 15 public content pages and public assets; private receiver activation and Phoenix VPS migration remain separate.
