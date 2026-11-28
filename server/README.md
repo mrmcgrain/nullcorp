@@ -2,7 +2,7 @@
 
 The public site stays static. `intake.py` accepts project briefs and quote requests through `POST /api/intake` and stores them in a private SQLite inbox before confirming receipt. It has no public endpoint for reading requests. The GitHub Pages artifact excludes this directory, its tests, and all runtime data.
 
-Live delivery is pending the owner's destination choice. `intake-config.js` keeps `intakeEndpoint` empty until a receiving endpoint is deployed. The consultation embed is configured with the public Google appointment-schedule URL. Neither setting contains credentials.
+The chosen architecture keeps the website on GitHub Pages and runs this receiver at `https://vps.nullcorp.dev/api/intake`. The separate GitHub Actions pipeline and one-time VPS setup are documented in [intake CI/CD](../docs/intake-cicd.md). Public forms must be connected only after that receiver passes its live checks. The consultation embed uses the public Google appointment-schedule URL. Neither browser setting contains credentials.
 
 ## Local review
 
@@ -31,6 +31,8 @@ Keep environment settings in a private service configuration outside `_site` and
 
 The database file is created with mode `0600` and a newly created data directory with mode `0700`. Keep backups private and outside the public artifact. No client IP or user-agent is stored with the lead. Requests are limited to 32 KiB, validated on the server, and restricted by origin. Ten attempts per hour are allowed per connection address, tracked in process memory. Use one process for that limit or enforce a shared limit at the proxy before scaling out. CORS is a browser restriction and is not a spam-authentication mechanism.
 
+Production uses one Gunicorn process with four threads, a dedicated `nullcorp-intake` account, and `/var/lib/nullcorp-intake/requests.sqlite3`. Readiness opens the inbox and reports the active Git revision without exposing submission data. The proxy trusts client-IP headers only from Cloudflare's documented proxy ranges. Refresh those ranges when Cloudflare changes them.
+
 The reverse proxy should enforce a 32 KiB body limit, a request-body timeout, request-rate limits, and HTTPS. Configure trusted proxy addresses before relying on visitor IP rate limits. Run the service as its own unprivileged user and configure database backups and a retention policy before launch.
 
 The visitor's request ID makes retries idempotent. An identical retry returns the original reference; changed content with the same ID is rejected. A delivery error leaves the visitor's entered details intact. A successful response means the inbox has stored the request. It does not claim an email has arrived.
@@ -50,6 +52,14 @@ python /mnt/dev/23/nullcorp/server/intake.py notify-pending
 `notify-pending` sends up to 50 pending requests through the configured SMTP server. Schedule it with an owner-controlled service timer after the delivery choice is confirmed. It sends notifications only to the configured owner address. Visitor addresses are used only for `Reply-To`. The command marks a request notified after SMTP accepts the message. A crash between SMTP acceptance and marking can cause a duplicate notification on retry; the request reference stays the same. No email is sent by the local preview or tests.
 
 Review the inbox locally over SSH or another authenticated owner connection. Do not add an unauthenticated web route that exposes submissions. A web inbox can be added to the existing private Hub as a separate integration if requested.
+
+On the VPS, an administrator can inspect references without copying the inbox into the source tree:
+
+```bash
+sudo -u nullcorp-intake env NULLCORP_INTAKE_DB=/var/lib/nullcorp-intake/requests.sqlite3 /srv/apps/nullcorp-intake/venv/bin/python /srv/apps/nullcorp-intake/current/server/intake.py list
+```
+
+The daily backup timer creates integrity-checked private SQLite snapshots. Deployment also backs up existing data before switching code. Submissions and backups are retained until the owner chooses a deletion policy. Rollback changes application code and never overwrites accepted submissions with an older database. SMTP remains optional and disabled until an administrator creates `/etc/nullcorp-intake/mail.env` with the documented notification settings. No SMTP values belong in GitHub Actions or Git.
 
 ## Checks
 

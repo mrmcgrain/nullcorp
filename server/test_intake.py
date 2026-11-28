@@ -1,6 +1,7 @@
 """Exercise durable receipt, retry behavior, and public/private boundaries."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from copy import deepcopy
 import io
 import json
@@ -115,11 +116,22 @@ class IntakeTests(unittest.TestCase):
     def test_backup_preserves_received_request_and_private_permissions(self):
         reference = self.call()["json"]["reference"]
         backup = backup_inbox(self.app)
-        with sqlite3.connect(backup) as db:
+        with closing(sqlite3.connect(backup)) as db:
             self.assertEqual(db.execute("PRAGMA quick_check").fetchone()[0], "ok")
             self.assertEqual(db.execute("SELECT reference FROM requests").fetchone()[0], reference)
         self.assertEqual(backup.stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.count(), 1)
+
+    def test_readiness_checks_storage_and_reports_revision_without_private_data(self):
+        with patch.dict(os.environ, {"NULLCORP_RELEASE_SHA": "a" * 40}):
+            response = self.call(method="GET", path="/api/health")
+        self.assertEqual(response["status"], 200)
+        self.assertEqual(response["json"], {"ok": True, "revision": "a" * 40})
+        self.assertNotIn("test@example.com", response["body"].decode())
+        with patch.object(self.app, "_connect", side_effect=OSError("synthetic storage failure")):
+            with patch("sys.stderr", new=io.StringIO()):
+                response = self.call(method="GET", path="/api/health")
+        self.assertEqual(response["status"], 503)
 
     def test_notifications_use_owner_destination_and_preserve_failed_items(self):
         self.call()

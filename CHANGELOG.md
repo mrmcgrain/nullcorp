@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-28: Added a separate tested intake-receiver VPS workflow while keeping the website on GitHub Pages. Added restricted source releases, inbox-preserving activation and code rollback, revision/storage readiness, dedicated service accounts and a verified one-time administrator setup bundle. Production activation remains gated until that setup completes. Added nine deployment tests and a production Gunicorn smoke check; receiver tests now total nine.
+
 - 2026-11-28: Published the latest company website, service and Projects pages, public booking configuration and intake frontend through GitHub Pages. Verified all 15 public content pages and public assets; private receiver activation and Phoenix VPS migration remain separate.
 
 - 2026-11-28: Added Phoenix Heat Treating to the local Projects page and homepage with an interactive-demo card, synthetic-data disclosure, workflow areas and the approved projects.nullcorp.dev destination. Updated listing metadata, structured data/CSP and responsive card styling. Prepared and verified the scoped VPS migration handoff; live activation and Pages publication await access.

@@ -4,10 +4,11 @@ After=network.target
 
 [Service]
 Type=simple
-DynamicUser=yes
 User=nullcorp-intake
 WorkingDirectory=/srv/apps/nullcorp-intake/current
 EnvironmentFile=/etc/nullcorp-intake/receiver.env
+EnvironmentFile=/srv/apps/nullcorp-intake/current/release.env
+ExecStartPre=/srv/apps/nullcorp-intake/venv/bin/python server/intake.py status
 ExecStart=/srv/apps/nullcorp-intake/venv/bin/gunicorn --config server/gunicorn.conf.py server.intake:application
 Restart=on-failure
 RestartSec=5

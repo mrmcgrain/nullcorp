@@ -6,7 +6,6 @@ ConditionPathExists=/etc/nullcorp-intake/mail.env
 
 [Service]
 Type=oneshot
-DynamicUser=yes
 User=nullcorp-intake
 WorkingDirectory=/srv/apps/nullcorp-intake/current
 EnvironmentFile=/etc/nullcorp-intake/receiver.env

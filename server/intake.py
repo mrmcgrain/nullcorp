@@ -241,7 +241,13 @@ class IntakeApp:
                     status, result = self._receive(environ)
                     body = json.dumps(result).encode()
             elif path == "/api/health" and method == "GET":
-                status, body = 200, b'{"ok":true}'
+                # Readiness must fail when the inbox cannot be opened.
+                with self._connect() as db:
+                    db.execute("SELECT COUNT(*) FROM requests").fetchone()
+                status, body = 200, json.dumps({
+                    "ok": True,
+                    "revision": os.environ.get("NULLCORP_RELEASE_SHA", "local"),
+                }).encode()
             elif self.preview and method in ("GET", "HEAD") and not path.startswith("/api/"):
                 content_type, body = self._static(path)
                 status = 200

@@ -5,7 +5,6 @@ After=nullcorp-intake.service
 
 [Service]
 Type=oneshot
-DynamicUser=yes
 User=nullcorp-intake
 WorkingDirectory=/srv/apps/nullcorp-intake/current
 EnvironmentFile=/etc/nullcorp-intake/receiver.env
