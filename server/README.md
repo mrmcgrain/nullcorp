@@ -25,7 +25,8 @@ Keep environment settings in a private service configuration outside `_site` and
 | `NULLCORP_INTAKE_DB` | Absolute path to the private inbox database, outside the public web root. Default is the service user's `~/.local/share/nullcorp-intake/requests.sqlite3`. |
 | `NULLCORP_ALLOWED_ORIGINS` | Comma-separated exact frontend origins. Default is `https://nullcorp.dev`. |
 | `NULLCORP_TRUST_LOCAL_PROXY` | Set to `1` only behind a loopback reverse proxy that overwrites `X-Real-IP` with the connection address. |
-| `NULLCORP_NOTIFY_BACKEND` | `slack` for the owner's selected alert destination; `smtp` remains available as an optional backend. Set only in the private notification worker. |
+| `NULLCORP_NOTIFY_BACKEND` | `formsubmit` for the owner's selected email delivery after private storage. `slack` and `smtp` remain available. Set only in the private notification worker. |
+| `NULLCORP_FORMSUBMIT_TO` | One fixed owner email for FormSubmit delivery. The approved destination is `hello@nullcorp.dev`. It never comes from a visitor field. |
 | `NULLCORP_SLACK_CHANNEL` | Fixed owner-approved Slack channel ID, never a visitor-supplied destination. |
 | `NULLCORP_SLACK_BOT_TOKEN` | Optional dedicated posting token. The reviewed VPS setup instead loads the existing `HUB_SLACK_BOT_TOKEN` into only the notification worker, without copying its value. |
 | `NULLCORP_SMTP_HOST`, `NULLCORP_SMTP_PORT` | SMTP-over-TLS server for owner notifications. Default port is 465. |
@@ -52,7 +53,13 @@ python /mnt/dev/23/nullcorp/server/intake.py show NC-REFERENCE
 python /mnt/dev/23/nullcorp/server/intake.py notify-pending
 ```
 
-The owner selected Slack `#nullcorp-forms`, using the existing Hub Alerts bot. [Slack setup and verification](../docs/intake-slack-notifications.md) describes the scoped worker configuration. No SMTP credentials are required for this choice.
+The owner selected FormSubmit notifications to `hello@nullcorp.dev` after private VPS storage. [FormSubmit setup and verification](../docs/intake-formsubmit-notifications.md) records recipient activation, the real VPS-to-mailbox test, and the guarded worker switch. Production continues using its existing Slack configuration until the new source is published and that switch is run. The earlier [Slack setup and verification](../docs/intake-slack-notifications.md) remains available as a rollback record.
+
+With FormSubmit selected, `notify-pending` sends only committed inbox rows to `https://formsubmit.co/ajax/<configured-owner-email>`. It includes the form kind, stored reference, contact details and full request, with the visitor email as Reply-To. Recipient and provider options come from server settings. No SMTP account, mail password, visitor autoresponse or public frontend FormSubmit endpoint is introduced.
+
+FormSubmit acknowledges receipt without a provider message ID. The worker records an `accepted:NC-...` acknowledgement only for an explicit success response. An activation-required response stays queued with a one-hour delay; transport failures and throttling also retain the original submission and a durable retry schedule. The real setup test was independently matched to its Gmail message. Provider acceptance alone does not prove arrival in the mailbox. Initial activation can release a previously held copy, and retrying it can send a duplicate email. Network interruptions can also cause duplicate notifications. The private inbox still contains one idempotent request.
+
+The public forms continue posting to the VPS. A FormSubmit outage affects notification timing while the saved request remains available privately. Already-notified Slack requests are not replayed when switching delivery backends. The FormSubmit worker loads only receiver and notification settings, without the former Slack credential file.
 
 `notify-pending` sends up to 50 queued requests to the selected backend. Slack messages include the form kind, receipt reference, contact details and all submitted request fields as plain text. Only the configured owner channel is used. Requests are marked notified only after Slack returns a receipt for that exact channel; receipts and retry state live in `notification_deliveries`. Failures retain the request, preserve order, honor Slack's Retry-After and back off between attempts. One worker holds the notification lock. Stable message IDs reduce duplicate retries, though a crash between remote acceptance and saving its receipt can still produce a duplicate.
 

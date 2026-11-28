@@ -13,8 +13,10 @@ from unittest.mock import patch, MagicMock
 import threading
 from uuid import uuid4
 
-from intake import IntakeApp, PROJECT_ROOT, notify_pending, backup_inbox, NotificationError, slack_message, post_slack
+from intake import (IntakeApp, PROJECT_ROOT, notify_pending, backup_inbox, NotificationError,
+                    slack_message, post_slack, formsubmit_message, post_formsubmit)
 import sqlite3
+from urllib.error import HTTPError
 
 
 class IntakeTests(unittest.TestCase):
@@ -258,6 +260,116 @@ class IntakeTests(unittest.TestCase):
                 notify_pending(self.app)
         with self.app._connect() as db:
             self.assertIsNone(db.execute("SELECT notified_at FROM requests").fetchone()[0])
+
+    def test_formsubmit_sends_both_stored_request_types_to_configured_owner(self):
+        for kind in ("quote", "project_brief"):
+            self.payload.update(kind=kind, requestId=str(uuid4()))
+            self.payload["fields"].update(organization="Synthetic organization", outcome="Keep this complete outcome.",
+                                          services=["Voice agents"], budget="Not sure yet")
+            self.assertEqual(self.call()["status"], 201)
+        settings = {"NULLCORP_NOTIFY_BACKEND": "formsubmit", "NULLCORP_FORMSUBMIT_TO": "hello@nullcorp.dev"}
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"success":"true","message":"Thanks! The form was submitted successfully."}'
+        def transport(*args, **kwargs):
+            # At the moment an external notification is sent, both requests
+            # must already be committed in the private inbox.
+            self.assertEqual(self.count(), 2)
+            return response
+        with patch.dict(os.environ, settings), patch("intake.urlopen", side_effect=transport) as send, patch("intake.time.sleep"):
+            self.assertEqual(notify_pending(self.app), 2)
+            self.assertEqual(notify_pending(self.app), 0)
+        self.assertEqual(send.call_count, 2)
+        for call in send.call_args_list:
+            request = call.args[0]
+            self.assertEqual(request.full_url, "https://formsubmit.co/ajax/hello@nullcorp.dev")
+            payload = json.loads(request.data)
+            self.assertEqual(payload["_replyto"], "test@example.com")
+            self.assertIn(payload["Reference"], payload["message"])
+            self.assertIn("Keep this complete outcome.", payload["message"])
+            self.assertIn("Voice agents", payload["message"])
+            self.assertFalse({"_cc", "_autoresponse", "_webhook"} & payload.keys())
+        with self.app._connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM requests WHERE notified_at IS NOT NULL").fetchone()[0], 2)
+            rows = db.execute("SELECT * FROM notification_deliveries").fetchall()
+            self.assertTrue(all(row["backend"] == "formsubmit" and row["receipt"].startswith("accepted:NC-") for row in rows))
+
+    def test_formsubmit_activation_stays_queued_and_does_not_repeat_each_minute(self):
+        self.call()
+        settings = {"NULLCORP_NOTIFY_BACKEND": "formsubmit", "NULLCORP_FORMSUBMIT_TO": "hello@nullcorp.dev"}
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"success":"true","message":"Please activate your form using the activation email."}'
+        with patch.dict(os.environ, settings), patch("intake.urlopen", return_value=response) as send:
+            with self.assertRaises(NotificationError) as error:
+                notify_pending(self.app)
+            self.assertEqual(error.exception.code, "formsubmit_activation_required")
+            self.assertEqual(notify_pending(self.app), 0)
+            self.assertEqual(send.call_count, 1)
+        with self.app._connect() as db:
+            self.assertIsNone(db.execute("SELECT notified_at FROM requests").fetchone()[0])
+            delivery = db.execute("SELECT * FROM notification_deliveries").fetchone()
+            self.assertGreater(delivery["next_attempt_at"], __import__('time').time() + 3500)
+            self.assertEqual(delivery["last_error"], "formsubmit_activation_required")
+            self.assertIsNone(delivery["receipt"])
+
+    def test_formsubmit_rate_limit_keeps_data_and_retries_after_backoff(self):
+        self.call()
+        settings = {"NULLCORP_NOTIFY_BACKEND": "formsubmit", "NULLCORP_FORMSUBMIT_TO": "hello@nullcorp.dev"}
+        error = HTTPError("https://formsubmit.co/ajax/hello@nullcorp.dev", 429, "Too many requests", {"Retry-After": "180"}, None)
+        with patch.dict(os.environ, settings), patch("intake.urlopen", side_effect=error) as send:
+            with self.assertRaises(NotificationError):
+                notify_pending(self.app)
+            self.assertEqual(notify_pending(self.app), 0)
+            self.assertEqual(send.call_count, 1)
+        with self.app._connect() as db:
+            row = db.execute("SELECT * FROM requests").fetchone()
+            self.assertIsNone(row["notified_at"])
+            self.assertEqual(json.loads(row["payload"])["description"], self.payload["fields"]["description"])
+            delivery = db.execute("SELECT * FROM notification_deliveries").fetchone()
+            self.assertEqual(delivery["last_error"], "formsubmit_http_429")
+            self.assertGreater(delivery["next_attempt_at"], __import__('time').time() + 170)
+            db.execute("UPDATE notification_deliveries SET next_attempt_at=0")
+        with patch.dict(os.environ, settings), patch("intake.post_formsubmit", return_value="accepted:NC-SYNTHETIC"):
+            self.assertEqual(notify_pending(self.app), 1)
+
+    def test_formsubmit_rejects_ambiguous_or_failed_provider_responses(self):
+        self.call()
+        with self.app._connect() as db:
+            row = db.execute("SELECT * FROM requests").fetchone()
+        for result in (["unexpected"], {}, {"success": False, "message": "private response"},
+                       {"success": 1}, {"success": "false"}, {"success": "yes"}):
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = json.dumps(result).encode()
+            with patch("intake.urlopen", return_value=response), self.assertRaises(NotificationError) as error:
+                post_formsubmit("hello@nullcorp.dev", row)
+            self.assertNotIn("private response", str(error.exception))
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"<html>Unexpected provider error</html>"
+        with patch("intake.urlopen", return_value=response), self.assertRaises(NotificationError):
+            post_formsubmit("hello@nullcorp.dev", row)
+
+    def test_formsubmit_switch_preserves_prior_receipts_and_does_not_replay_sent_items(self):
+        self.call()
+        with patch.dict(os.environ, {"NULLCORP_NOTIFY_BACKEND": "slack", "NULLCORP_SLACK_CHANNEL": "C0CKZP8UG9X", "NULLCORP_SLACK_BOT_TOKEN": "synthetic"}), patch("intake.post_slack", return_value="1234567890.123456"):
+            self.assertEqual(notify_pending(self.app), 1)
+        self.payload["requestId"] = str(uuid4())
+        new_reference = self.call()["json"]["reference"]
+        with patch.dict(os.environ, {"NULLCORP_NOTIFY_BACKEND": "formsubmit", "NULLCORP_FORMSUBMIT_TO": "hello@nullcorp.dev"}), patch("intake.post_formsubmit", return_value="accepted:" + new_reference) as send:
+            self.assertEqual(notify_pending(self.app), 1)
+            self.assertEqual(send.call_count, 1)
+            self.assertEqual(send.call_args.args[1]["reference"], new_reference)
+        with self.app._connect() as db:
+            self.assertEqual(db.execute("SELECT receipt FROM notification_deliveries WHERE backend='slack'").fetchone()[0], "1234567890.123456")
+
+    def test_formsubmit_destination_must_be_one_server_configured_email(self):
+        self.call()
+        for recipient in ("", "one@example.com,two@example.com", "owner@example.com\r\nBcc: other@example.com", "https://untrusted.example"):
+            with patch.dict(os.environ, {"NULLCORP_NOTIFY_BACKEND": "formsubmit", "NULLCORP_FORMSUBMIT_TO": recipient}), patch("intake.urlopen") as send:
+                with self.assertRaises(ValueError):
+                    notify_pending(self.app)
+                send.assert_not_called()
+        invalid = deepcopy(self.payload)
+        invalid["fields"]["_cc"] = "other@example.com"
+        self.assertEqual(self.call(invalid)["status"], 400)
 
 
 if __name__ == "__main__":

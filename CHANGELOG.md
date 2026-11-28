@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-11-28: Added FormSubmit notifications after private VPS intake storage, with a fixed owner recipient, activation-aware retries, durable acknowledgement records and preservation of previously delivered requests. Activated hello@nullcorp.dev and verified a matching synthetic email from a separate private VPS validation inbox. Added a tested, guarded worker-switch helper and deployment guide; the production switch awaits the scoped source deployment and administrator activation.
 - 2026-11-28: Listed Item Value, LeadDash, Ava First 72 and Voice Agent Preview on the Projects page, with canonical Projects links, access labels, descriptions and matching discovery metadata.
 
 - 2026-11-28: Added Slack intake alerts for quote requests and project briefs, using the existing Hub Alerts bot and owner-selected #nullcorp-forms channel. Added the bot to that channel and updated the staged worker setup; todo alerts remain in #hub-alerts. Added full plain-text request formatting, persistent Slack receipts/retry state, rate-limit backoff, worker locking tests and a scoped administrator configuration helper. The administrator enabled the worker, and fresh browser project-brief/quote submissions were independently confirmed in #nullcorp-forms with matching receipts. The minute timer and worker delivery result pass; SMTP is optional.

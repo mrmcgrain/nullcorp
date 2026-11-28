@@ -21,7 +21,7 @@ Last updated: 2026-11-21T20:06:59-07:00. In progress. Coverage is limited to ava
 
 ## 2026-11-28 in progress
 
-Last updated: 2026-11-28 12:55 -0700. In progress. Partial coverage based on available project records.
+Last updated: 2026-11-28T13:28:51-07:00. In progress; coverage is limited to available recorded project work.
 
 - Verified the public Frontdesk site at nullcorp.dev is served by GitHub Pages through Cloudflare. The www hostname redirects to the apex. Confirmed the repository CNAME and Pages workflow. No hosting or DNS changes were made.
 
@@ -88,3 +88,11 @@ Last updated: 2026-11-28 12:55 -0700. In progress. Partial coverage based on ava
 - 2026-11-28 12:34 -0700. Completed live form-to-Slack acceptance after administrator activation. Fresh browser project brief NC-3DF384B0CEA7DF3E and quote NC-E587F5C0B7132C18 each returned HTTP 201, focused confirmation and zero browser errors/warnings. Independently verified both fresh Hub Alerts messages in #nullcorp-forms within a minute. Worker exit 0/Result=success and minute timer active. Earlier two queued tests also delivered. Evidence: [verification details](docs/intake-slack-notifications.md), [exact turn](logs/prompt-log.md). No application change or extra deployment was required.
 
 - 2026-11-28 12:55 -0700. Published the remaining form/Slack setup and acceptance records in f4f3e17. All 25 tests and Gunicorn smoke pass; receiver run 46183512887 and Pages run 46183512908 succeeded. Fresh checks confirm the new live revision, preserved inbox, correct public forms/CORS/config and healthy #nullcorp-forms worker/timer. Kept unrelated hosting edits and raw browser output local. Final verification records are prepared for the authorized documentation push. [Publication history](logs/conversation-log.md), [delivery guide](docs/intake-slack-notifications.md).
+
+- 2026-11-28 13:00 -0700. Clarified the remaining local hosting diff: Phoenix completion/recovery documentation, a Projects changelog entry and transcript-index coverage. Portfolio/app-link source is already pushed in 5933d38 and 11bd517; GitHub main confirms the final form/Slack records commit fcbfca2. No runtime/source change, commit or deployment was made for this explanation. [Exact status answer](logs/prompt-log.md).
+
+- 2026-11-28T13:08:29-07:00. Checked Dare to Dream’s business-form source and confirmed FormSubmit is configured for direct Gmail delivery. Explained how it could serve as a notification transport after NullCorp stores a request privately. No provider switch or test email was sent. Reconciled this session’s earlier real Google booking setup with the newer shared production/Slack records and preserved the current deployment; removed only obsolete session staging files.
+
+- 2026-11-28 13:09 -0700. Committed and pushed exactly the three remaining hosting documentation files as c9881fc. Credential/whitespace/link checks passed and GitHub main matched the full commit SHA. The files are now clean; [skip ci] avoided a redundant documentation-only deployment. Routine new project records remain local. [Exact publication](logs/prompt-log.md).
+
+- 2026-11-28T13:28:51-07:00. Built and tested FormSubmit notifications after private VPS storage. Activated hello@nullcorp.dev and matched a real synthetic private-VPS receipt to its email; moved the two test copies from Spam to Inbox. All 36 tests and production Gunicorn smoke pass. Prepared and verified the guarded VPS worker switch. The owner explicitly approved the scoped commit/push; rollout and administrator activation are in progress. Production inbox and settings were preserved during validation.

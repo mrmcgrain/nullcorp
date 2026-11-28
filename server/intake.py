@@ -28,7 +28,7 @@ import sys
 import tempfile
 import threading
 import time
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from uuid import UUID, uuid5, NAMESPACE_URL
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -307,8 +307,10 @@ def _send_pending(app):
     backend = os.environ.get("NULLCORP_NOTIFY_BACKEND", "smtp")
     if backend == "slack":
         return _send_slack_pending(app)
+    if backend == "formsubmit":
+        return _send_formsubmit_pending(app)
     if backend != "smtp":
-        raise ValueError("Choose the slack or smtp notification backend.")
+        raise ValueError("Choose the formsubmit, slack or smtp notification backend.")
     return _send_smtp_pending(app)
 
 
@@ -359,6 +361,7 @@ def post_slack(token, channel, row):
             result = json.loads(response.read(100000))
     except HTTPError as error:
         delay = error.headers.get("Retry-After", "0")
+        error.close()
         raise NotificationError("slack_http_" + str(error.code), int(delay) if delay.isdigit() else 0) from None
     except (OSError, ValueError, URLError):
         raise NotificationError("slack_transport_error") from None
@@ -373,33 +376,105 @@ def post_slack(token, channel, row):
 
 def _send_slack_pending(app):
     token, channel = slack_settings()
+    return _send_http_pending(app, "slack", lambda row: post_slack(token, channel, row))
+
+
+def formsubmit_settings():
+    recipient = os.environ.get("NULLCORP_FORMSUBMIT_TO", "")
+    if not EMAIL_PATTERN.fullmatch(recipient):
+        raise ValueError("Configure one valid owner email for FormSubmit notifications.")
+    return recipient
+
+
+def formsubmit_message(row):
+    """Build notifications only from a request already read from the inbox."""
+    fields = json.loads(row["payload"])
+    kind = "quote request" if row["kind"] == "quote" else "project brief"
+    page = "request-quote" if row["kind"] == "quote" else "project-brief"
+    lines = [f"Reference: {row['reference']}", f"Received: {row['created_at']}",
+             f"Submitted form: https://nullcorp.dev/{page}/", ""]
+    for key in ("name", "email", "organization", "phone", "title", "services", "description",
+                "outcome", "current_setup", "website", "budget", "timeline"):
+        value = fields.get(key)
+        if value:
+            lines.extend([key.replace("_", " ").capitalize() + ":",
+                          ", ".join(value) if isinstance(value, list) else value, ""])
+    # Destination, subject and provider options are never visitor-supplied.
+    # The worker uses the provider's supported AJAX interface. Spam validation
+    # and rate limits run before a request reaches this private queue.
+    return {"_subject": f"NullCorp {kind} {row['reference']}", "_template": "table",
+            "_url": "https://nullcorp.dev/contact/", "_captcha": "false",
+            "_replyto": fields["email"], "email": fields["email"],
+            "name": fields["name"], "Request type": kind,
+            "Reference": row["reference"], "message": "\n".join(lines)}
+
+
+def post_formsubmit(recipient, row):
+    if not EMAIL_PATTERN.fullmatch(recipient):
+        raise ValueError("Configure one valid owner email for FormSubmit notifications.")
+    request = Request("https://formsubmit.co/ajax/" + quote(recipient, safe="@."),
+                      data=json.dumps(formsubmit_message(row), ensure_ascii=False).encode(),
+                      headers={"Content-Type": "application/json; charset=utf-8",
+                               "Accept": "application/json", "Origin": "https://nullcorp.dev",
+                               "Referer": "https://nullcorp.dev/contact/",
+                               "User-Agent": "NullCorpIntake/1.0 (+https://nullcorp.dev)"})
+    try:
+        with urlopen(request, timeout=20) as response:
+            result = json.loads(response.read(100000))
+    except HTTPError as error:
+        delay = error.headers.get("Retry-After", "0")
+        error.close()
+        raise NotificationError("formsubmit_http_" + str(error.code), int(delay) if delay.isdigit() else 0) from None
+    except (OSError, ValueError, URLError):
+        raise NotificationError("formsubmit_transport_error") from None
+    if not isinstance(result, dict):
+        raise NotificationError("formsubmit_invalid_response")
+    message = str(result.get("message", "")).lower()
+    # First-use activation can arrive in an HTTP 200 response. Keep the item
+    # pending until the recipient is activated rather than claim email delivery.
+    if any(phrase in message for phrase in ("activat", "confirm your email", "verify your email")):
+        raise NotificationError("formsubmit_activation_required", 3600)
+    if result.get("success") is not True and result.get("success") != "true":
+        raise NotificationError("formsubmit_not_accepted")
+    # FormSubmit acknowledges acceptance without returning a provider message ID.
+    # This records that acknowledgement, not proof of arrival in the mailbox.
+    return "accepted:" + row["reference"]
+
+
+def _send_formsubmit_pending(app):
+    recipient = formsubmit_settings()
+    return _send_http_pending(app, "formsubmit", lambda row: post_formsubmit(recipient, row))
+
+
+def _send_http_pending(app, backend, sender):
     with app._connect() as db:
-        rows = db.execute("""SELECT r.*, COALESCE(d.attempts, 0) AS attempts,
-                                    COALESCE(d.next_attempt_at, 0) AS next_attempt_at
+        rows = db.execute("""SELECT r.*, COALESCE(CASE WHEN d.backend=? THEN d.attempts END, 0) AS attempts,
+                                    COALESCE(CASE WHEN d.backend=? THEN d.next_attempt_at END, 0) AS next_attempt_at
                              FROM requests r LEFT JOIN notification_deliveries d USING(request_id)
-                             WHERE r.notified_at IS NULL ORDER BY r.created_at, r.request_id LIMIT 50""").fetchall()
+                             WHERE r.notified_at IS NULL ORDER BY r.created_at, r.request_id LIMIT 50""",
+                          (backend, backend)).fetchall()
     sent = 0
     for row in rows:
         if row["next_attempt_at"] > time.time():
             break
         try:
-            receipt = post_slack(token, channel, row)
+            receipt = sender(row)
         except NotificationError as error:
             delay = max(error.retry_after, min(3600, 2 ** min(row["attempts"] + 1, 11)))
             with app._connect() as db:
                 db.execute("""INSERT INTO notification_deliveries
-                    (request_id, backend, attempts, next_attempt_at, last_error) VALUES (?, 'slack', ?, ?, ?)
-                    ON CONFLICT(request_id) DO UPDATE SET backend='slack', attempts=excluded.attempts,
+                    (request_id, backend, attempts, next_attempt_at, last_error) VALUES (?, ?, ?, ?, ?)
+                    ON CONFLICT(request_id) DO UPDATE SET backend=excluded.backend, attempts=excluded.attempts,
                     next_attempt_at=excluded.next_attempt_at, last_error=excluded.last_error""",
-                           (row["request_id"], row["attempts"] + 1, time.time() + delay, error.code))
+                           (row["request_id"], backend, row["attempts"] + 1, time.time() + delay, error.code))
             raise
         delivered = datetime.now(timezone.utc).isoformat()
         with app._connect() as db:
             db.execute("""INSERT INTO notification_deliveries
-                (request_id, backend, attempts, receipt, delivered_at) VALUES (?, 'slack', ?, ?, ?)
-                ON CONFLICT(request_id) DO UPDATE SET backend='slack', attempts=excluded.attempts,
+                (request_id, backend, attempts, receipt, delivered_at) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(request_id) DO UPDATE SET backend=excluded.backend, attempts=excluded.attempts,
                 next_attempt_at=0, last_error='', receipt=excluded.receipt, delivered_at=excluded.delivered_at""",
-                       (row["request_id"], row["attempts"] + 1, receipt, delivered))
+                       (row["request_id"], backend, row["attempts"] + 1, receipt, delivered))
             db.execute("UPDATE requests SET notified_at = ? WHERE request_id = ?", (delivered, row["request_id"]))
         sent += 1
         if sent < len(rows):
@@ -478,7 +553,7 @@ def main():
     sub.add_parser("list", help="List request references in the private owner inbox")
     show = sub.add_parser("show", help="Read a stored request locally")
     show.add_argument("reference")
-    sub.add_parser("notify-pending", help="Deliver pending owner notifications through Slack or SMTP")
+    sub.add_parser("notify-pending", help="Deliver pending owner notifications through FormSubmit, Slack or SMTP")
     sub.add_parser("backup", help="Create a private, consistent inbox backup")
     sub.add_parser("status", help="Show private inbox counts and notification configuration status")
     args = parser.parse_args()
@@ -500,6 +575,7 @@ def main():
         names = ["NULLCORP_SMTP_HOST", "NULLCORP_SMTP_USER", "NULLCORP_SMTP_PASSWORD", "NULLCORP_NOTIFY_FROM", "NULLCORP_NOTIFY_TO"]
         print(json.dumps({"requests": total, "pending_notifications": pending,
                           "notification_backend": os.environ.get("NULLCORP_NOTIFY_BACKEND", "smtp"),
+                          "formsubmit_configured": bool(EMAIL_PATTERN.fullmatch(os.environ.get("NULLCORP_FORMSUBMIT_TO", ""))),
                           "slack_configured": bool((os.environ.get("NULLCORP_SLACK_BOT_TOKEN") or os.environ.get("HUB_SLACK_BOT_TOKEN"))
                                                    and os.environ.get("NULLCORP_SLACK_CHANNEL")),
                           "smtp_configured": all(os.environ.get(name) for name in names)}))

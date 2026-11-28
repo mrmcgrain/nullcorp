@@ -2084,3 +2084,174 @@ Status: incomplete, authorized form and Slack commit/push
 ```
 
 Turn intake-slack-publish-1f1c67acf24b4a32ab2e31ca7357fab3 response finalized for delivery at 2026-11-28T12:55:40-07:00; initial incomplete marker superseded. Source commit and production verification are complete. This exact response and verification records are prepared for the authorized final records commit/push; delivery follows successful remote confirmation.
+
+
+## Turn local-hosting-status-62136cd9a75345fba1daabb5be9451ed
+
+Timestamp: 2026-11-28T12:59:34-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, inspecting local hosting changes
+
+### User
+
+```json
+"what hosting changes are still local?"
+```
+
+### Assistant commentary
+
+```json
+"I’ll check the current Git diff to identify which hosting changes remain local and which were already pushed."
+```
+
+### Assistant final, finalized for delivery, turn local-hosting-status-62136cd9a75345fba1daabb5be9451ed
+
+```json
+"I meant **hosting documentation**. These three files are still uncommitted in the NullCorp repo:\n\n- [docs/phoenix-projects-hosting.md](/mnt/dev/23/nullcorp/docs/phoenix-projects-hosting.md): updates the Phoenix migration from “awaiting access” to completed, with live URLs, Nginx/TLS details, verification results, and rollback instructions.\n- [CHANGELOG.md](/mnt/dev/23/nullcorp/CHANGELOG.md): adds the entry for listing Item Value, LeadDash, Ava First 72, and Voice Agent Preview on the Projects page.\n- [allPrompts.md](/mnt/dev/23/nullcorp/allPrompts.md): adds transcript-index coverage for the project-host migrations.\n\nThe actual portfolio and app-link changes are already pushed in [`5933d38`](https://github.com/mrmcgrain/nullcorp/commit/5933d38) and [`11bd517`](https://github.com/mrmcgrain/nullcorp/commit/11bd517). The remaining hosting-related tracked diff contains documentation, with no pending runtime configuration or website code changes."
+```
+
+Turn local-hosting-status-62136cd9a75345fba1daabb5be9451ed transcript finalized for delivery at 2026-11-28T13:00:51-07:00; initial incomplete marker superseded. This was a read-only Git status explanation apart from required project-record maintenance. No commit, push or deployment was performed.
+
+### User follow-up, 2026-11-28T13:03:16-07:00
+````text
+&#x20;what did we yse for daretodream
+````
+
+### Assistant commentary
+````text
+I’ll check what we used for Dare to Dream’s forms and email delivery so we can reuse that setup where it fits.
+````
+
+
+## Turn hosting-docs-publish-3e96d1400b954309b463fb36f3e3aa02
+
+Timestamp: 2026-11-28T13:08:15-07:00
+Project: /mnt/dev/23/nullcorp
+Chat: 01a2235c-ce54-7e01-8747-83c1b8ac8dca
+Status: incomplete, authorized hosting documentation commit/push
+
+### User
+
+```json
+"go ahead and commit and push those three documentation files too"
+```
+
+### Assistant commentary
+
+```json
+"I’ll review those three documentation files, commit and push them, then verify the remote commit."
+```
+
+### Session continuation, d17a77e1-35e9-49d9-a685-c590c4267a88
+
+Recorded at 2026-11-28T13:08:29-07:00. Earlier visible commentary from this session is reconciled below in its original order. Separate chats advanced the shared deployment while this session was open; their entries are preserved. The Dare to Dream follow-up prompt and its initial commentary are already recorded above.
+
+### Assistant commentary, session d17a77e1-35e9-49d9-a685-c590c4267a88
+````text
+I’ll use Google Calendar as the booking system and embed it on the consultation page. That gives visitors available time slots and keeps bookings tied to your calendar. Project briefs and quotes will go to a separate private inbox on the VPS, with queued email notifications. The VPS is reachable; I’m checking mail configuration and finishing the Google schedule next.
+````
+
+### Assistant commentary, session d17a77e1-35e9-49d9-a685-c590c4267a88
+````text
+The Google booking schedule is now saved with 30-minute Google Meet sessions, weekday availability from 9am–5pm Phoenix time, and a 15-minute buffer. It checks your primary calendar for conflicts and sends confirmation invitations. I’m testing the public booking page before connecting it to the site.
+````
+
+### Assistant commentary, session d17a77e1-35e9-49d9-a685-c590c4267a88
+````text
+::browser-complete{title="Created and verified consultation booking"}
+````
+
+### Assistant commentary, session d17a77e1-35e9-49d9-a685-c590c4267a88
+````text
+The public booking page works: visitors can choose an available slot and reach Google’s booking form. I’m preparing the VPS receiver with private storage, email retries, and daily database backups. I haven’t found outgoing mail credentials in the checked app configuration; I’ll check the existing Cloudflare account, which already handles incoming mail for the domain.
+````
+
+### Assistant commentary, session d17a77e1-35e9-49d9-a685-c590c4267a88
+````text
+Dare to Dream uses **FormSubmit**, configured to email project inquiries to your Gmail address. It sends the form directly to that service and has no private VPS inbox.
+
+We can reuse FormSubmit for NullCorp’s notifications while saving each request in the private VPS inbox first. That would avoid setting up a separate SMTP account. The existing form setup is in [Dare to Dream’s source](/mnt/dev/23/WebsitesDemo/sites/daretodream-dev/index.html:262).
+````
+
+### Assistant final, finalized for delivery, Dare to Dream follow-up
+````text
+We used **[FormSubmit](https://formsubmit.co/)** for Dare to Dream’s contact form. It posts inquiries to FormSubmit, configured to email them to your Gmail. You can see that in the [form source](/mnt/dev/23/WebsitesDemo/sites/daretodream-dev/index.html:262).
+
+For NullCorp, we could use the same service for notifications to **hello@nullcorp.dev**, while saving every request in the private VPS inbox first. That would avoid a separate SMTP setup. Google Calendar would continue handling consultation bookings.
+````
+
+Session d17a77e1-35e9-49d9-a685-c590c4267a88 reconciled for delivery. The comparison did not change the current live receiver or notification provider. Initial incomplete marker is superseded by the recorded continuation and final response.
+
+### Assistant final, finalized for delivery, turn hosting-docs-publish-3e96d1400b954309b463fb36f3e3aa02
+
+```json
+"Committed and pushed all three documentation files to `main` in [`c9881fc`](https://github.com/mrmcgrain/nullcorp/commit/c9881fcd2bbbfcbefe67479b14fb2da6d6cc2d25):\n\n- [Phoenix hosting guide](/mnt/dev/23/nullcorp/docs/phoenix-projects-hosting.md)\n- [Changelog](/mnt/dev/23/nullcorp/CHANGELOG.md)\n- [Transcript index](/mnt/dev/23/nullcorp/allPrompts.md)\n\nVerified that GitHub’s `main` points to that commit. Documentation checks passed."
+```
+
+Turn hosting-docs-publish-3e96d1400b954309b463fb36f3e3aa02 transcript finalized for delivery at 2026-11-28T13:09:31-07:00; initial incomplete marker superseded. Exactly the three requested documentation files were committed and pushed; remote main was independently confirmed. Routine records for this turn remain normal local changes.
+
+## Turn formsubmit-7cad9292d612403fb00bbc6ac754562c
+
+Timestamp: 2026-11-28T13:10:04-07:00
+Project: /mnt/dev/23/nullcorp
+Session: formsubmit-7cad9292d612403fb00bbc6ac754562c
+Status: incomplete, FormSubmit notification integration
+
+### User
+````text
+yes lets use FormSubmit for notifications to hello@nullcorp.dev, and save every submission in the private VPS inbox first if u think thats best
+````
+
+### Assistant commentary
+````text
+I’ll keep the VPS inbox as the permanent record and send notifications through FormSubmit after each request is saved. If FormSubmit is unavailable, the request will stay queued for retry. I’ll check the current receiver before changing its notification setup.
+````
+
+### Assistant commentary continuation, formsubmit-7cad9292d612403fb00bbc6ac754562c
+
+### Assistant commentary
+````text
+The live receiver already saves requests before confirming receipt, and its notification worker currently sends to Slack. I’ll add FormSubmit as the email option, check activation for hello@nullcorp.dev, and prepare the switch. Existing submissions and delivery receipts will be preserved.
+````
+
+### Assistant commentary
+````text
+The FormSubmit backend passes the local checks, including retry handling and keeping requests queued during activation. I’m now testing with a synthetic request saved in a separate private inbox on the VPS before contacting FormSubmit.
+````
+
+### Assistant commentary
+````text
+The VPS stored the test request first, and FormSubmit sent an activation email to hello@nullcorp.dev. The request is still queued while I check activation and mailbox delivery, so it hasn’t been marked notified.
+````
+
+### Assistant commentary
+````text
+FormSubmit is activated, and I verified that the test email reached hello@nullcorp.dev with the same reference as the stored VPS request. Gmail put the test messages in Spam, so I’m checking that handling as I finish the production rollout checks.
+````
+
+### Assistant commentary
+````text
+The integration now passes all 36 tests and the production-server smoke test. I also verified the test emails in Inbox after moving them out of Spam. The guarded VPS switch is staged and checks that the new receiver is deployed before enabling email notifications. I’m saving the rollout notes and verification records now.
+````
+
+### Assistant approval question, displayed in the app
+````text
+The FormSubmit integration is built and tested, and hello@nullcorp.dev is activated. May I commit and push the scoped FormSubmit changes so the existing deployment pipeline can deploy the receiver? Your AGENTS.md section 11 requires explicit authorization before committing or pushing. The final email-worker switch then needs the prepared VPS administrator command.
+````
+
+Options shown:
+- Commit and push the FormSubmit changes
+- Keep the changes local for review
+
+### User approval response
+````text
+Commit and push the FormSubmit changes
+````
+
+### Assistant commentary
+````text
+I’ll commit and push the FormSubmit changes now, then check the deployment. After the new receiver is running, the prepared VPS administrator command will enable email delivery.
+````
+
+Status: user approved scoped commit/push; deployment verification and final VPS administrator switch remain pending.
