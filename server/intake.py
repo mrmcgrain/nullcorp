@@ -29,7 +29,9 @@ import tempfile
 import threading
 import time
 from urllib.parse import unquote, urlsplit
-from uuid import UUID
+from uuid import UUID, uuid5, NAMESPACE_URL
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 
 
@@ -95,6 +97,15 @@ class IntakeApp:
                             created_at TEXT NOT NULL,
                             payload TEXT NOT NULL,
                             notified_at TEXT
+                        )""")
+                        db.execute("""CREATE TABLE IF NOT EXISTS notification_deliveries (
+                            request_id TEXT PRIMARY KEY,
+                            backend TEXT NOT NULL,
+                            attempts INTEGER NOT NULL DEFAULT 0,
+                            next_attempt_at REAL NOT NULL DEFAULT 0,
+                            last_error TEXT NOT NULL DEFAULT '',
+                            receipt TEXT,
+                            delivered_at TEXT
                         )""")
                 self._initialized = True
         connection = sqlite3.connect(self.database, timeout=10)
@@ -293,6 +304,110 @@ def notify_pending(app):
 
 
 def _send_pending(app):
+    backend = os.environ.get("NULLCORP_NOTIFY_BACKEND", "smtp")
+    if backend == "slack":
+        return _send_slack_pending(app)
+    if backend != "smtp":
+        raise ValueError("Choose the slack or smtp notification backend.")
+    return _send_smtp_pending(app)
+
+
+class NotificationError(Exception):
+    def __init__(self, code, retry_after=0):
+        self.code = code if re.fullmatch(r"[a-z0-9_]{1,80}", code) else "slack_api_error"
+        self.retry_after = max(0, min(int(retry_after), 86400))
+        super().__init__(self.code)
+
+
+def slack_settings():
+    # The existing Hub credential is loaded into the worker only by systemd.
+    token = os.environ.get("NULLCORP_SLACK_BOT_TOKEN") or os.environ.get("HUB_SLACK_BOT_TOKEN", "")
+    channel = os.environ.get("NULLCORP_SLACK_CHANNEL", "")
+    if not token or not re.fullmatch(r"[CG][A-Z0-9]{8,32}", channel):
+        raise ValueError("Slack notification settings are incomplete. Nothing was sent.")
+    return token, channel
+
+
+def slack_message(row, channel):
+    fields = json.loads(row["payload"])
+    kind = "quote request" if row["kind"] == "quote" else "project brief"
+    lines = [f"Website intake: new {kind}", f"Reference: {row['reference']}",
+             f"Received: {row['created_at']}", "", "Submitted contact details and request:"]
+    for key in ("name", "email", "organization", "phone", "title", "services", "description",
+                "outcome", "current_setup", "website", "budget", "timeline"):
+        value = fields.get(key)
+        if value:
+            lines.extend(["", key.replace("_", " ").capitalize() + ":",
+                          ", ".join(value) if isinstance(value, list) else value])
+    text = "\n".join(lines)
+    # Plain-text blocks preserve the full validated request without interpreting
+    # visitor text as mentions, Slack markup or instructions to an automation.
+    blocks = [{"type": "section", "text": {"type": "plain_text", "text": text[i:i + 2800]}}
+              for i in range(0, len(text), 2800)]
+    return {"channel": channel, "text": text, "blocks": blocks, "mrkdwn": False,
+            "parse": "none", "link_names": False, "unfurl_links": False, "unfurl_media": False,
+            "client_msg_id": str(uuid5(NAMESPACE_URL, "https://nullcorp.dev/intake/" + row["request_id"]))}
+
+
+def post_slack(token, channel, row):
+    request = Request("https://slack.com/api/chat.postMessage",
+                      data=json.dumps(slack_message(row, channel), ensure_ascii=False).encode(),
+                      headers={"Authorization": "Bearer " + token,
+                               "Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urlopen(request, timeout=20) as response:
+            result = json.loads(response.read(100000))
+    except HTTPError as error:
+        delay = error.headers.get("Retry-After", "0")
+        raise NotificationError("slack_http_" + str(error.code), int(delay) if delay.isdigit() else 0) from None
+    except (OSError, ValueError, URLError):
+        raise NotificationError("slack_transport_error") from None
+    if not isinstance(result, dict) or not result.get("ok"):
+        code = str(result.get("error", "slack_api_error")) if isinstance(result, dict) else "slack_api_error"
+        raise NotificationError(code)
+    receipt = result.get("ts", "")
+    if result.get("channel") != channel or not isinstance(receipt, str) or not re.fullmatch(r"[0-9]+\.[0-9]+", receipt):
+        raise NotificationError("slack_missing_receipt")
+    return receipt
+
+
+def _send_slack_pending(app):
+    token, channel = slack_settings()
+    with app._connect() as db:
+        rows = db.execute("""SELECT r.*, COALESCE(d.attempts, 0) AS attempts,
+                                    COALESCE(d.next_attempt_at, 0) AS next_attempt_at
+                             FROM requests r LEFT JOIN notification_deliveries d USING(request_id)
+                             WHERE r.notified_at IS NULL ORDER BY r.created_at, r.request_id LIMIT 50""").fetchall()
+    sent = 0
+    for row in rows:
+        if row["next_attempt_at"] > time.time():
+            break
+        try:
+            receipt = post_slack(token, channel, row)
+        except NotificationError as error:
+            delay = max(error.retry_after, min(3600, 2 ** min(row["attempts"] + 1, 11)))
+            with app._connect() as db:
+                db.execute("""INSERT INTO notification_deliveries
+                    (request_id, backend, attempts, next_attempt_at, last_error) VALUES (?, 'slack', ?, ?, ?)
+                    ON CONFLICT(request_id) DO UPDATE SET backend='slack', attempts=excluded.attempts,
+                    next_attempt_at=excluded.next_attempt_at, last_error=excluded.last_error""",
+                           (row["request_id"], row["attempts"] + 1, time.time() + delay, error.code))
+            raise
+        delivered = datetime.now(timezone.utc).isoformat()
+        with app._connect() as db:
+            db.execute("""INSERT INTO notification_deliveries
+                (request_id, backend, attempts, receipt, delivered_at) VALUES (?, 'slack', ?, ?, ?)
+                ON CONFLICT(request_id) DO UPDATE SET backend='slack', attempts=excluded.attempts,
+                next_attempt_at=0, last_error='', receipt=excluded.receipt, delivered_at=excluded.delivered_at""",
+                       (row["request_id"], row["attempts"] + 1, receipt, delivered))
+            db.execute("UPDATE requests SET notified_at = ? WHERE request_id = ?", (delivered, row["request_id"]))
+        sent += 1
+        if sent < len(rows):
+            time.sleep(1)
+    return sent
+
+
+def _send_smtp_pending(app):
     """Send stored requests to the configured owner, never to arbitrary form recipients."""
     required = ["NULLCORP_SMTP_HOST", "NULLCORP_SMTP_USER", "NULLCORP_SMTP_PASSWORD",
                 "NULLCORP_NOTIFY_FROM", "NULLCORP_NOTIFY_TO"]
@@ -363,7 +478,7 @@ def main():
     sub.add_parser("list", help="List request references in the private owner inbox")
     show = sub.add_parser("show", help="Read a stored request locally")
     show.add_argument("reference")
-    sub.add_parser("notify-pending", help="Send pending owner notifications through configured SMTP")
+    sub.add_parser("notify-pending", help="Deliver pending owner notifications through Slack or SMTP")
     sub.add_parser("backup", help="Create a private, consistent inbox backup")
     sub.add_parser("status", help="Show private inbox counts and notification configuration status")
     args = parser.parse_args()
@@ -384,12 +499,15 @@ def main():
             pending = db.execute("SELECT COUNT(*) FROM requests WHERE notified_at IS NULL").fetchone()[0]
         names = ["NULLCORP_SMTP_HOST", "NULLCORP_SMTP_USER", "NULLCORP_SMTP_PASSWORD", "NULLCORP_NOTIFY_FROM", "NULLCORP_NOTIFY_TO"]
         print(json.dumps({"requests": total, "pending_notifications": pending,
+                          "notification_backend": os.environ.get("NULLCORP_NOTIFY_BACKEND", "smtp"),
+                          "slack_configured": bool((os.environ.get("NULLCORP_SLACK_BOT_TOKEN") or os.environ.get("HUB_SLACK_BOT_TOKEN"))
+                                                   and os.environ.get("NULLCORP_SLACK_CHANNEL")),
                           "smtp_configured": all(os.environ.get(name) for name in names)}))
     elif args.command == "notify-pending":
         try:
             print(f"Sent {notify_pending(application)} owner notifications.")
         except Exception:
-            print("Notifications failed. Requests remain in the private inbox for retry. Check SMTP settings.", file=sys.stderr)
+            print("Notifications failed. Requests remain in the private inbox for retry. Check the notification worker settings.", file=sys.stderr)
             return 1
     else:
         with application._connect() as db:

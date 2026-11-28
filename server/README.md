@@ -25,6 +25,9 @@ Keep environment settings in a private service configuration outside `_site` and
 | `NULLCORP_INTAKE_DB` | Absolute path to the private inbox database, outside the public web root. Default is the service user's `~/.local/share/nullcorp-intake/requests.sqlite3`. |
 | `NULLCORP_ALLOWED_ORIGINS` | Comma-separated exact frontend origins. Default is `https://nullcorp.dev`. |
 | `NULLCORP_TRUST_LOCAL_PROXY` | Set to `1` only behind a loopback reverse proxy that overwrites `X-Real-IP` with the connection address. |
+| `NULLCORP_NOTIFY_BACKEND` | `slack` for the owner's selected alert destination; `smtp` remains available as an optional backend. Set only in the private notification worker. |
+| `NULLCORP_SLACK_CHANNEL` | Fixed owner-approved Slack channel ID, never a visitor-supplied destination. |
+| `NULLCORP_SLACK_BOT_TOKEN` | Optional dedicated posting token. The reviewed VPS setup instead loads the existing `HUB_SLACK_BOT_TOKEN` into only the notification worker, without copying its value. |
 | `NULLCORP_SMTP_HOST`, `NULLCORP_SMTP_PORT` | SMTP-over-TLS server for owner notifications. Default port is 465. |
 | `NULLCORP_SMTP_USER`, `NULLCORP_SMTP_PASSWORD` | Private notification-mail credentials. |
 | `NULLCORP_NOTIFY_FROM`, `NULLCORP_NOTIFY_TO` | One sender and one owner inbox address. These are server settings, not visitor-supplied destinations. |
@@ -49,7 +52,11 @@ python /mnt/dev/23/nullcorp/server/intake.py show NC-REFERENCE
 python /mnt/dev/23/nullcorp/server/intake.py notify-pending
 ```
 
-`notify-pending` sends up to 50 pending requests through the configured SMTP server. Schedule it with an owner-controlled service timer after the delivery choice is confirmed. It sends notifications only to the configured owner address. Visitor addresses are used only for `Reply-To`. The command marks a request notified after SMTP accepts the message. A crash between SMTP acceptance and marking can cause a duplicate notification on retry; the request reference stays the same. No email is sent by the local preview or tests.
+The owner selected private Slack `#hub-alerts`, using the existing Hub Alerts bot. [Slack setup and verification](../docs/intake-slack-notifications.md) describes the scoped worker configuration. No SMTP credentials are required for this choice.
+
+`notify-pending` sends up to 50 queued requests to the selected backend. Slack messages include the form kind, receipt reference, contact details and all submitted request fields as plain text. Only the configured owner channel is used. Requests are marked notified only after Slack returns a receipt for that exact channel; receipts and retry state live in `notification_deliveries`. Failures retain the request, preserve order, honor Slack's Retry-After and back off between attempts. One worker holds the notification lock. Stable message IDs reduce duplicate retries, though a crash between remote acceptance and saving its receipt can still produce a duplicate.
+
+With optional SMTP selected, the worker sends only to the configured owner address and uses the visitor email as Reply-To. It marks receipt only after SMTP accepts the message; the same crash/retry limitation applies. Local previews and automated tests never send real messages.
 
 Review the inbox locally over SSH or another authenticated owner connection. Do not add an unauthenticated web route that exposes submissions. A web inbox can be added to the existing private Hub as a separate integration if requested.
 
@@ -59,7 +66,7 @@ On the VPS, an administrator can inspect references without copying the inbox in
 sudo -u nullcorp-intake env NULLCORP_INTAKE_DB=/var/lib/nullcorp-intake/requests.sqlite3 /srv/apps/nullcorp-intake/venv/bin/python /srv/apps/nullcorp-intake/current/server/intake.py list
 ```
 
-The daily backup timer creates integrity-checked private SQLite snapshots. Deployment also backs up existing data before switching code. Submissions and backups are retained until the owner chooses a deletion policy. Rollback changes application code and never overwrites accepted submissions with an older database. SMTP remains optional and disabled until an administrator creates `/etc/nullcorp-intake/mail.env` with the documented notification settings. No SMTP values belong in GitHub Actions or Git.
+The daily backup timer creates integrity-checked private SQLite snapshots. Deployment also backs up existing data before switching code. Submissions and backups are retained until the owner chooses a deletion policy. Rollback changes application code and never overwrites accepted submissions with an older database. The Slack worker drop-in loads `/etc/nullcorp-intake/notifications.env` and the existing root-private Hub bot file. The public receiver never loads that credential. SMTP remains optional and disabled unless an administrator configures its separate mail settings. No notification credentials belong in GitHub Actions or Git.
 
 ## Checks
 

@@ -9,10 +9,11 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+import threading
 from uuid import uuid4
 
-from intake import IntakeApp, PROJECT_ROOT, notify_pending, backup_inbox
+from intake import IntakeApp, PROJECT_ROOT, notify_pending, backup_inbox, NotificationError, slack_message, post_slack
 import sqlite3
 
 
@@ -151,6 +152,112 @@ class IntakeTests(unittest.TestCase):
             self.assertEqual(message["To"], "owner@example.com")
             self.assertEqual(message["Reply-To"], "test@example.com")
             self.assertEqual(notify_pending(self.app), 0)
+
+    def test_slack_delivers_both_kinds_with_full_plain_text_and_durable_receipts(self):
+        for kind in ("quote", "project_brief"):
+            self.payload.update(kind=kind, requestId=str(uuid4()))
+            self.payload["fields"]["description"] = "<!channel> " + "x" * 4900
+            self.assertEqual(self.call()["status"], 201)
+        settings = {"NULLCORP_NOTIFY_BACKEND": "slack", "NULLCORP_SLACK_CHANNEL": "C0CKZP8UG9X",
+                    "NULLCORP_SLACK_BOT_TOKEN": "synthetic-slack-token"}
+        with patch.dict(os.environ, settings), patch("intake.post_slack", return_value="1234567890.123456") as send:
+            with patch("intake.time.sleep"):
+                self.assertEqual(notify_pending(self.app), 2)
+            self.assertEqual(notify_pending(self.app), 0)
+            self.assertEqual(send.call_count, 2)
+        kinds = set()
+        for call in send.call_args_list:
+            token, channel, row = call.args
+            self.assertEqual(channel, "C0CKZP8UG9X")
+            message = slack_message(row, channel)
+            self.assertFalse(message["mrkdwn"])
+            self.assertFalse(message["link_names"])
+            self.assertFalse(message["unfurl_links"])
+            self.assertEqual(message["parse"], "none")
+            self.assertEqual("".join(block["text"]["text"] for block in message["blocks"]), message["text"])
+            self.assertTrue(all(block["text"]["type"] == "plain_text" and len(block["text"]["text"]) <= 3000
+                                for block in message["blocks"]))
+            self.assertIn(self.payload["fields"]["description"], message["text"])
+            self.assertIn(row["reference"], message["text"])
+            self.assertEqual(slack_message(row, channel)["client_msg_id"], message["client_msg_id"])
+            kinds.add(row["kind"])
+        self.assertEqual(kinds, {"quote", "project_brief"})
+        with self.app._connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM requests WHERE notified_at IS NOT NULL").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM notification_deliveries WHERE backend='slack' AND receipt IS NOT NULL").fetchone()[0], 2)
+
+    def test_slack_failure_keeps_request_pending_and_honors_persistent_retry_after(self):
+        self.call()
+        settings = {"NULLCORP_NOTIFY_BACKEND": "slack", "NULLCORP_SLACK_CHANNEL": "C0CKZP8UG9X",
+                    "NULLCORP_SLACK_BOT_TOKEN": "synthetic-slack-token"}
+        with patch.dict(os.environ, settings), patch("intake.post_slack", side_effect=NotificationError("slack_http_429", 120)) as send:
+            with self.assertRaises(NotificationError):
+                notify_pending(self.app)
+            self.assertEqual(notify_pending(self.app), 0)
+            self.assertEqual(send.call_count, 1)
+        with self.app._connect() as db:
+            self.assertIsNone(db.execute("SELECT notified_at FROM requests").fetchone()[0])
+            row = db.execute("SELECT * FROM notification_deliveries").fetchone()
+            self.assertEqual(row["attempts"], 1)
+            self.assertEqual(row["last_error"], "slack_http_429")
+            self.assertGreater(row["next_attempt_at"], __import__('time').time() + 110)
+            db.execute("UPDATE notification_deliveries SET next_attempt_at=0")
+        with patch.dict(os.environ, settings), patch("intake.post_slack", return_value="1234567890.123456"):
+            self.assertEqual(notify_pending(self.app), 1)
+        with self.app._connect() as db:
+            row = db.execute("SELECT * FROM notification_deliveries").fetchone()
+            self.assertEqual(row["attempts"], 2)
+            self.assertEqual(row["last_error"], "")
+            self.assertEqual(row["next_attempt_at"], 0)
+
+    def test_slack_requires_accepted_response_and_exact_destination_receipt(self):
+        self.call()
+        with self.app._connect() as db:
+            row = db.execute("SELECT * FROM requests").fetchone()
+        for result in ({"ok": False, "error": "invalid_auth"}, {"ok": True, "channel": "C0CKZP8UG9X"},
+                       {"ok": True, "channel": "COTHER12345", "ts": "1234567890.123456"},
+                       {"ok": False, "error": "arbitrary private response should never be logged"}):
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = json.dumps(result).encode()
+            with patch("intake.urlopen", return_value=response):
+                with self.assertRaises(NotificationError) as error:
+                    post_slack("synthetic-slack-token", "C0CKZP8UG9X", row)
+                self.assertNotIn("private response", str(error.exception))
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({"ok": True, "channel": "C0CKZP8UG9X", "ts": "1234567890.123456"}).encode()
+        with patch("intake.urlopen", return_value=response) as send:
+            self.assertEqual(post_slack("synthetic-slack-token", "C0CKZP8UG9X", row), "1234567890.123456")
+        self.assertEqual(send.call_args.args[0].full_url, "https://slack.com/api/chat.postMessage")
+
+    def test_notification_lock_prevents_simultaneous_workers_from_sending_twice(self):
+        self.call()
+        entered, finish = threading.Event(), threading.Event()
+        def send(*args):
+            entered.set()
+            if not finish.wait(3):
+                raise RuntimeError("synthetic test timed out")
+            return "1234567890.123456"
+        settings = {"NULLCORP_NOTIFY_BACKEND": "slack", "NULLCORP_SLACK_CHANNEL": "C0CKZP8UG9X",
+                    "NULLCORP_SLACK_BOT_TOKEN": "synthetic-slack-token"}
+        with patch.dict(os.environ, settings), patch("intake.post_slack", side_effect=send) as transport:
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(notify_pending, self.app)
+                try:
+                    self.assertTrue(entered.wait(2))
+                    self.assertEqual(notify_pending(self.app), 0)
+                finally:
+                    finish.set()
+                self.assertEqual(future.result(), 1)
+            self.assertEqual(transport.call_count, 1)
+
+    def test_notification_backend_misconfiguration_does_not_send_or_mark_requests(self):
+        self.call()
+        for settings in ({"NULLCORP_NOTIFY_BACKEND": "invalid"},
+                         {"NULLCORP_NOTIFY_BACKEND": "slack", "NULLCORP_SLACK_CHANNEL": "https://untrusted.example"}):
+            with patch.dict(os.environ, settings), self.assertRaises(ValueError):
+                notify_pending(self.app)
+        with self.app._connect() as db:
+            self.assertIsNone(db.execute("SELECT notified_at FROM requests").fetchone()[0])
 
 
 if __name__ == "__main__":
