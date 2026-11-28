@@ -7,15 +7,17 @@ import urllib.error
 import urllib.request
 
 ENDPOINT = "https://vps.nullcorp.dev/api/intake"
+USER_AGENT = "Mozilla/5.0 NullCorp-intake-deployment-health"
 
 
 def check(revision):
     request = urllib.request.Request(ENDPOINT + "/health?release=" + revision,
-                                     headers={"Cache-Control": "no-cache"})
+                                     headers={"Cache-Control": "no-cache", "User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=10) as response:
         if json.load(response) != {"ok": True, "revision": revision}:
             raise ValueError("Public receiver revision does not match")
     request = urllib.request.Request(ENDPOINT, method="OPTIONS", headers={
+        "User-Agent": USER_AGENT,
         "Origin": "https://nullcorp.dev", "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Headers": "content-type"})
     with urllib.request.urlopen(request, timeout=10) as response:
