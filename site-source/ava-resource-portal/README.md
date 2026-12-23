@@ -12,6 +12,7 @@ NullCorp-hosted copy is verified. The planned NullCorp address is
 `https://projects.nullcorp.dev/ava-first-72/resource-portal/`, under the existing
 Ava owner access rule. `install.py` pins the reviewed Site snapshot and current
 Nginx configuration, backs up the host configuration, checks Nginx before reload,
-and verifies anonymous denial and owner access. It needs administrator sudo
-authentication and the existing Hub owner password at a hidden prompt; neither
-credential belongs in this repository or deployment logs.
+and verifies anonymous denial. It needs administrator sudo authentication.
+After installation, the owner should open the page with their existing Ava
+access credentials before the public Projects link is switched. Credentials
+do not belong in this repository or deployment logs.

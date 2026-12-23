@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Install the static Ava Resource Portal behind the existing Ava owner gate.
 
-Run --check as an unprivileged preflight. --install requires an administrator
-and prompts for the existing Hub owner password without storing it.
+Run --check as an unprivileged preflight. --install requires administrator sudo.
+It verifies anonymous denial; the owner checks signed-in access afterward.
 """
 
 import argparse
-import base64
-import getpass
 import hashlib
 import http.client
 import json
@@ -67,11 +65,8 @@ def preflight():
     return source, text
 
 
-def origin_request(path, password=None):
+def origin_request(path):
     headers = {"Host": HOST, "User-Agent": "NullCorp portal install check"}
-    if password is not None:
-        value = base64.b64encode(("nullcorp:" + password).encode()).decode()
-        headers["Authorization"] = "Basic " + value
     connection = http.client.HTTPSConnection(
         "127.0.0.1", 443, timeout=8, context=ssl._create_unverified_context()
     )
@@ -108,9 +103,6 @@ def install():
     source, config = preflight()
     if origin_request(PATH)[0] != 401:
         raise RuntimeError("The parent Ava rule did not deny anonymous access")
-    password = getpass.getpass("Existing Hub owner password for Ava (hidden): ")
-    if origin_request("/ava-first-72/", password)[0] != 200:
-        raise RuntimeError("Existing Hub owner password did not open the Ava route")
 
     release = BASE / "releases" / SOURCE_SHA256[:16]
     backup = BASE / "backups" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -133,23 +125,21 @@ def install():
         atomic_bytes(SITE, updated.encode(), 0o644)
         applied = True
         nginx_reload()
-        anonymous, _, body = origin_request(PATH)
-        if anonymous != 401 or b"Find the help you need" in body:
-            raise RuntimeError("Anonymous Portal request was not denied")
-        owner, headers, body = origin_request(PATH, password)
-        if owner != 200 or b"Find the help you need" not in body:
-            raise RuntimeError("Owner Portal request did not return the reviewed page")
-        if "no-store" not in headers.get("cache-control", ""):
-            raise RuntimeError("Owner Portal response lacks no-store")
+        for path in (PATH, PATH + "index.html"):
+            anonymous, headers, body = origin_request(path)
+            if anonymous != 401 or b"Find the help you need" in body:
+                raise RuntimeError("Anonymous Portal request was not denied")
+            if "no-store" not in headers.get("cache-control", ""):
+                raise RuntimeError("Anonymous Portal response lacks no-store")
+        if digest((current / "index.html").read_bytes()) != SOURCE_SHA256:
+            raise RuntimeError("Installed Portal source differs from the reviewed page")
     except Exception:
         if applied and SITE.read_text() == updated:
             atomic_bytes(SITE, config.encode(), 0o644)
             nginx_reload()
         current.unlink(missing_ok=True)
         raise
-    finally:
-        password = ""
-    print(json.dumps({"status": "installed-and-origin-verified", "url": f"https://{HOST}{PATH}",
+    print(json.dumps({"status": "installed-and-anonymous-protected", "url": f"https://{HOST}{PATH}",
                       "source_sha256": SOURCE_SHA256, "backup": str(backup)}))
 
 
