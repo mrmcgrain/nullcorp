@@ -16,7 +16,7 @@ Humanity should never adapt to technology. Technology should adapt to humanity. 
 ## Company
 
 - [All solutions](https://nullcorp.dev/solutions/): Overview of the service areas.
-- [Projects](https://nullcorp.dev/projects/): Websites and standalone apps, including Phoenix Heat Treating, Item Value, LeadDash, Ava First 72, Voice Agent Preview and TrueVote.
+- [Projects](https://nullcorp.dev/projects/): Ava Connect, TrueVote, Voice Agent Preview, Phoenix Heat Treating, Item Value, LeadDash, Overdose Response and the 12-step Meeting Finder, with Ava screenshots and links to the private Resource Portal and Demo Day recording.
 - [How we work](https://nullcorp.dev/approach/): Forward-deployed engineering, understanding the work, building, deployment, and measuring the result.
 - [Our thinking](https://nullcorp.dev/about/): The company philosophy and who we help.
 - [Contact](https://nullcorp.dev/contact/): Consultation, quote, and project-brief email options.
